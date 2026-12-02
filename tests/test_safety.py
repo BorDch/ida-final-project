@@ -18,19 +18,20 @@ from secom_baselines.experiment import run_cv, split_indices
 
 
 class RecordFitRows(TransformerMixin, BaseEstimator):
-    fit_rows = []
+    fit_rows: list[tuple[int, ...]] = []
 
-    def fit(self, X, y=None):
+    def fit(self, X: pd.DataFrame, y: pd.Series | None = None) -> "RecordFitRows":
 
         self.fit_rows.append(tuple(X.index))
         return self
 
-    def transform(self, X):
+    def transform(self, X: pd.DataFrame) -> pd.DataFrame:
 
         return X
 
 
-def small_data():
+def small_data() -> tuple[pd.DataFrame, pd.Series, np.ndarray, np.ndarray]:
+    """Return a small binary dataset with a fixed development partition."""
 
     rng = np.random.default_rng(42)
     X = pd.DataFrame({"a": rng.normal(size=50), "b": rng.normal(size=50)})
@@ -41,7 +42,7 @@ def small_data():
     return X, y, development, holdout
 
 
-def test_manifest_detects_changed_file_and_row_order(tmp_path):
+def test_manifest_detects_changed_file_and_row_order(tmp_path: Path) -> None:
 
     raw_dir = tmp_path / "raw"
     raw_dir.mkdir()
@@ -63,7 +64,7 @@ def test_manifest_detects_changed_file_and_row_order(tmp_path):
         validate_fingerprints(raw_dir, manifest)
 
 
-def test_actual_data_matches_versioned_manifest():
+def test_actual_data_matches_versioned_manifest() -> None:
 
     root = Path(__file__).resolve().parents[1]
     X, y, _, _ = load_verified_data(root / "data" / "raw", root / "data" / "manifest.json")
@@ -72,7 +73,7 @@ def test_actual_data_matches_versioned_manifest():
     assert (y == 1).sum() == 104
 
 
-def test_saved_split_rejects_invalid_indices_labels_and_hash(tmp_path):
+def test_saved_split_rejects_invalid_indices_labels_and_hash(tmp_path: Path) -> None:
 
     y = pd.Series([0] * 1463 + [1] * 104)
     path = tmp_path / "indices.json"
@@ -99,7 +100,7 @@ def test_saved_split_rejects_invalid_indices_labels_and_hash(tmp_path):
         split_indices(y, path)
 
 
-def test_cv_rejects_holdout_overlap():
+def test_cv_rejects_holdout_overlap() -> None:
 
     X, y, development, holdout = small_data()
     mixed = development.copy()
@@ -109,23 +110,27 @@ def test_cv_rejects_holdout_overlap():
         run_cv(X, y, mixed, holdout)
 
 
-def test_cv_fits_preprocessing_on_training_rows_only(monkeypatch):
+def test_cv_fits_preprocessing_on_training_rows_only(monkeypatch: pytest.MonkeyPatch) -> None:
 
     X, y, development, holdout = small_data()
     RecordFitRows.fit_rows = []
 
     monkeypatch.setattr(
         "secom_baselines.experiment.models",
-        lambda: {"dummy": Pipeline([
-            ("record_rows", RecordFitRows()),
-            ("classifier", DummyClassifier(strategy="prior")),
-        ])},
+        lambda: {
+            "dummy": Pipeline([
+                ("record_rows", RecordFitRows()),
+                ("classifier", DummyClassifier(strategy="prior")),
+            ])
+        },
     )
 
     _, _, oof = run_cv(X, y, development, holdout)
     cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
 
-    for fitted_rows, (train, validation) in zip(RecordFitRows.fit_rows, cv.split(X.iloc[development], y.iloc[development])):
+    fold_indices = cv.split(X.iloc[development], y.iloc[development])
+
+    for fitted_rows, (train, validation) in zip(RecordFitRows.fit_rows, fold_indices):
         assert set(fitted_rows) == set(development[train])
         assert set(fitted_rows).isdisjoint(development[validation])
         assert set(fitted_rows).isdisjoint(holdout)
@@ -134,7 +139,7 @@ def test_cv_fits_preprocessing_on_training_rows_only(monkeypatch):
     assert set(oof.row_index) == set(development)
 
 
-def test_positive_class_and_metric_known_answers():
+def test_positive_class_and_metric_known_answers() -> None:
 
     truth = [0, 0, 1, 1]
     probability_fail = [0.1, 0.4, 0.35, 0.8]
@@ -143,7 +148,7 @@ def test_positive_class_and_metric_known_answers():
     assert roc_auc_score(truth, probability_fail) == pytest.approx(0.75)
 
 
-def test_saved_artifact_metrics_and_partition_are_consistent():
+def test_saved_artifact_metrics_and_partition_are_consistent() -> None:
 
     root = Path(__file__).resolve().parents[1]
     folds = pd.read_csv(root / "results" / "cv_folds.csv")
@@ -164,21 +169,28 @@ def test_saved_artifact_metrics_and_partition_are_consistent():
         prediction = group.prediction_0_5
         tn, fp, fn, tp = confusion_matrix(truth, prediction, labels=[0, 1]).ravel()
 
-        assert row.average_precision == pytest.approx(average_precision_score(truth, score), abs=1e-9)
+        assert row.average_precision == pytest.approx(
+            average_precision_score(truth, score), abs=1e-9
+        )
         assert row.roc_auc == pytest.approx(roc_auc_score(truth, score), abs=1e-9)
-        assert row.balanced_accuracy == pytest.approx(balanced_accuracy_score(truth, prediction), abs=1e-9)
+        assert row.balanced_accuracy == pytest.approx(
+            balanced_accuracy_score(truth, prediction), abs=1e-9
+        )
         assert (row.tp, row.fp, row.tn, row.fn) == (tp, fp, tn, fn)
         assert row.predicted_positive_rate == pytest.approx(prediction.mean(), abs=1e-9)
 
     computed = folds.groupby("model", as_index=False)[
         ["average_precision", "roc_auc", "balanced_accuracy"]
     ].agg(["mean", "std"])
-    computed.columns = ["model" if key == "model" else f"{key}_{stat}" for key, stat in computed.columns]
+    computed.columns = [
+        "model" if key == "model" else f"{key}_{stat}"
+        for key, stat in computed.columns
+    ]
 
     assert_frame_equal(computed, summary, check_exact=False, atol=1e-9, rtol=0)
 
 
-def test_small_cv_repeats_identically():
+def test_small_cv_repeats_identically() -> None:
 
     X, y, development, holdout = small_data()
     first = run_cv(X, y, development, holdout)
