@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "source": "https://archive.ics.uci.edu/dataset/179/secom",
+  "files": {
+    "secom.data": "20f0e7ee434f7dcbae0eea9ffff009a2b57f42d6b0dc9a5bd4f00782c0a3374c",
+    "secom_labels.data": "126884cf453705c9e61a903fe906f0665a3b45ce3639e621edc5c93c89627e03",
+    "secom.names": "6d91b0b46cdee03064ee3e3112f937c1b3f7fcd9933575794ec07974e6f1ea59"
+  },
+  "observations": 1567,
+  "numeric_predictors": 590,
+  "labels": {
+    "pass_0": 1463,
+    "fail_1": 104
+  },
+  "split_file": "data/splits/indices.json",
+  "split_sha256": "3d5f3ddaf4ccfdff63ecef8d495aabac94080d9fb6174a75da88fb3e8f3ff830"
+}
