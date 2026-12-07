@@ -1,0 +1,35 @@
+{
+  "experiment_id": "secom-v1-9329a52190585254",
+  "candidate": "gaussian_nb",
+  "interpretation": "exploratory",
+  "folds": 5,
+  "metrics": {
+    "average_precision": {
+      "mean": 0.06271842826146604,
+      "sample_sd": 0.006010993584705783
+    },
+    "roc_auc": {
+      "mean": 0.46838078179989945,
+      "sample_sd": 0.047508978698162826
+    },
+    "balanced_accuracy": {
+      "mean": 0.4789498491704374,
+      "sample_sd": 0.05005799905902972
+    },
+    "precision": {
+      "mean": 0.0632062214573536,
+      "sample_sd": 0.008272025748712906
+    },
+    "recall": {
+      "mean": 0.8066176470588236,
+      "sample_sd": 0.10060371397933568
+    }
+  },
+  "confusion": {
+    "tp": 67,
+    "fp": 993,
+    "tn": 177,
+    "fn": 16
+  },
+  "elapsed_seconds": 0.20334388300034334
+}

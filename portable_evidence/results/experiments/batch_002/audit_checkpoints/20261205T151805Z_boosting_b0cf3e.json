@@ -1,0 +1,238 @@
+{
+  "checked_utc": "2026-12-05T15:18:05.802317+00:00",
+  "protocol_sha256": "4ec7de06e959642a36e1d8f3e5e3f913a431bb149a0c689e2b4996648364bdc6",
+  "statuses": {
+    "planned": 31,
+    "completed": 28,
+    "failed": 0,
+    "skipped": 0
+  },
+  "problems": [],
+  "completed": [
+    {
+      "candidate_id": "E01",
+      "experiment_id": "secom-b002-fffae847f7672fa8",
+      "run_dir": "portable_evidence/results/experiments/batch_002/secom-b002-fffae847f7672fa8/20261205T150730Z-546c18ff",
+      "average_precision_mean": 0.20243722683661444,
+      "average_precision_sd": 0.037852922267680424,
+      "warnings": 0
+    },
+    {
+      "candidate_id": "E02",
+      "experiment_id": "secom-b002-5ada593734aa7bee",
+      "run_dir": "portable_evidence/results/experiments/batch_002/secom-b002-5ada593734aa7bee/20261205T150730Z-bcdd04bd",
+      "average_precision_mean": 0.2223018092328876,
+      "average_precision_sd": 0.03205655255728555,
+      "warnings": 0
+    },
+    {
+      "candidate_id": "E03",
+      "experiment_id": "secom-b002-97fa40213d88030f",
+      "run_dir": "portable_evidence/results/experiments/batch_002/secom-b002-97fa40213d88030f/20261205T150732Z-9caca899",
+      "average_precision_mean": 0.2340190678770225,
+      "average_precision_sd": 0.0738590991524731,
+      "warnings": 0
+    },
+    {
+      "candidate_id": "E04",
+      "experiment_id": "secom-b002-07c947dc61678af1",
+      "run_dir": "portable_evidence/results/experiments/batch_002/secom-b002-07c947dc61678af1/20261205T150733Z-bee19f61",
+      "average_precision_mean": 0.1915345974842191,
+      "average_precision_sd": 0.025993670307089083,
+      "warnings": 0
+    },
+    {
+      "candidate_id": "E05",
+      "experiment_id": "secom-b002-12743877b6ab7afe",
+      "run_dir": "portable_evidence/results/experiments/batch_002/secom-b002-12743877b6ab7afe/20261205T150737Z-9840ca26",
+      "average_precision_mean": 0.23436860063021356,
+      "average_precision_sd": 0.029892661470493596,
+      "warnings": 0
+    },
+    {
+      "candidate_id": "E06",
+      "experiment_id": "secom-b002-e6246b7afc12151b",
+      "run_dir": "portable_evidence/results/experiments/batch_002/secom-b002-e6246b7afc12151b/20261205T150744Z-1c983e33",
+      "average_precision_mean": 0.21282878310644038,
+      "average_precision_sd": 0.030478659034659367,
+      "warnings": 0
+    },
+    {
+      "candidate_id": "E07",
+      "experiment_id": "secom-b002-98607f8561ab13b1",
+      "run_dir": "portable_evidence/results/experiments/batch_002/secom-b002-98607f8561ab13b1/20261205T150755Z-b52a8bef",
+      "average_precision_mean": 0.1854252389568389,
+      "average_precision_sd": 0.03458022453964231,
+      "warnings": 0
+    },
+    {
+      "candidate_id": "E08",
+      "experiment_id": "secom-b002-a1f0524b154e8469",
+      "run_dir": "portable_evidence/results/experiments/batch_002/secom-b002-a1f0524b154e8469/20261205T150757Z-b60f43c3",
+      "average_precision_mean": 0.20634075431586202,
+      "average_precision_sd": 0.040388680533819915,
+      "warnings": 0
+    },
+    {
+      "candidate_id": "E09",
+      "experiment_id": "secom-b002-8e2cc534306e5401",
+      "run_dir": "portable_evidence/results/experiments/batch_002/secom-b002-8e2cc534306e5401/20261205T150801Z-39d39e86",
+      "average_precision_mean": 0.21363054565552933,
+      "average_precision_sd": 0.05339247592893402,
+      "warnings": 0
+    },
+    {
+      "candidate_id": "E10",
+      "experiment_id": "secom-b002-38d7af48c340b79a",
+      "run_dir": "portable_evidence/results/experiments/batch_002/secom-b002-38d7af48c340b79a/20261205T150818Z-32319cf4",
+      "average_precision_mean": 0.20429517622503585,
+      "average_precision_sd": 0.029973371994926133,
+      "warnings": 0
+    },
+    {
+      "candidate_id": "R01",
+      "experiment_id": "secom-b002-48679b291e1332f1",
+      "run_dir": "portable_evidence/results/experiments/batch_002/secom-b002-48679b291e1332f1/20261205T150843Z-0062e1e0",
+      "average_precision_mean": 0.19653994334709163,
+      "average_precision_sd": 0.03660231736541734,
+      "warnings": 0
+    },
+    {
+      "candidate_id": "R02",
+      "experiment_id": "secom-b002-c2f9254a1381c066",
+      "run_dir": "portable_evidence/results/experiments/batch_002/secom-b002-c2f9254a1381c066/20261205T150847Z-5af004bb",
+      "average_precision_mean": 0.21008864849251768,
+      "average_precision_sd": 0.03848795265843356,
+      "warnings": 0
+    },
+    {
+      "candidate_id": "R03",
+      "experiment_id": "secom-b002-8e34d666051d6f43",
+      "run_dir": "portable_evidence/results/experiments/batch_002/secom-b002-8e34d666051d6f43/20261205T150855Z-9d227a5a",
+      "average_precision_mean": 0.2223459802416615,
+      "average_precision_sd": 0.04614060302840389,
+      "warnings": 0
+    },
+    {
+      "candidate_id": "R04",
+      "experiment_id": "secom-b002-02841d4c66fcb72c",
+      "run_dir": "portable_evidence/results/experiments/batch_002/secom-b002-02841d4c66fcb72c/20261205T150859Z-582d2cb9",
+      "average_precision_mean": 0.20957295689882235,
+      "average_precision_sd": 0.03953939151209519,
+      "warnings": 0
+    },
+    {
+      "candidate_id": "R05",
+      "experiment_id": "secom-b002-7136e0d2ef17651b",
+      "run_dir": "portable_evidence/results/experiments/batch_002/secom-b002-7136e0d2ef17651b/20261205T150902Z-6325b207",
+      "average_precision_mean": 0.19594940036602854,
+      "average_precision_sd": 0.03566110839182324,
+      "warnings": 0
+    },
+    {
+      "candidate_id": "R06",
+      "experiment_id": "secom-b002-84f137e7a62c71bb",
+      "run_dir": "portable_evidence/results/experiments/batch_002/secom-b002-84f137e7a62c71bb/20261205T150925Z-837791e1",
+      "average_precision_mean": 0.1895750425068094,
+      "average_precision_sd": 0.05015586583152885,
+      "warnings": 0
+    },
+    {
+      "candidate_id": "R07",
+      "experiment_id": "secom-b002-fcd456d650df29a2",
+      "run_dir": "portable_evidence/results/experiments/batch_002/secom-b002-fcd456d650df29a2/20261205T151010Z-ddb8d9b6",
+      "average_precision_mean": 0.15589786880391396,
+      "average_precision_sd": 0.04804088969511254,
+      "warnings": 0
+    },
+    {
+      "candidate_id": "R08",
+      "experiment_id": "secom-b002-3b95c0b9ba5e82ab",
+      "run_dir": "portable_evidence/results/experiments/batch_002/secom-b002-3b95c0b9ba5e82ab/20261205T151019Z-eef62dd4",
+      "average_precision_mean": 0.18854669107406424,
+      "average_precision_sd": 0.057415983563026095,
+      "warnings": 0
+    },
+    {
+      "candidate_id": "H01",
+      "experiment_id": "secom-b002-1b5372bf75cb80b7",
+      "run_dir": "portable_evidence/results/experiments/batch_002/secom-b002-1b5372bf75cb80b7/20261205T151128Z-455849d2",
+      "average_precision_mean": 0.1871285811242994,
+      "average_precision_sd": 0.04294951078020619,
+      "warnings": 0
+    },
+    {
+      "candidate_id": "H02",
+      "experiment_id": "secom-b002-5962f545c452fb95",
+      "run_dir": "portable_evidence/results/experiments/batch_002/secom-b002-5962f545c452fb95/20261205T151222Z-3eaa05dd",
+      "average_precision_mean": 0.19399406364121963,
+      "average_precision_sd": 0.037053042834179026,
+      "warnings": 0
+    },
+    {
+      "candidate_id": "H03",
+      "experiment_id": "secom-b002-43cac2ebe9e9cd24",
+      "run_dir": "portable_evidence/results/experiments/batch_002/secom-b002-43cac2ebe9e9cd24/20261205T151311Z-ad260362",
+      "average_precision_mean": 0.16423576121635058,
+      "average_precision_sd": 0.025874492038943497,
+      "warnings": 0
+    },
+    {
+      "candidate_id": "H04",
+      "experiment_id": "secom-b002-c872b12ed68f9a34",
+      "run_dir": "portable_evidence/results/experiments/batch_002/secom-b002-c872b12ed68f9a34/20261205T151409Z-5079ef4f",
+      "average_precision_mean": 0.16573681289649,
+      "average_precision_sd": 0.022015466829442384,
+      "warnings": 0
+    },
+    {
+      "candidate_id": "H05",
+      "experiment_id": "secom-b002-4fc855de053d0723",
+      "run_dir": "portable_evidence/results/experiments/batch_002/secom-b002-4fc855de053d0723/20261205T151459Z-bce88388",
+      "average_precision_mean": 0.19328322830567307,
+      "average_precision_sd": 0.041882239913612444,
+      "warnings": 0
+    },
+    {
+      "candidate_id": "H06",
+      "experiment_id": "secom-b002-673a6b92522437c2",
+      "run_dir": "portable_evidence/results/experiments/batch_002/secom-b002-673a6b92522437c2/20261205T151551Z-b058cbc7",
+      "average_precision_mean": 0.1816030144046989,
+      "average_precision_sd": 0.05301829038442729,
+      "warnings": 0
+    },
+    {
+      "candidate_id": "H07",
+      "experiment_id": "secom-b002-39faa051e04e75a9",
+      "run_dir": "portable_evidence/results/experiments/batch_002/secom-b002-39faa051e04e75a9/20261205T151640Z-c2ff6cc9",
+      "average_precision_mean": 0.1848775973723825,
+      "average_precision_sd": 0.02014522643074928,
+      "warnings": 0
+    },
+    {
+      "candidate_id": "H08",
+      "experiment_id": "secom-b002-bab805141104e0eb",
+      "run_dir": "portable_evidence/results/experiments/batch_002/secom-b002-bab805141104e0eb/20261205T151651Z-4370222a",
+      "average_precision_mean": 0.19358993669114638,
+      "average_precision_sd": 0.047773339370214156,
+      "warnings": 0
+    },
+    {
+      "candidate_id": "G01",
+      "experiment_id": "secom-b002-55a9e8dd8a82bda1",
+      "run_dir": "portable_evidence/results/experiments/batch_002/secom-b002-55a9e8dd8a82bda1/20261205T151723Z-3cb1c5e1",
+      "average_precision_mean": 0.20764492990775446,
+      "average_precision_sd": 0.11115878067592978,
+      "warnings": 0
+    },
+    {
+      "candidate_id": "G02",
+      "experiment_id": "secom-b002-3a52eb091f3f0bdd",
+      "run_dir": "portable_evidence/results/experiments/batch_002/secom-b002-3a52eb091f3f0bdd/20261205T151759Z-8bc6c2f0",
+      "average_precision_mean": 0.1887481513376014,
+      "average_precision_sd": 0.08910831788786247,
+      "warnings": 0
+    }
+  ],
+  "test_evaluated": false
+}

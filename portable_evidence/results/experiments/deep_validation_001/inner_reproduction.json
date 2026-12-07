@@ -1,0 +1,8 @@
+{
+  "experiment_id": "deep_nested_inner_independent_reproduction_v1",
+  "candidate_fold_checks": 75,
+  "score_rows": 25060,
+  "threshold_checks": 5,
+  "max_ap_error": 0.0,
+  "elapsed_seconds": 32.19505465399925
+}

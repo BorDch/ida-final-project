@@ -1,0 +1,76 @@
+outer_fold,candidate_id,inner_fold,ap,fit_predict_seconds,warnings,train_positive,validation_positive
+1,F12,1,0.10077646612556909,0.030462369999440853,"[""'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.""]",44,22
+1,F12,2,0.121593275307466,0.028528974999062484,"[""'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.""]",44,22
+1,F12,3,0.19954583693963343,0.026470519000213244,"[""'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.""]",44,22
+1,E02,1,0.16271073593118196,0.2190954600009718,[],44,22
+1,E02,2,0.19757357856378147,0.22371568999915326,[],44,22
+1,E02,3,0.23477205535008486,0.22982874499939498,[],44,22
+1,E03,1,0.14015979799180472,0.2080085199995665,[],44,22
+1,E03,2,0.2224240525010267,0.22293092499967315,[],44,22
+1,E03,3,0.26439011911381005,0.21188795499983826,[],44,22
+1,R03,1,0.21290094131096593,0.9279953240002214,[],44,22
+1,R03,2,0.20060473144761076,0.945124339999893,[],44,22
+1,R03,3,0.2268861992258,0.9811979669993889,[],44,22
+1,E05,1,0.22334811259357762,0.497898419998819,[],44,22
+1,E05,2,0.22673862380968807,0.5175711209994915,[],44,22
+1,E05,3,0.2360783637150181,0.5354832360008004,[],44,22
+2,F12,1,0.15833097049990594,0.031086286000572727,"[""'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.""]",44,22
+2,F12,2,0.08573487449812499,0.02617335099967022,"[""'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.""]",44,22
+2,F12,3,0.08592637239552212,0.027161837999301497,"[""'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.""]",44,22
+2,E02,1,0.26262357194723496,0.217630391000057,[],44,22
+2,E02,2,0.12013073863893392,0.2226602049995563,[],44,22
+2,E02,3,0.18772621687369961,0.2259374770001159,[],44,22
+2,E03,1,0.19769865755343347,0.20766322500094248,[],44,22
+2,E03,2,0.14914509562599493,0.20881153700065624,[],44,22
+2,E03,3,0.17130299449732986,0.2150108759997238,[],44,22
+2,R03,1,0.25077955436882937,1.0083580699993036,[],44,22
+2,R03,2,0.1454319826195738,0.9757534740001574,[],44,22
+2,R03,3,0.2647273486943746,0.9587233120000747,[],44,22
+2,E05,1,0.2755137961539429,0.5118597830005456,[],44,22
+2,E05,2,0.14058063801008086,0.518768027999613,[],44,22
+2,E05,3,0.2134749225604743,0.5313315530002001,[],44,22
+3,F12,1,0.1036504995080962,0.027064914000220597,"[""'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.""]",44,22
+3,F12,2,0.13111729192544985,0.027137770999615896,"[""'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.""]",44,22
+3,F12,3,0.1883178373566709,0.02664771300078428,"[""'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.""]",44,22
+3,E02,1,0.133307941909571,0.2276859229987167,[],44,22
+3,E02,2,0.1795158641095615,0.2282775709991256,[],44,22
+3,E02,3,0.3285513160652666,0.23034676099996432,[],44,22
+3,E03,1,0.17018104732804054,0.21172844000102486,[],44,22
+3,E03,2,0.1340483245127981,0.22485697199954302,[],44,22
+3,E03,3,0.3978203998111344,0.21276471499913896,[],44,22
+3,R03,1,0.1761921869405093,0.9897375290001946,[],44,22
+3,R03,2,0.2125736632708043,0.9808052910011611,[],44,22
+3,R03,3,0.29986297707450593,0.9750378549997549,[],44,22
+3,E05,1,0.14332896285793417,0.5186572910006362,[],44,22
+3,E05,2,0.17453420926266439,0.5292542280003545,[],44,22
+3,E05,3,0.38207420581358964,0.5437999270016007,[],44,22
+4,F12,1,0.10383954853774448,0.027308624999932363,"[""'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.""]",44,23
+4,F12,2,0.15854386081065108,0.02787315800014767,"[""'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.""]",45,22
+4,F12,3,0.16399645579842093,0.02639897100016242,"[""'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.""]",45,22
+4,E02,1,0.14508764532662413,0.22956429999976535,[],44,23
+4,E02,2,0.1887403654286191,0.23410638400127937,[],45,22
+4,E02,3,0.15170961590733895,0.23258573400016758,[],45,22
+4,E03,1,0.12742912308651633,0.2090596590005589,[],44,23
+4,E03,2,0.19973468531256003,0.22034515700033808,[],45,22
+4,E03,3,0.19814916193993395,0.22138598499986983,[],45,22
+4,R03,1,0.17656174406565758,0.9794745340004738,[],44,23
+4,R03,2,0.13686164928379702,1.0533769890007534,[],45,22
+4,R03,3,0.1397772590810801,1.012190276000183,[],45,22
+4,E05,1,0.1516610768957333,0.5339773329997115,[],44,23
+4,E05,2,0.17258095514715022,0.5551236350002,[],45,22
+4,E05,3,0.1588601736557177,0.5523897130005935,[],45,22
+5,F12,1,0.11072745051979076,0.02616066900009173,"[""'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.""]",44,23
+5,F12,2,0.09409160766712896,0.02685829999973066,"[""'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.""]",45,22
+5,F12,3,0.12047225882807747,0.02497845600009896,"[""'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.""]",45,22
+5,E02,1,0.15709259749552984,0.22881008999866026,[],44,23
+5,E02,2,0.22119333377544748,0.23775108299923886,[],45,22
+5,E02,3,0.12917161652646736,0.22625103599966678,[],45,22
+5,E03,1,0.16993755249812006,0.21332928400079254,[],44,23
+5,E03,2,0.25204091068756385,0.21919608000098378,[],45,22
+5,E03,3,0.1328668797129759,0.21710090600026888,[],45,22
+5,R03,1,0.15242734685032483,1.0180624469994655,[],44,23
+5,R03,2,0.24826652381111353,0.9947228420005558,[],45,22
+5,R03,3,0.0902743254977724,0.9234836480009108,[],45,22
+5,E05,1,0.15912451016566237,0.5339146049991541,[],44,23
+5,E05,2,0.2074024043241362,0.5523651460007386,[],45,22
+5,E05,3,0.10719623274646178,0.5232698260006146,[],45,22

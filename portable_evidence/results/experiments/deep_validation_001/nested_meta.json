@@ -1,0 +1,17 @@
+{
+  "experiment_id": "deep_nested_v1",
+  "outer_seed": 20260401,
+  "inner_seeds": [
+    20260402,
+    20260403,
+    20260404,
+    20260405,
+    20260406
+  ],
+  "elapsed_seconds": 50.985022437000225,
+  "development_count": 1253,
+  "holdout_count": 314,
+  "data_manifest_sha256": "97a729a502377e518646fd2ca0ddf60bd41d35c45c306722553c1b2a1923e9e4",
+  "split_sha256": "3d5f3ddaf4ccfdff63ecef8d495aabac94080d9fb6174a75da88fb3e8f3ff830",
+  "protocol_sha256": "108b6d18927bc1f53f5beee047e7429894f30cbdae1be8cc43fb01fe388183e5"
+}

@@ -1,0 +1,35 @@
+{
+  "experiment_id": "secom-v1-ef0a9560316b260e",
+  "candidate": "lda_shrinkage_auto",
+  "interpretation": "exploratory",
+  "folds": 5,
+  "metrics": {
+    "average_precision": {
+      "mean": 0.16624836668064352,
+      "sample_sd": 0.017438424283655295
+    },
+    "roc_auc": {
+      "mean": 0.6859539969834086,
+      "sample_sd": 0.04229154185093552
+    },
+    "balanced_accuracy": {
+      "mean": 0.5599924585218703,
+      "sample_sd": 0.02290887124780556
+    },
+    "precision": {
+      "mean": 0.23158730158730162,
+      "sample_sd": 0.036578606548665515
+    },
+    "recall": {
+      "mean": 0.15588235294117647,
+      "sample_sd": 0.05024808695079378
+    }
+  },
+  "confusion": {
+    "tp": 13,
+    "fp": 42,
+    "tn": 1128,
+    "fn": 70
+  },
+  "elapsed_seconds": 0.5070982470024319
+}

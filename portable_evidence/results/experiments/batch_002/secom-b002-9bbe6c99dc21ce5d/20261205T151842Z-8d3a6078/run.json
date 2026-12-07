@@ -1,0 +1,44 @@
+{
+  "run_id": "20261205T151842Z-8d3a6078",
+  "candidate_id": "F07",
+  "experiment_id": "secom-b002-9bbe6c99dc21ce5d",
+  "started_utc": "2026-12-05T15:18:42.681617+00:00",
+  "elapsed_seconds": 0.3968237040025997,
+  "reused_from": null,
+  "test_evaluated": false,
+  "git_commit": "8727c997da9d781f7d7932362a2e4cf74d5ccd90",
+  "git_dirty": true,
+  "thread_limits": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "warnings": [
+    {
+      "fold": 1,
+      "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+    },
+    {
+      "fold": 2,
+      "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+    },
+    {
+      "fold": 3,
+      "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+    },
+    {
+      "fold": 4,
+      "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+    },
+    {
+      "fold": 5,
+      "message": "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
+    }
+  ],
+  "checksums": {
+    "folds.csv": "4067b6577406af2fd952d6df7c2cc87299731b6dfc4b41b0fb83acc6401fb949",
+    "oof.csv": "70f5042f559148b3eccc08295c7102e76dc2afa1ccf31eaf09baea1777a353f9",
+    "summary.json": "4fb2069502e8bdcc33df31e694d70d554d9a17bf2925ad7080a1fd459fb7544e"
+  },
+  "config_sha256": "9bbe6c99dc21ce5d4ff2324e4958bbc9f4a11211c3dd61a11696fa8026836609"
+}

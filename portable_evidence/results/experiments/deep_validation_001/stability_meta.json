@@ -1,0 +1,10 @@
+{
+  "experiment_id": "deep_stability_v1",
+  "seeds": [
+    11,
+    23,
+    37
+  ],
+  "elapsed_seconds": 36.93349843999931,
+  "dependent_assessments": true
+}

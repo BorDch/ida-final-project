@@ -1,0 +1,35 @@
+{
+  "experiment_id": "secom-v1-055e99a1a18c01cd",
+  "candidate": "logistic_l2_c1_pca_10",
+  "interpretation": "exploratory",
+  "folds": 5,
+  "metrics": {
+    "average_precision": {
+      "mean": 0.13252993566739127,
+      "sample_sd": 0.06392545618858896
+    },
+    "roc_auc": {
+      "mean": 0.6248146053293112,
+      "sample_sd": 0.07653521871972609
+    },
+    "balanced_accuracy": {
+      "mean": 0.6135778029160381,
+      "sample_sd": 0.05872090866194061
+    },
+    "precision": {
+      "mean": 0.10653782053046068,
+      "sample_sd": 0.025899929287707714
+    },
+    "recall": {
+      "mean": 0.5801470588235295,
+      "sample_sd": 0.10249377565707543
+    }
+  },
+  "confusion": {
+    "tp": 48,
+    "fp": 413,
+    "tn": 757,
+    "fn": 35
+  },
+  "elapsed_seconds": 0.4911203570009093
+}

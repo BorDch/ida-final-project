@@ -1,0 +1,14 @@
+{
+  "original_features": 590,
+  "nonconstant_features": 474,
+  "numerical_rank": 469,
+  "near_zero_eigenvalues": 5,
+  "criteria": {
+    "kaiser_gt_1": 113,
+    "broken_stick_above_count": 79,
+    "broken_stick_prefix": 79,
+    "condition_sigma_10": 202,
+    "condition_lambda_10": 54
+  },
+  "elapsed_seconds": 0.991363174000071
+}

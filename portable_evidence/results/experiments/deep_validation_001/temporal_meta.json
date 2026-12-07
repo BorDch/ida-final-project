@@ -1,0 +1,10 @@
+{
+  "experiment_id": "deep_temporal_v1",
+  "elapsed_seconds": 6.589539888000218,
+  "boundaries": [
+    751,
+    877,
+    1002
+  ],
+  "repeated_timestamp_count": 22
+}

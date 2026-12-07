@@ -1,0 +1,10 @@
+# Batch 001 verification
+
+- Final execution: 19 of 19 requested configurations completed; none failed or were skipped. Summed per-configuration wall time was 31.9 seconds with BLAS, OpenMP, and MKL threads limited to one. The final execution and report generation took 32.4 seconds. Earlier verification and superseded exploratory runs remain in separate no-clobber run directories.
+- Baseline parity: the L2 logistic C=1 control matched all five saved fold metrics and all 1,253 OOF row IDs, labels, fold assignments, and 0.5 decisions. Maximum probability difference from the legacy ten-decimal CSV was 4.997e-11 against a 1e-9 tolerance.
+- Test suite: `MPLCONFIGDIR=/tmp/ida-secom-batch-mpl OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv/bin/python -m pytest -q` finished with **17 passed in 3.35 seconds**. The new checks verify candidate coverage, deterministic IDs, holdout overlap rejection, development and fold hashes, OOF coverage, metric recomputation, output checksums, and exact OOF repeatability where a configuration has two runs.
+- Data identity: the three raw-file SHA-256 values and saved split SHA-256 match `data/manifest.json`. `git diff --exit-code` found no change in the manifest, split, or tracked legacy results. The held-out rows were never fitted or scored in Batch 001; each run records `test_evaluated: false`.
+- Runtime warnings: the final set has no convergence warnings. Scikit-learn deprecation warnings for explicit logistic `penalty` and RBF SVM `probability=True` are retained in run metadata. The earlier linear SVM C=1 run with a convergence warning was superseded by a distinct, completed configuration using `max_iter=10000`.
+- OOF precision: ExtraTrees has near-tied probabilities. Use `pandas.read_csv(path, float_precision="round_trip")` to recompute AP from its decimal OOF CSV without changing the ties.
+
+The results are exploratory matched-fold screening estimates, not an unbiased claim about a selected winner. No held-out test evaluation or threshold tuning was performed.

@@ -1,0 +1,5 @@
+{
+  "experiment_id": "deep_fixed_outer_references_v1",
+  "purpose": "paired diagnosis only; excluded from nested candidate selection",
+  "elapsed_seconds": 14.226290777998656
+}
