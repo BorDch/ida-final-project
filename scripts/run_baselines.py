@@ -1,22 +1,14 @@
-from pathlib import Path
+"""Run the donor audit and the active SVM-only SECOM imputation comparison."""
 
-from secom_baselines.data import load_verified_data
-from secom_baselines.experiment import run_cv, split_indices, write_results
+from threadpoolctl import threadpool_limits
 
-project_root = Path(__file__).resolve().parents[1]
+from audit_secom_donors import main as audit_donors
+from compare_secom_imputers import run
+from report_svm_imputation import main as report_results
 
-features, target, _timestamps, manifest = load_verified_data(
-    project_root / "data" / "raw",
-    project_root / "data" / "manifest.json",
-)
 
-development, holdout = split_indices(
-    target,
-    project_root / "data" / "splits" / "indices.json",
-    manifest["split_sha256"],
-)
-
-folds, summary, oof = run_cv(features, target, development, holdout)
-write_results(folds, summary, oof, project_root / "results")
-
-print(summary.to_string(index=False))
+if __name__ == "__main__":
+    with threadpool_limits(limits=1):
+        audit_donors()
+        run()
+        report_results()
