@@ -2,7 +2,10 @@
 
 The source commit contains the engine, protocols, tests, and reproduction tools.
 The later evidence commit contains `portable_evidence/`. Historical outputs in
-`results/experiments/` are local records and are never rewritten. The provenance
+`results/experiments/` are local records and must not be regenerated. Five ignored
+local deep-validation files were inadvertently regenerated in Iteration 11A;
+see [the integrity investigation](integration/ITERATION_11B_ARTIFACT_INTEGRITY.md).
+The committed portable tree is the finalized snapshot. The provenance
 manifest gives both the historical SHA-256 and the SHA-256 of every portable copy.
 Changed files are explicitly marked; their hashes are not historical fingerprints.
 
@@ -42,7 +45,7 @@ PYTHONPATH=src:scripts OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=
 SECOM_PORTABLE_EVIDENCE=1 PYTHONPATH=src:scripts OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv/bin/python scripts/verify_iteration_07.py
 ```
 
-For the stronger local audit, retain the historical `results/experiments/`
+For a local-original byte audit, retain the historical `results/experiments/`
 directory and separately download the three UCI files into `data/raw/` before:
 
 ```sh
@@ -50,7 +53,9 @@ directory and separately download the three UCI files into `data/raw/` before:
 PYTHONPATH=src:scripts OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv/bin/python scripts/verify_iteration_07.py
 ```
 
-The portable hash check needs no raw data. The portable scientific audit needs
+The local-original audit currently fails on the five divergent regenerated files;
+do not change their expected hashes to hide this. Use the portable commands above
+for the finalized evidence. The portable hash check needs no raw data. The portable scientific audit needs
 the separately downloaded raw data; the historical audit additionally needs
 the retained original artifacts. Neither command fits models or scores the
 held-out test set.

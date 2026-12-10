@@ -1,5 +1,7 @@
 # SECOM preprocessing integration contract
 
+> Historical draft. See the [current reproducibility guide](../REPRODUCIBILITY.md) for the integrated workflow.
+
 **DRAFT — NOT YET AGREED · v0.1**
 
 For review by Igor and Boris before any integration or merge. This document proposes an interface for Igor's imputation work; it does not select an imputation method or report new results.

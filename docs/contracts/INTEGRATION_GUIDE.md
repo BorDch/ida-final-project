@@ -1,5 +1,7 @@
 # Igor integration guide
 
+> Historical draft. See the [current reproducibility guide](../REPRODUCIBILITY.md) for the integrated workflow.
+
 This guide accompanies [IMPUTATION_CONTRACT_v0.1.md](IMPUTATION_CONTRACT_v0.1.md), which is **DRAFT — NOT YET AGREED**. It describes how to review compatibility without changing the verified baseline or requiring Igor to rewrite existing work first.
 
 ## Run the existing project

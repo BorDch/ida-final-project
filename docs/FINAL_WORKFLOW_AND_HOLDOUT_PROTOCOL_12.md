@@ -1,0 +1,22 @@
+# Proposed final workflow and once-only holdout protocol — for human approval
+
+**Status: proposal, not a frozen or evaluated workflow.** This document uses only existing development evidence. It does not authorize a holdout run.
+
+## Proposed simple workflow
+
+Use the fixed **E02 ExtraTrees** candidate with its original training-fold pipeline: `SimpleImputer(strategy='median', keep_empty_features=True)`, `VarianceThreshold(threshold=0)`, `StandardScaler()`, and `ExtraTreesClassifier(n_estimators=200, min_samples_leaf=2, class_weight='balanced', n_jobs=1, random_state=42)` with sklearn defaults for other parameters, including `max_features='sqrt'`. Original input is the 590 numeric sensors in `sensor_000`–`sensor_589` order. Positive class is `1 = failure`; timestamps are excluded.
+
+This is defensible as a **simple review candidate**: it is a prespecified historical configuration, avoids tuning new imputation or classifier parameters, has a portable audit trail, achieved exploratory mean fold AP 0.2223, exceeded E05 on five later fixed outer-fold diagnostics, and retained higher AP than the indicator and independent KNN5 variants for this classifier. Those observations are all development-based and do **not** prove E02 is best. The nested selector itself did not choose E02, and chronological sensitivity warns against equating random CV with prospective performance.
+
+The proposal does **not** include learned threshold tuning or calibration. It is a failure-ranking workflow. At deployment, ranking would need a separately agreed inspection capacity and costs. For the one-time scientific evaluation, retain the classifier's default 0.5 decision only as a diagnostic, not an operating recommendation. No new classifier or imputer search is permitted after viewing holdout results.
+
+## Once-only holdout protocol, pending approval
+
+1. **Freeze and sign:** record the exact candidate configuration above, source commit, Python/sklearn/numpy versions, raw-file and split SHA-256, feature-order manifest, positive label, preprocessing order, and metrics in a dated approval record before opening the holdout evaluation path. Confirm no Igor method or threshold is silently substituted.
+2. **Train once:** load fingerprint-verified UCI files; validate the saved `data/splits/indices.json` without regenerating it. Fit the full pipeline on all 1,253 development rows and their labels only. The imputer, variance filter, scaler, and classifier each learn from those development rows. Never fit or tune on the 314 holdout rows or labels.
+3. **Score once:** transform the 314 held-out sensor rows with the fitted pipeline and save their failure-class probabilities, default 0.5 decisions, original row IDs, and immutable configuration into a new no-clobber result directory. Hash and freeze that score file **before** joining labels. Verify exactly 314 unique holdout IDs, no development IDs, original order, finite outputs, and no duplicated scoring attempt.
+4. **Prespecified metrics:** only after the score file is frozen, join the original holdout labels by row ID and verify `0=pass, 1=failure`. Calculate primary AP for failure class 1; secondary ROC-AUC, balanced accuracy, TP/FP/TN/FN, precision, recall, and a fixed 10% inspection scenario. For the latter, review `ceil(0.10 × 314) = 32` cases by descending probability, resolving score ties by ascending original row ID. Report positives found, precision, and recall. Report failure prevalence so AP has context. Do not choose a new threshold from these labels.
+5. **Uncertainty and interpretation:** describe the single holdout sample size and positive count without treating it as repeated trials; any interval must be prespecified and carefully qualified. Report AP separately from thresholded decisions and inspection counts. Compare with development figures descriptively, without retrofitting models or conclusions to holdout performance.
+6. **Independent audit and freeze:** independently recompute all metrics from the saved exact-score predictions; hash the configuration, model metadata, predictions, and report. Publish the result once with any deviations. If an implementation error occurs, preserve the failed attempt and seek explicit review before a corrected run. No additional model selection or repeat holdout scoring follows.
+
+**Approval still needed:** final workflow choice, inspection-budget relevance, metric list, and timing of the one-time holdout run. Official course requirements and Igor's method attribution remain separate decisions.
