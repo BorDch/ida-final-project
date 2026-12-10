@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "status": "uncommitted_review_copy",
+  "original_portable_evidence_untouched": true,
+  "files": [
+    {
+      "source": "results/experiments/pca_course_13/configuration.json",
+      "copy": "evidence_13/pca_course/configuration.json",
+      "sha256": "e076a4e8905700e244cdfaf0ad01ffe46ffcdf44f260e1def7a91e037d29d715",
+      "bytes": 12920
+    },
+    {
+      "source": "results/experiments/pca_course_13/dimension_counts.csv",
+      "copy": "evidence_13/pca_course/dimension_counts.csv",
+      "sha256": "1dd54db7cadad12108dda05fcf4d2a86a2db5b6b761a680e7a2b06b0ff5ddfa5",
+      "bytes": 430
+    },
+    {
+      "source": "results/experiments/pca_course_13/fingerprints.json",
+      "copy": "evidence_13/pca_course/fingerprints.json",
+      "sha256": "32c237761637ad611841f6d828a6e17d6cb1f75f4b30fd33111ef1dabb180b8d",
+      "bytes": 360
+    },
+    {
+      "source": "results/experiments/pca_course_13/fingerprints_final.json",
+      "copy": "evidence_13/pca_course/fingerprints_final.json",
+      "sha256": "0742c3e461bab9a994bf5cad065e7986357803ca939ab739117502cf491b036d",
+      "bytes": 554
+    },
+    {
+      "source": "results/experiments/pca_course_13/fold_results.csv",
+      "copy": "evidence_13/pca_course/fold_results.csv",
+      "sha256": "ed1ab5788b0a0e6873a5ef105d697bda67aafeae5336cf2a753b1f3f14d2082b",
+      "bytes": 13038
+    },
+    {
+      "source": "results/experiments/pca_course_13/independent_verification.json",
+      "copy": "evidence_13/pca_course/independent_verification.json",
+      "sha256": "0612918b32a57428fb591447503f5a44fd93ee2beb458ba247cf63424c82138a",
+      "bytes": 256
+    },
+    {
+      "source": "results/experiments/pca_course_13/oof.csv",
+      "copy": "evidence_13/pca_course/oof.csv",
+      "sha256": "04c15445eb56441f444528cad6d267ad54a08bb63210614b156142aad350c983",
+      "bytes": 305868
+    }
+  ]
+}

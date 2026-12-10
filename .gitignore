@@ -13,3 +13,8 @@ data/raw/
 *.key
 
 data/imputed/
+
+/data/raw
+/incoming/
+/results/experiments/
+/results/*.png

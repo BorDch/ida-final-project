@@ -1,5 +1,6 @@
-"""Independently verify saved predictions and write gate-level scientific reports."""
+"""Verify saved predictions read-only; optionally render reports elsewhere."""
 
+import argparse
 import json
 import time
 from collections import Counter
@@ -14,7 +15,7 @@ from sklearn.metrics import average_precision_score, brier_score_loss, log_loss,
 
 from secom_baselines.batch2_engine import top_k_metrics
 from secom_baselines.data import sha256_file
-from run_deep_validation import ROOT, load_development, update_manifest
+from run_deep_validation import ROOT, load_development
 
 
 def table(frame: pd.DataFrame, columns: list[str]) -> str:
@@ -117,7 +118,7 @@ def verify() -> dict:
             "holdout_predictions": 0}
 
 
-def write_reports(audit: dict) -> None:
+def write_reports(audit: dict, output_dir: Path) -> None:
     """Report completed gates with fold variability and explicit limitations."""
 
     folds = json.loads((ROOT / "nested_folds.json").read_text())
@@ -156,7 +157,7 @@ support significance claims. Inner scores, selected configurations, fold IDs,
 full OOF probabilities, default decisions, thresholds, and timings are saved.
 All outer validation IDs were absent from every corresponding inner split.
 """
-    (ROOT / "02_NESTED_REPORT.md").write_text(nested_report)
+    (output_dir / "02_NESTED_REPORT.md").write_text(nested_report)
     spectrum = pd.read_csv(ROOT / "pca_spectrum.csv")
     descriptive = json.loads((ROOT / "pca_descriptive.json").read_text())
     dimensions = pd.read_csv(ROOT / "pca_fold_dimensions.csv")
@@ -190,7 +191,7 @@ defining Broken Stick and Condition Number 10 were not present in the
 repository, so these conventions are provisional until lecturer confirmation.
 These are exploratory development folds previously used for screening.
 """
-    (ROOT / "03_DIMENSIONALITY_REPORT.md").write_text(pca_report)
+    (output_dir / "03_DIMENSIONALITY_REPORT.md").write_text(pca_report)
     ranking_rows = []
     for label in ("05", "10", "20"):
         ranking_rows.append({"budget": label + "%",
@@ -215,7 +216,7 @@ These are exploratory development folds previously used for screening.
                                 "positives": int(part.y_true.sum()),
                                 "mean_score": float(part.score.mean()) if len(part) else np.nan,
                                 "observed_rate": float(part.y_true.mean()) if len(part) else np.nan})
-    pd.DataFrame(reliability).to_csv(ROOT / "calibration_reliability.csv", index=False)
+    pd.DataFrame(reliability).to_csv(output_dir / "calibration_reliability.csv", index=False)
     fig, axes = plt.subplots(1, 2, figsize=(10, 4))
     axes[0].bar(ranking.budget, ranking.precision_mean, label="Precision")
     axes[0].plot(ranking.budget, ranking.recall_mean, color="darkred", marker="o", label="Recall")
@@ -230,7 +231,7 @@ These are exploratory development folds previously used for screening.
                 title="E05 reliability, pooled outer predictions")
     axes[1].legend()
     fig.tight_layout()
-    fig.savefig(ROOT / "operational_figures.png", dpi=160)
+    fig.savefig(output_dir / "operational_figures.png", dpi=160)
     plt.close(fig)
     operational = f"""# Gate 4 — operational ranking, thresholds and calibration
 
@@ -259,7 +260,7 @@ reliability bins are sparse or empty. Brier and log loss should be read with
 that limitation. The selected workflow nested scores and E05 calibration
 scores answer different questions; neither is an independent confirmation.
 """
-    (ROOT / "04_OPERATIONAL_EVALUATION.md").write_text(operational)
+    (output_dir / "04_OPERATIONAL_EVALUATION.md").write_text(operational)
     temporal = pd.read_csv(ROOT / "temporal_windows.csv")
     temporal_display = temporal[["window", "candidate_id", "train_rows", "validation_rows",
                                  "validation_positive", "ap", "roc_auc",
@@ -282,11 +283,11 @@ mechanism. Missingness fractions are shown; a full covariate-shift diagnosis
 would need more observations and domain context. Fixed models were never tuned
 on chronological validation labels. Exact date ranges and predictions are saved.
 """
-    (ROOT / "05_TEMPORAL_ROBUSTNESS.md").write_text(temporal_report)
+    (output_dir / "05_TEMPORAL_ROBUSTNESS.md").write_text(temporal_report)
     stability = pd.read_csv(ROOT / "stability_folds.csv")
     seed_means = stability.groupby(["seed", "candidate_id"]).ap.mean().unstack()
     stability_report = "# Gate 6 — optional repeated CV\n\nThree prespecified seeds, 11, 23, 37, five folds each. Scores share observations and are dependent.\n\n" + table(seed_means.round(4).reset_index(), list(seed_means.reset_index().columns)) + "\n\nThis assesses rank variation only. No candidate set was expanded. Feature-importance, redundancy, and score-uncertainty experiments were skipped because repeated CV sufficed as the optional stability study.\n"
-    (ROOT / "06_STABILITY_REPORT.md").write_text(stability_report)
+    (output_dir / "06_STABILITY_REPORT.md").write_text(stability_report)
     elapsed = time.monotonic() - 12825.282635559
     final = f"""# SECOM deep validation — final scientific report
 
@@ -324,13 +325,39 @@ Review the protocol, Igor's separate integration results, and the operational in
 
 Final workflow and operating objective; lecturer's dimensionality conventions; relevance of prospective chronological prediction; whether and when a once-only holdout protocol is approved.
 """
-    (ROOT / "FINAL_SCIENTIFIC_REPORT.md").write_text(final)
+    (output_dir / "FINAL_SCIENTIFIC_REPORT.md").write_text(final)
+
+
+def validated_output_dir(path: Path) -> Path:
+    """Reject destinations inside the historical or portable evidence trees."""
+
+    output_dir = path.resolve()
+    project = Path(__file__).resolve().parents[1]
+    if (
+        output_dir.is_relative_to(project / "results/experiments")
+        or output_dir.is_relative_to(project / "portable_evidence")
+    ):
+        raise ValueError("Report output must be outside historical and portable evidence")
+    return output_dir
+
+
+def main(argv: list[str] | None = None) -> None:
+    """Verify by default; render only into a new directory outside evidence."""
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--report-output-dir", type=Path)
+    arguments = parser.parse_args(argv)
+    output_dir = (validated_output_dir(arguments.report_output_dir)
+                  if arguments.report_output_dir is not None else None)
+    result = verify()
+    if output_dir is not None:
+        output_dir.mkdir(parents=True, exist_ok=False)
+        (output_dir / "independent_verification.json").write_text(
+            json.dumps(result, indent=2) + "\n"
+        )
+        write_reports(result, output_dir)
+    print(json.dumps(result, indent=2))
 
 
 if __name__ == "__main__":
-    result = verify()
-    (ROOT / "independent_verification.json").write_text(json.dumps(result, indent=2) + "\n")
-    write_reports(result)
-    for gate in (1, 4, 7):
-        update_manifest(gate, completed=True)
-    print(json.dumps(result, indent=2))
+    main()

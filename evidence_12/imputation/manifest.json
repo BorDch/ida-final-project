@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "status": "uncommitted_review_copy",
+  "historical_snapshot_untouched": "portable_evidence/provenance.json",
+  "files": [
+    {
+      "source": "results/experiments/igor_safe_median_11a_exact/configuration.json",
+      "copy": "evidence_12/imputation/median_variants/configuration.json",
+      "source_sha256": "495990d341e91b3c382c6212e84fcfe8026c489ba148634c3fd8697b2df1f05e",
+      "copy_sha256": "495990d341e91b3c382c6212e84fcfe8026c489ba148634c3fd8697b2df1f05e",
+      "bytes": 12835
+    },
+    {
+      "source": "results/experiments/igor_safe_median_11a_exact/fold_metrics.csv",
+      "copy": "evidence_12/imputation/median_variants/fold_metrics.csv",
+      "source_sha256": "4f302b4dae89fda016b44b8d3c889977dcfa5464c2f831c20c6c5ecfbf88569c",
+      "copy_sha256": "4f302b4dae89fda016b44b8d3c889977dcfa5464c2f831c20c6c5ecfbf88569c",
+      "bytes": 2748
+    },
+    {
+      "source": "results/experiments/igor_safe_median_11a_exact/predictions.csv",
+      "copy": "evidence_12/imputation/median_variants/predictions.csv",
+      "source_sha256": "e2e93e050d592d1a6f6664031b103d0768f7b7bee4523f136a213b83ecf372bf",
+      "copy_sha256": "e2e93e050d592d1a6f6664031b103d0768f7b7bee4523f136a213b83ecf372bf",
+      "bytes": 333856
+    },
+    {
+      "source": "results/experiments/igor_safe_median_11a_exact/independent_verification.json",
+      "copy": "evidence_12/imputation/median_variants/independent_verification.json",
+      "source_sha256": "18599975ad6156e98c7b19bb1925cebd7f5c867b637c55ad6eb4afe1331d7eb3",
+      "copy_sha256": "18599975ad6156e98c7b19bb1925cebd7f5c867b637c55ad6eb4afe1331d7eb3",
+      "bytes": 1695
+    },
+    {
+      "source": "results/experiments/igor_independent_knn_11b/configuration.json",
+      "copy": "evidence_12/imputation/independent_knn5/configuration.json",
+      "source_sha256": "871e4f7afdd666f3b3c57e47819df0ba2c36d48ea5a4d1c10805746cf2678d53",
+      "copy_sha256": "871e4f7afdd666f3b3c57e47819df0ba2c36d48ea5a4d1c10805746cf2678d53",
+      "bytes": 23804
+    },
+    {
+      "source": "results/experiments/igor_independent_knn_11b/fold_metrics.csv",
+      "copy": "evidence_12/imputation/independent_knn5/fold_metrics.csv",
+      "source_sha256": "564b78b2e6913e76952b084edca43f7e286389b1fabb47886e66cdcc1768139d",
+      "copy_sha256": "564b78b2e6913e76952b084edca43f7e286389b1fabb47886e66cdcc1768139d",
+      "bytes": 3296
+    },
+    {
+      "source": "results/experiments/igor_independent_knn_11b/predictions.csv",
+      "copy": "evidence_12/imputation/independent_knn5/predictions.csv",
+      "source_sha256": "e3aa8c8131235948d5b62d64751edaa3997df5725eaa59ce32539332c5fe908c",
+      "copy_sha256": "e3aa8c8131235948d5b62d64751edaa3997df5725eaa59ce32539332c5fe908c",
+      "bytes": 185729
+    },
+    {
+      "source": "results/experiments/igor_independent_knn_11b/independent_verification.json",
+      "copy": "evidence_12/imputation/independent_knn5/independent_verification.json",
+      "source_sha256": "bbcf0cf2fb586819e4866f86b5f7f98a81cbe751704ec774043e77be26cb078f",
+      "copy_sha256": "bbcf0cf2fb586819e4866f86b5f7f98a81cbe751704ec774043e77be26cb078f",
+      "bytes": 4125
+    }
+  ]
+}

@@ -66,3 +66,37 @@ def dimension_criteria(eigenvalues: np.ndarray) -> dict[str, int]:
         "condition_sigma_10": int(np.sum(sigma_ratio <= 10)),
         "condition_lambda_10": int(np.sum(lambda_ratio <= 10)),
     }
+
+
+def course_dimension_criteria(eigenvalues: np.ndarray) -> dict[str, int]:
+    """Apply the five normalized-eigenvalue rules from Lecture 4-3 and PS05.
+
+    The spectrum includes every nonconstant input feature, including numerical
+    zero eigenvalues. Its covariance divisor cancels after normalization.
+    Elbow is PS05's first positive second difference, returning a one-based
+    retained dimension; a spectrum without such a crossing retains all PCs.
+    """
+
+    values = np.asarray(eigenvalues, dtype=float)
+    if values.ndim != 1 or len(values) == 0 or not np.isfinite(values).all():
+        raise ValueError("Eigenvalues must be a finite vector")
+    if np.any(values < 0) or np.any(np.diff(values) > 1e-9) or values[0] <= 0:
+        raise ValueError("Eigenvalues must be nonnegative, descending and nonzero")
+
+    dimension = len(values)
+    shares = values / values.sum()
+    expected = broken_stick_expectation(dimension)
+    first_below = np.flatnonzero(shares < expected)
+    second_difference = shares[2:] - 2 * shares[1:-1] + shares[:-2]
+    first_positive_curvature = np.flatnonzero(second_difference > 0)
+    first_above_95 = np.flatnonzero(np.cumsum(shares) > 0.95)
+
+    return {
+        "kaiser": int(np.sum(shares > 1 / dimension)),
+        "broken_stick": int(first_below[0]) if len(first_below) else dimension,
+        "elbow": int(first_positive_curvature[0] + 1)
+                 if len(first_positive_curvature) else dimension,
+        "condition_eigen_10": int(np.sum(shares >= shares[0] / 10)),
+        "cumulative_gt_95": int(first_above_95[0] + 1)
+                            if len(first_above_95) else dimension,
+    }
