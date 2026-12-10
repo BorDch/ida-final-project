@@ -1,0 +1,22 @@
+{
+  "run_id": "20261205T143251Z-c636701d",
+  "experiment_id": "secom-v1-ef0a9560316b260e",
+  "candidate": "lda_shrinkage_auto",
+  "status": "complete",
+  "elapsed_seconds": 0.39350907399784774,
+  "test_evaluated": false,
+  "python": "3.11.15",
+  "platform": "Linux-7.3.6-3-cachyos-x86_64-with-glibc2.44",
+  "cpu_count": 32,
+  "thread_limits": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "warnings": [],
+  "checksums": {
+    "folds.csv": "66e4ae4a56a15c3fd7e71cdeb7a9f90bb20ea822f84af6d3fbb905691942202e",
+    "oof.csv": "d73facc4778baf5fcd6ef6effbc808294211a4e7bea18a7e7b7563c7a5406a62",
+    "summary.json": "961f79402ea2fab331cf04f162e531631c29604c184cfd994e6fe3c80c618c29"
+  }
+}

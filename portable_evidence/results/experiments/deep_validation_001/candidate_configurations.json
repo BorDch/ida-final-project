@@ -1,0 +1,97 @@
+{
+  "E02": {
+    "anchor": "E02",
+    "candidate_id": "E02",
+    "dependency": null,
+    "family": "extra_trees",
+    "input_mode": "common",
+    "model": "extra_trees",
+    "optional": false,
+    "parameters": {
+      "class_weight": "balanced",
+      "max_features": "sqrt",
+      "min_samples_leaf": 2,
+      "n_estimators": 200,
+      "n_jobs": 1,
+      "random_state": 42
+    },
+    "selector": null,
+    "source": "batch001:extra_trees_200_leaf2"
+  },
+  "E03": {
+    "anchor": "E02",
+    "candidate_id": "E03",
+    "dependency": null,
+    "family": "extra_trees",
+    "input_mode": "common",
+    "model": "extra_trees",
+    "optional": false,
+    "parameters": {
+      "class_weight": "balanced",
+      "max_features": "sqrt",
+      "min_samples_leaf": 5,
+      "n_estimators": 200,
+      "n_jobs": 1,
+      "random_state": 42
+    },
+    "selector": null,
+    "source": null
+  },
+  "E05": {
+    "anchor": "E02",
+    "candidate_id": "E05",
+    "dependency": null,
+    "family": "extra_trees",
+    "input_mode": "common",
+    "model": "extra_trees",
+    "optional": false,
+    "parameters": {
+      "class_weight": "balanced",
+      "max_features": "sqrt",
+      "min_samples_leaf": 2,
+      "n_estimators": 500,
+      "n_jobs": 1,
+      "random_state": 42
+    },
+    "selector": null,
+    "source": null
+  },
+  "R03": {
+    "anchor": "R02",
+    "candidate_id": "R03",
+    "dependency": null,
+    "family": "random_forest",
+    "input_mode": "common",
+    "model": "random_forest",
+    "optional": false,
+    "parameters": {
+      "class_weight": "balanced",
+      "max_features": "sqrt",
+      "min_samples_leaf": 2,
+      "n_estimators": 500,
+      "n_jobs": 1,
+      "random_state": 42
+    },
+    "selector": null,
+    "source": null
+  },
+  "F12": {
+    "anchor": "F12",
+    "candidate_id": "F12",
+    "dependency": null,
+    "family": "feature_selection",
+    "input_mode": "common",
+    "model": "logistic_regression",
+    "optional": false,
+    "parameters": {
+      "C": 1.0,
+      "class_weight": "balanced",
+      "max_iter": 2000,
+      "penalty": "l2",
+      "random_state": 42,
+      "solver": "lbfgs"
+    },
+    "selector": null,
+    "source": "batch001:logistic_l2_c1"
+  }
+}

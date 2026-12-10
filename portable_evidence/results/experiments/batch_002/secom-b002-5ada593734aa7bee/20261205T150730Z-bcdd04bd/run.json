@@ -1,0 +1,23 @@
+{
+  "run_id": "20261205T150730Z-bcdd04bd",
+  "candidate_id": "E02",
+  "experiment_id": "secom-b002-5ada593734aa7bee",
+  "started_utc": "2026-12-05T15:07:30.588835+00:00",
+  "elapsed_seconds": 0.14620636699692113,
+  "reused_from": "batch001:extra_trees_200_leaf2",
+  "test_evaluated": false,
+  "git_commit": "8727c997da9d781f7d7932362a2e4cf74d5ccd90",
+  "git_dirty": true,
+  "thread_limits": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "warnings": [],
+  "checksums": {
+    "folds.csv": "08a6f7cf1afede874e02d9157e48ecf6ed0caa8739c01152a5a487e998c2d3b7",
+    "oof.csv": "5c3d14beda0384346eba5e947fca9edbc23f0d093f05e76426b8e555720c879a",
+    "summary.json": "3973add0549ad20ac189f5a0b727f1b1fce1d32daa5fb35d071093a959c33d1e"
+  },
+  "config_sha256": "5ada593734aa7bee6bb063208ccd509842503b2e41a7cbaaa2f82dd38f78b31e"
+}

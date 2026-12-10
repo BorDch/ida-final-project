@@ -1,0 +1,6 @@
+fold,train_positive,validation_positive,nonconstant_features,kaiser_gt_1,broken_stick_above_count,broken_stick_prefix,condition_sigma_10,condition_lambda_10
+1,66,17,474,116,78,78,201,53
+2,66,17,468,114,78,78,201,55
+3,66,17,474,112,76,76,197,51
+4,67,16,474,113,79,79,197,52
+5,67,16,474,113,79,79,199,54

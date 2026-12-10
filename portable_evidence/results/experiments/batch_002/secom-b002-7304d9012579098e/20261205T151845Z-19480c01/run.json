@@ -1,0 +1,23 @@
+{
+  "run_id": "20261205T151845Z-19480c01",
+  "candidate_id": "F12",
+  "experiment_id": "secom-b002-7304d9012579098e",
+  "started_utc": "2026-12-05T15:18:45.569136+00:00",
+  "elapsed_seconds": 0.04057259199908003,
+  "reused_from": "batch001:logistic_l2_c1",
+  "test_evaluated": false,
+  "git_commit": "8727c997da9d781f7d7932362a2e4cf74d5ccd90",
+  "git_dirty": true,
+  "thread_limits": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "warnings": [],
+  "checksums": {
+    "folds.csv": "6cd7996f104df70090482bea5d646c251b638ebc7d92a96b223125b200198b53",
+    "oof.csv": "e14064a3d99e5184f945a1dd79fd1c0cd3b268bc693a4f55ab7b74c2a08d648e",
+    "summary.json": "1813e64c027bca338b24dff78e7388ff2e52095b037bf5563a5f74127c213377"
+  },
+  "config_sha256": "7304d9012579098e79b63c4debe9b3a9cb2243128791457c87c04722db60b969"
+}

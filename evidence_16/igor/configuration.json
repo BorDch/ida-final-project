@@ -1,0 +1,31 @@
+{
+  "notebook_sha256": "f2d10241f3b4b745d44daf7065e26ba385eedd2121016dba23f6d13c871a5440",
+  "archive_sha256": "cf7b891f50d0e1d40e32488862f1594ba43637eb5f3012c6d0cb9fe0a8e101d8",
+  "raw_sha256": {
+    "secom.data": "20f0e7ee434f7dcbae0eea9ffff009a2b57f42d6b0dc9a5bd4f00782c0a3374c",
+    "secom_labels.data": "126884cf453705c9e61a903fe906f0665a3b45ce3639e621edc5c93c89627e03",
+    "secom.names": "6d91b0b46cdee03064ee3e3112f937c1b3f7fcd9933575794ec07974e6f1ea59"
+  },
+  "split_sha256": "3d5f3ddaf4ccfdff63ecef8d495aabac94080d9fb6174a75da88fb3e8f3ff830",
+  "classifiers": {
+    "F12_logistic_l2_c1": {
+      "C": 1,
+      "penalty": "l2",
+      "solver": "lbfgs",
+      "class_weight": "balanced",
+      "max_iter": 2000,
+      "random_state": 42
+    },
+    "E02_extra_trees_200_leaf2": {
+      "n_estimators": 200,
+      "min_samples_leaf": 2,
+      "class_weight": "balanced",
+      "n_jobs": 1,
+      "random_state": 42
+    }
+  },
+  "folds": "StratifiedKFold(5, shuffle=True, random_state=42)",
+  "threshold": 0.5,
+  "source": "Executed preprocessing definitions from notebook cells 6 and 8",
+  "baseline": "evidence_12/imputation/median_variants"
+}

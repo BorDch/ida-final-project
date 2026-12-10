@@ -1,0 +1,23 @@
+{
+  "run_id": "20261205T150925Z-837791e1",
+  "candidate_id": "R06",
+  "experiment_id": "secom-b002-84f137e7a62c71bb",
+  "started_utc": "2026-12-05T15:09:25.727838+00:00",
+  "elapsed_seconds": 23.07299106499704,
+  "reused_from": null,
+  "test_evaluated": false,
+  "git_commit": "8727c997da9d781f7d7932362a2e4cf74d5ccd90",
+  "git_dirty": true,
+  "thread_limits": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "warnings": [],
+  "checksums": {
+    "folds.csv": "a2667477fabc3b947d80769410ecb8433525d53d5d6fc0e0a53b3fb6813ef2da",
+    "oof.csv": "7db65f443b5b336db0a7cc856bb7a590abf726c7e0cd0a6a50ebff6886b18b9a",
+    "summary.json": "d3105554a0f890b139a7201b457f8b846796a7084b5b968f231f0467f2264bff"
+  },
+  "config_sha256": "84f137e7a62c71bb0597a78e86a4f0e1b6de1e0234538da31c8cdd1c747db4e0"
+}

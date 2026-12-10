@@ -1,0 +1,43 @@
+{
+  "run_id": "20261205T143248Z-9740a51a",
+  "experiment_id": "secom-v1-37f51540f39c6549",
+  "candidate": "rbf_svm_c1",
+  "status": "complete",
+  "elapsed_seconds": 1.6223867900007463,
+  "test_evaluated": false,
+  "python": "3.11.15",
+  "platform": "Linux-7.3.6-3-cachyos-x86_64-with-glibc2.44",
+  "cpu_count": 32,
+  "thread_limits": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "warnings": [
+    {
+      "fold": 1,
+      "message": "The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`"
+    },
+    {
+      "fold": 2,
+      "message": "The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`"
+    },
+    {
+      "fold": 3,
+      "message": "The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`"
+    },
+    {
+      "fold": 4,
+      "message": "The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`"
+    },
+    {
+      "fold": 5,
+      "message": "The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`"
+    }
+  ],
+  "checksums": {
+    "folds.csv": "3c95285a625579a8b4f0e2689a2775c73693bc477716df46cba4ba7c4fbc1baf",
+    "oof.csv": "0c5c3aed7064b19492b8b19745b77a54119f1c5294c9e5467da765191713a3ea",
+    "summary.json": "a67e89217843956df55d9a1147c275f5815a2347a07b971ceedfbdc902f79081"
+  }
+}

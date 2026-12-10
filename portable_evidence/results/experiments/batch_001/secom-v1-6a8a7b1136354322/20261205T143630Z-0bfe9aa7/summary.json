@@ -1,0 +1,35 @@
+{
+  "experiment_id": "secom-v1-6a8a7b1136354322",
+  "candidate": "linear_svm_c0.1",
+  "interpretation": "exploratory",
+  "folds": 5,
+  "metrics": {
+    "average_precision": {
+      "mean": 0.14111252718812478,
+      "sample_sd": 0.044213587007420216
+    },
+    "roc_auc": {
+      "mean": 0.6170971593765712,
+      "sample_sd": 0.11132202858911695
+    },
+    "balanced_accuracy": {
+      "mean": 0.4995726495726496,
+      "sample_sd": 0.0009555846057691376
+    },
+    "precision": {
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    "recall": {
+      "mean": 0.0,
+      "sample_sd": 0.0
+    }
+  },
+  "confusion": {
+    "tp": 0,
+    "fp": 1,
+    "tn": 1169,
+    "fn": 83
+  },
+  "elapsed_seconds": 2.348512420998304
+}

@@ -1,0 +1,35 @@
+{
+  "experiment_id": "secom-v1-88537b3d9266876b",
+  "candidate": "logistic_l2_c1_anova_50",
+  "interpretation": "exploratory",
+  "folds": 5,
+  "metrics": {
+    "average_precision": {
+      "mean": 0.13914761473110634,
+      "sample_sd": 0.037450368433955404
+    },
+    "roc_auc": {
+      "mean": 0.6416069632981397,
+      "sample_sd": 0.05676322741366081
+    },
+    "balanced_accuracy": {
+      "mean": 0.6064542483660131,
+      "sample_sd": 0.03805891943275158
+    },
+    "precision": {
+      "mean": 0.11779014464322413,
+      "sample_sd": 0.01733234900719995
+    },
+    "recall": {
+      "mean": 0.4573529411764706,
+      "sample_sd": 0.0742883625687684
+    }
+  },
+  "confusion": {
+    "tp": 38,
+    "fp": 286,
+    "tn": 884,
+    "fn": 45
+  },
+  "elapsed_seconds": 0.2292091849994904
+}

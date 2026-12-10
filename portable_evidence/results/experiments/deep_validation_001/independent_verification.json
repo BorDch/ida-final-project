@@ -1,0 +1,11 @@
+{
+  "metric_checks": "passed",
+  "maximum_absolute_metric_error": 0.0,
+  "outer_oof_rows": 1253,
+  "inner_candidate_fits": 75,
+  "calibration_rows": 2506,
+  "temporal_rows": 1506,
+  "stability_rows": 11277,
+  "prior_artifacts_verified": 415,
+  "holdout_predictions": 0
+}

@@ -1,0 +1,11 @@
+fold,scope,eligible_sensors,train_all_gaps,train_eligible_gaps,train_gaps_with_linked_sensor,train_gaps_with_available_partner,train_incomplete_eligible_sensors,train_incomplete_sensors_with_partner,validation_all_gaps,validation_eligible_gaps,validation_gaps_with_linked_sensor,validation_gaps_with_available_partner,validation_incomplete_eligible_sensors,validation_incomplete_sensors_with_partner
+1,all_nonconstant,474,27049,26365,20981,8283,390,286,6819,6726,5367,2105,218,156
+1,half_observed,450,27049,8901,5511,619,366,261,6819,2310,1444,145,194,133
+2,all_nonconstant,468,27014,26226,17226,6468,332,237,6854,6841,4554,1648,189,131
+2,half_observed,444,27014,8874,5488,628,308,216,6854,2313,1443,136,165,112
+3,all_nonconstant,474,27082,26547,17479,6479,350,248,6786,6544,4325,1637,193,134
+3,half_observed,450,27082,9047,5606,603,326,229,6786,2164,1349,161,169,115
+4,all_nonconstant,474,27061,26473,17449,6538,390,282,6807,6618,4355,1578,274,191
+4,half_observed,450,27061,9013,5595,606,366,261,6807,2198,1360,158,250,174
+5,all_nonconstant,474,27266,26729,17657,6496,390,282,6602,6362,4147,1620,287,199
+5,half_observed,450,27266,8985,5596,600,366,261,6602,2226,1359,164,263,182

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "status": "integration_review_copy",
+  "files": [
+    {
+      "source": "incoming/igor/secom_imputation_study.ipynb",
+      "copy": "evidence_16/igor/notebook.ipynb",
+      "sha256": "86aadb46017bc4482b125c8b7e1a55e1c0b8d9036dee4a2caf402d5d35645c2b",
+      "bytes": 35448,
+      "original_sha256": "f2d10241f3b4b745d44daf7065e26ba385eedd2121016dba23f6d13c871a5440",
+      "transformation": "Removed execution counts and outputs. All cell sources preserved."
+    },
+    {
+      "source": "results/experiments/igor_notebook_15/configuration.json",
+      "copy": "evidence_16/igor/configuration.json",
+      "sha256": "c4bf8a40dde3d255ab964a1f5a72274bb62496294848908c01c807c55a030db8",
+      "bytes": 1151
+    },
+    {
+      "source": "results/experiments/igor_notebook_15/fold_metrics.csv",
+      "copy": "evidence_16/igor/fold_metrics.csv",
+      "sha256": "836c82d1cb16abecc4ec7d900ba4185c9b880b6b32f5ff4e9fbd4473ea4feb44",
+      "bytes": 1298
+    },
+    {
+      "source": "results/experiments/igor_notebook_15/predictions.csv",
+      "copy": "evidence_16/igor/predictions.csv",
+      "sha256": "e176a16cad250528a7f6b48fddd836d61f9c8d6674ebb1165e570fd611f5beb5",
+      "bytes": 208272
+    },
+    {
+      "source": "results/experiments/igor_notebook_15/independent_verification.json",
+      "copy": "evidence_16/igor/independent_verification.json",
+      "sha256": "783172864f5a2845d5bcbe4fc488254a0443a2006b5e660b800efc5430c338a9",
+      "bytes": 8052
+    },
+    {
+      "source": "results/experiments/igor_notebook_15/preprocessing_audit.csv",
+      "copy": "evidence_16/igor/preprocessing_audit.csv",
+      "sha256": "cbae0d76f401fde0e7e043732a4272cc993f516fea8f8b304dfaaab67f62583b",
+      "bytes": 319
+    },
+    {
+      "source": "results/experiments/igor_notebook_15/preprocessing_timing_repeat.csv",
+      "copy": "evidence_16/igor/preprocessing_timing_repeat.csv",
+      "sha256": "3815795936d6feae18e77b073eaf1388ccb8c7f82f3ca43b48a5eb005142c46c",
+      "bytes": 429
+    },
+    {
+      "source": "results/experiments/igor_notebook_15/eda_missingness.png",
+      "copy": "evidence_16/igor/eda_missingness.png",
+      "sha256": "25257633846302905692c9b156a9998b1dd9048002956b96324bae1153bad243",
+      "bytes": 144689
+    }
+  ],
+  "archive_source": "incoming/igor/imputed.zip",
+  "archive_sha256": "cf7b891f50d0e1d40e32488862f1594ba43637eb5f3012c6d0cb9fe0a8e101d8",
+  "raw_sha256": {
+    "secom.data": "20f0e7ee434f7dcbae0eea9ffff009a2b57f42d6b0dc9a5bd4f00782c0a3374c",
+    "secom_labels.data": "126884cf453705c9e61a903fe906f0665a3b45ce3639e621edc5c93c89627e03",
+    "secom.names": "6d91b0b46cdee03064ee3e3112f937c1b3f7fcd9933575794ec07974e6f1ea59"
+  },
+  "split_sha256": "3d5f3ddaf4ccfdff63ecef8d495aabac94080d9fb6174a75da88fb3e8f3ff830"
+}

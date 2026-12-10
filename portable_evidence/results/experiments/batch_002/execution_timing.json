@@ -1,0 +1,10 @@
+{
+  "gate0_audit_written_utc": "2026-12-05T14:59:20.937454+00:00",
+  "final_report_written_utc": "2026-12-05T15:28:15.246430+00:00",
+  "gate0_audit_to_final_report_seconds": 1734.3089756965637,
+  "manifest_to_final_report_seconds": 1293.4126024246216,
+  "sum_candidate_run_seconds": 726.0038016420003,
+  "new_fit_count": 44,
+  "reused_count": 6,
+  "measurement_note": "Gate 0 file creation postdates the initial read-only review; elapsed values exclude work before that file existed."
+}

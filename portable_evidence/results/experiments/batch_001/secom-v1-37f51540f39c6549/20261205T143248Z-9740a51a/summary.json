@@ -1,0 +1,35 @@
+{
+  "experiment_id": "secom-v1-37f51540f39c6549",
+  "candidate": "rbf_svm_c1",
+  "interpretation": "exploratory",
+  "folds": 5,
+  "metrics": {
+    "average_precision": {
+      "mean": 0.16717151637413002,
+      "sample_sd": 0.05264300306737823
+    },
+    "roc_auc": {
+      "mean": 0.6837386877828054,
+      "sample_sd": 0.056799236166968844
+    },
+    "balanced_accuracy": {
+      "mean": 0.4995726495726496,
+      "sample_sd": 0.0009555846057691376
+    },
+    "precision": {
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    "recall": {
+      "mean": 0.0,
+      "sample_sd": 0.0
+    }
+  },
+  "confusion": {
+    "tp": 0,
+    "fp": 1,
+    "tn": 1169,
+    "fn": 83
+  },
+  "elapsed_seconds": 1.6223021790028724
+}

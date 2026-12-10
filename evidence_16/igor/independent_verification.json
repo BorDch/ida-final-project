@@ -1,0 +1,327 @@
+{
+  "status": "passed",
+  "verified_fold_records": 20,
+  "verified_prediction_rows": 5012,
+  "summaries": [
+    {
+      "variant": "igor_donor_sparse_knn_median",
+      "classifier": "E02_extra_trees_200_leaf2",
+      "mean_fold_ap": 0.19783870360764502,
+      "sample_sd_ap": 0.06371498922826839,
+      "mean_fold_roc_auc": 0.6824063599798895,
+      "runtime_seconds": 1.72960985300233,
+      "confusion_total": {
+        "tn": 1170,
+        "fp": 0,
+        "fn": 83,
+        "tp": 0
+      }
+    },
+    {
+      "variant": "igor_donor_sparse_knn_median",
+      "classifier": "F12_logistic_l2_c1",
+      "mean_fold_ap": 0.1550445417432641,
+      "sample_sd_ap": 0.04126306219616212,
+      "mean_fold_roc_auc": 0.635850301659125,
+      "runtime_seconds": 1.4031757899992954,
+      "confusion_total": {
+        "tn": 1046,
+        "fp": 124,
+        "fn": 58,
+        "tp": 25
+      }
+    },
+    {
+      "variant": "median",
+      "classifier": "E02_extra_trees_200_leaf2",
+      "mean_fold_ap": 0.2223018092328876,
+      "sample_sd_ap": 0.03205655255728555,
+      "mean_fold_roc_auc": 0.7349767471091001,
+      "runtime_seconds": 1.5132159630011301,
+      "confusion_total": {
+        "tn": 1170,
+        "fp": 0,
+        "fn": 83,
+        "tp": 0
+      }
+    },
+    {
+      "variant": "median",
+      "classifier": "F12_logistic_l2_c1",
+      "mean_fold_ap": 0.16283477117022319,
+      "sample_sd_ap": 0.05474526624256457,
+      "mean_fold_roc_auc": 0.6337449723479135,
+      "runtime_seconds": 0.21252108499902522,
+      "confusion_total": {
+        "tn": 1046,
+        "fp": 124,
+        "fn": 58,
+        "tp": 25
+      }
+    }
+  ],
+  "paired_ap": {
+    "E02_extra_trees_200_leaf2": {
+      "fold_ap_difference": [
+        -0.05560459518502642,
+        -0.05554537127866346,
+        -0.04785464740725218,
+        -0.05804417244721277,
+        0.09473325819194214
+      ],
+      "mean_ap_difference": -0.024463105625242537
+    },
+    "F12_logistic_l2_c1": {
+      "fold_ap_difference": [
+        0.02264335694496253,
+        0.005931481018000062,
+        -0.05505031705177166,
+        0.00021839436049014838,
+        -0.012694062406476553
+      ],
+      "mean_ap_difference": -0.007790229426959094
+    }
+  },
+  "fold_records": [
+    {
+      "variant": "igor_donor_sparse_knn_median",
+      "classifier": "E02_extra_trees_200_leaf2",
+      "fold": 1,
+      "ap": 0.18955585187166812,
+      "roc_auc": 0.7654600301659126,
+      "tn": 234,
+      "fp": 0,
+      "fn": 17,
+      "tp": 0,
+      "runtime_seconds": 0.3420161009998992
+    },
+    {
+      "variant": "igor_donor_sparse_knn_median",
+      "classifier": "E02_extra_trees_200_leaf2",
+      "fold": 2,
+      "ap": 0.16145957593320737,
+      "roc_auc": 0.7146807440925087,
+      "tn": 234,
+      "fp": 0,
+      "fn": 17,
+      "tp": 0,
+      "runtime_seconds": 0.3463906280012452
+    },
+    {
+      "variant": "igor_donor_sparse_knn_median",
+      "classifier": "E02_extra_trees_200_leaf2",
+      "fold": 3,
+      "ap": 0.13313046655184535,
+      "roc_auc": 0.6004273504273504,
+      "tn": 234,
+      "fp": 0,
+      "fn": 17,
+      "tp": 0,
+      "runtime_seconds": 0.3427142900000035
+    },
+    {
+      "variant": "igor_donor_sparse_knn_median",
+      "classifier": "E02_extra_trees_200_leaf2",
+      "fold": 4,
+      "ap": 0.20415918231463376,
+      "roc_auc": 0.6415598290598291,
+      "tn": 234,
+      "fp": 0,
+      "fn": 16,
+      "tp": 0,
+      "runtime_seconds": 0.3504477660007978
+    },
+    {
+      "variant": "igor_donor_sparse_knn_median",
+      "classifier": "E02_extra_trees_200_leaf2",
+      "fold": 5,
+      "ap": 0.30088844136687054,
+      "roc_auc": 0.6899038461538461,
+      "tn": 234,
+      "fp": 0,
+      "fn": 16,
+      "tp": 0,
+      "runtime_seconds": 0.3480410680003842
+    },
+    {
+      "variant": "igor_donor_sparse_knn_median",
+      "classifier": "F12_logistic_l2_c1",
+      "fold": 1,
+      "ap": 0.19528111503039694,
+      "roc_auc": 0.6958270487682252,
+      "tn": 208,
+      "fp": 26,
+      "fn": 10,
+      "tp": 7,
+      "runtime_seconds": 0.2898020550001092
+    },
+    {
+      "variant": "igor_donor_sparse_knn_median",
+      "classifier": "F12_logistic_l2_c1",
+      "fold": 2,
+      "ap": 0.1464668723071074,
+      "roc_auc": 0.7161890397184515,
+      "tn": 205,
+      "fp": 29,
+      "fn": 11,
+      "tp": 6,
+      "runtime_seconds": 0.2963941979996889
+    },
+    {
+      "variant": "igor_donor_sparse_knn_median",
+      "classifier": "F12_logistic_l2_c1",
+      "fold": 3,
+      "ap": 0.19840343684566547,
+      "roc_auc": 0.6644042232277526,
+      "tn": 212,
+      "fp": 22,
+      "fn": 10,
+      "tp": 7,
+      "runtime_seconds": 0.3091531459995167
+    },
+    {
+      "variant": "igor_donor_sparse_knn_median",
+      "classifier": "F12_logistic_l2_c1",
+      "fold": 4,
+      "ap": 0.13209885104700655,
+      "roc_auc": 0.5058760683760684,
+      "tn": 213,
+      "fp": 21,
+      "fn": 14,
+      "tp": 2,
+      "runtime_seconds": 0.2533406849997845
+    },
+    {
+      "variant": "igor_donor_sparse_knn_median",
+      "classifier": "F12_logistic_l2_c1",
+      "fold": 5,
+      "ap": 0.10297243348614415,
+      "roc_auc": 0.5969551282051282,
+      "tn": 208,
+      "fp": 26,
+      "fn": 13,
+      "tp": 3,
+      "runtime_seconds": 0.2544857060001959
+    },
+    {
+      "variant": "median",
+      "classifier": "E02_extra_trees_200_leaf2",
+      "fold": 1,
+      "ap": 0.24516044705669454,
+      "roc_auc": 0.771870286576169,
+      "tn": 234,
+      "fp": 0,
+      "fn": 17,
+      "tp": 0,
+      "runtime_seconds": 0.2975205620023189
+    },
+    {
+      "variant": "median",
+      "classifier": "E02_extra_trees_200_leaf2",
+      "fold": 2,
+      "ap": 0.21700494721187083,
+      "roc_auc": 0.7598039215686275,
+      "tn": 234,
+      "fp": 0,
+      "fn": 17,
+      "tp": 0,
+      "runtime_seconds": 0.3015226359966618
+    },
+    {
+      "variant": "median",
+      "classifier": "E02_extra_trees_200_leaf2",
+      "fold": 3,
+      "ap": 0.18098511395909753,
+      "roc_auc": 0.7535193564605329,
+      "tn": 234,
+      "fp": 0,
+      "fn": 17,
+      "tp": 0,
+      "runtime_seconds": 0.2992137550027109
+    },
+    {
+      "variant": "median",
+      "classifier": "E02_extra_trees_200_leaf2",
+      "fold": 4,
+      "ap": 0.26220335476184653,
+      "roc_auc": 0.7108707264957265,
+      "tn": 234,
+      "fp": 0,
+      "fn": 16,
+      "tp": 0,
+      "runtime_seconds": 0.3078742479992797
+    },
+    {
+      "variant": "median",
+      "classifier": "E02_extra_trees_200_leaf2",
+      "fold": 5,
+      "ap": 0.2061551831749284,
+      "roc_auc": 0.6788194444444444,
+      "tn": 234,
+      "fp": 0,
+      "fn": 16,
+      "tp": 0,
+      "runtime_seconds": 0.3070847620001586
+    },
+    {
+      "variant": "median",
+      "classifier": "F12_logistic_l2_c1",
+      "fold": 1,
+      "ap": 0.1726377580854344,
+      "roc_auc": 0.6885369532428356,
+      "tn": 209,
+      "fp": 25,
+      "fn": 11,
+      "tp": 6,
+      "runtime_seconds": 0.0436384770000586
+    },
+    {
+      "variant": "median",
+      "classifier": "F12_logistic_l2_c1",
+      "fold": 2,
+      "ap": 0.14053539128910733,
+      "roc_auc": 0.7159376571141277,
+      "tn": 203,
+      "fp": 31,
+      "fn": 10,
+      "tp": 7,
+      "runtime_seconds": 0.0425206219988467
+    },
+    {
+      "variant": "median",
+      "classifier": "F12_logistic_l2_c1",
+      "fold": 3,
+      "ap": 0.25345375389743713,
+      "roc_auc": 0.6694318753142282,
+      "tn": 213,
+      "fp": 21,
+      "fn": 11,
+      "tp": 6,
+      "runtime_seconds": 0.0428239040011249
+    },
+    {
+      "variant": "median",
+      "classifier": "F12_logistic_l2_c1",
+      "fold": 4,
+      "ap": 0.1318804566865164,
+      "roc_auc": 0.48370726495726496,
+      "tn": 211,
+      "fp": 23,
+      "fn": 14,
+      "tp": 2,
+      "runtime_seconds": 0.0415685000007215
+    },
+    {
+      "variant": "median",
+      "classifier": "F12_logistic_l2_c1",
+      "fold": 5,
+      "ap": 0.11566649589262071,
+      "roc_auc": 0.6111111111111112,
+      "tn": 210,
+      "fp": 24,
+      "fn": 12,
+      "tp": 4,
+      "runtime_seconds": 0.0419695819982735
+    }
+  ]
+}

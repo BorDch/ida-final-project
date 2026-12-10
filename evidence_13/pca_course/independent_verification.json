@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "fingerprints": 4,
+  "independent_dimension_folds": 5,
+  "fold_metric_records": 30,
+  "oof_rows": 7518,
+  "historical_parity_rules": [
+    "full",
+    "broken_stick",
+    "condition_eigen_10"
+  ],
+  "holdout_prediction_rows": 0
+}

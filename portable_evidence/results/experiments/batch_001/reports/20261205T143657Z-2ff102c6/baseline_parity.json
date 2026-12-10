@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "max_probability_difference": 4.9970000359778055e-11,
+  "tolerance": 1e-09,
+  "oof_rows": 1253,
+  "folds": 5
+}

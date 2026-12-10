@@ -1,0 +1,156 @@
+{
+  "status": "passed",
+  "fold_records_verified": 30,
+  "oof_rows_verified": 7518,
+  "summaries": [
+    {
+      "variant": "median",
+      "classifier": "E02_extra_trees_200_leaf2",
+      "mean_fold_ap": 0.22230180923288753,
+      "sample_sd_ap": 0.03205655255728554,
+      "pooled_oof_ap": 0.1909644650606305,
+      "mean_fold_roc_auc": 0.7349767471091001,
+      "mean_fold_balanced_accuracy": 0.5,
+      "runtime_seconds": 1.5132159630011301,
+      "model_features_by_fold": [
+        474,
+        468,
+        474,
+        474,
+        474
+      ]
+    },
+    {
+      "variant": "median",
+      "classifier": "F12_logistic_l2_c1",
+      "mean_fold_ap": 0.16283477117022319,
+      "sample_sd_ap": 0.05474526624256455,
+      "pooled_oof_ap": 0.12822990220894184,
+      "mean_fold_roc_auc": 0.6337449723479135,
+      "mean_fold_balanced_accuracy": 0.5962732528908999,
+      "runtime_seconds": 0.21252108499902522,
+      "model_features_by_fold": [
+        474,
+        468,
+        474,
+        474,
+        474
+      ]
+    },
+    {
+      "variant": "median_indicators",
+      "classifier": "E02_extra_trees_200_leaf2",
+      "mean_fold_ap": 0.20218434108207375,
+      "sample_sd_ap": 0.02567943420804207,
+      "pooled_oof_ap": 0.17206999870800752,
+      "mean_fold_roc_auc": 0.6977092760180996,
+      "mean_fold_balanced_accuracy": 0.5,
+      "runtime_seconds": 1.643313547996513,
+      "model_features_by_fold": [
+        980,
+        922,
+        928,
+        980,
+        980
+      ]
+    },
+    {
+      "variant": "median_indicators",
+      "classifier": "F12_logistic_l2_c1",
+      "mean_fold_ap": 0.1728531382443234,
+      "sample_sd_ap": 0.05982817691687167,
+      "pooled_oof_ap": 0.138137423984235,
+      "mean_fold_roc_auc": 0.6621794871794873,
+      "mean_fold_balanced_accuracy": 0.6053544494720965,
+      "runtime_seconds": 0.2791200190004016,
+      "model_features_by_fold": [
+        980,
+        922,
+        928,
+        980,
+        980
+      ]
+    },
+    {
+      "variant": "sklearn_knn5_scaled",
+      "classifier": "E02_extra_trees_200_leaf2",
+      "mean_fold_ap": 0.1993107960073332,
+      "sample_sd_ap": 0.03922264520905395,
+      "pooled_oof_ap": 0.16477098595724,
+      "mean_fold_roc_auc": 0.7092665912518854,
+      "mean_fold_balanced_accuracy": 0.5,
+      "runtime_seconds": 4.23514492999675,
+      "model_features_by_fold": [
+        474,
+        468,
+        474,
+        474,
+        474
+      ]
+    },
+    {
+      "variant": "sklearn_knn5_scaled",
+      "classifier": "F12_logistic_l2_c1",
+      "mean_fold_ap": 0.17090665923412324,
+      "sample_sd_ap": 0.05665848269539966,
+      "pooled_oof_ap": 0.13838112712685824,
+      "mean_fold_roc_auc": 0.6439605329311211,
+      "mean_fold_balanced_accuracy": 0.6080788084464555,
+      "runtime_seconds": 2.9342070759994385,
+      "model_features_by_fold": [
+        474,
+        468,
+        474,
+        474,
+        474
+      ]
+    }
+  ],
+  "paired_ap": {
+    "F12_logistic_l2_c1": {
+      "median_indicators": {
+        "per_fold": [
+          0.007163906465878084,
+          0.018004802395580805,
+          0.01830940900083583,
+          0.0019455662480898916,
+          0.004668151260116507
+        ],
+        "mean": 0.010018367074100223
+      },
+      "sklearn_knn5_scaled": {
+        "per_fold": [
+          0.0385443842781234,
+          0.012661702480446485,
+          -0.006497123916134467,
+          0.0010946949724262856,
+          -0.005444217495361489
+        ],
+        "mean": 0.008071888063900043
+      }
+    },
+    "E02_extra_trees_200_leaf2": {
+      "median_indicators": {
+        "per_fold": [
+          -0.011757566712606804,
+          -0.051691124065880306,
+          0.009548144419863291,
+          -0.048346275965367586,
+          0.0016594815699224053
+        ],
+        "mean": -0.0201174681508138
+      },
+      "sklearn_knn5_scaled": {
+        "per_fold": [
+          -0.06354865279391653,
+          0.011169360174976495,
+          -0.04186156086081619,
+          -0.02881071044078176,
+          0.0080964977927665
+        ],
+        "mean": -0.022991013225554295
+      }
+    }
+  },
+  "holdout_prediction_rows": 0
+}

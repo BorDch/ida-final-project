@@ -1,0 +1,226 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{secom_style}
+\usepackage{siunitx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{etoolbox}
+\sisetup{detect-all,table-number-alignment=center}
+\setlength{\bibsep}{2pt}
+\AtBeginEnvironment{thebibliography}{\interlinepenalty=10000}
+\DeclareCaptionType{protocol}[Diagram]
+\graphicspath{{figures/}}
+\begin{document}
+
+\reporttitle{Failure Ranking in High-Dimensional Semiconductor Process Data: A SECOM Study}
+\reportmeta{Boris Cherkassov \quad and \quad Igor Meleshin\par Skoltech\par 10 December 2026 --- scientific report for review}
+
+\begin{abstract}
+We study whether incomplete semiconductor sensor measurements can rank rare failures for inspection. All evaluations use the saved SECOM development partition. The 314-unit holdout remains unscored. Median imputation outperformed Igor's donor-assisted sparse KNN in mean average precision (AP) for both fixed classifiers. None of the five course-defined PCA rules improved mean AP over the full-feature logistic model. An exploratory ExtraTrees lead reversed in paired outer-fold diagnostics. Restricted nested selection reached mean outer AP 0.1926, conditional on a shortlist informed by earlier development results. Reviewing the highest-scored 10\% within each outer fold would have found 21 of 83 failures. A training-derived threshold recovered more failures at the cost of many false alarms. Later validation windows contained few failures and had lower AP than the random-fold screen. These results characterize sensitivity to evaluation and review policy under the observed conditions.
+\end{abstract}
+
+\section{Introduction and related work}\label{sec:intro}
+The UCI SECOM record describes anonymous semiconductor process measurements, pass/fail labels and timestamps \citep{uci}. A useful score could focus inspection on units at higher risk, even when a default binary decision rule calls almost no failures. Sensor anonymity limits causal interpretation and any proposal to change production.
+
+\begin{description}
+\item[RQ1] How does missing-data treatment influence failure ranking?
+\item[RQ2] Does course-defined PCA dimensionality reduction preserve predictive performance?
+\item[RQ3] How stable are classifier rankings and operational conclusions across evaluation protocols?
+\end{description}
+
+Failure is the positive class. AP is our primary ranking measure because only 6.64\% of source observations fail; precision--recall assessment is informative when positives are rare \citep{saito2015}. ROC-AUC, balanced accuracy, confusion counts and inspection budgets answer different questions. The course distinguishes ranking from thresholded decisions \citep{ps06}. Repeated development-data inspection can bias model selection \citep{cawley2010}.
+
+Peer-reviewed SECOM studies examined missing-value replacement, class balancing and quality classification \citep{cho2022}, and training/test preprocessing separation with feature reduction \citep{park2024}. Their configurations, outcome measures and splits differ from ours, so they provide methodological context rather than numerical benchmarks. An imputation benchmark studied reconstruction and downstream prediction separately \citep{jager2021}; a clinical study also found that imputation choices can affect classification, without establishing what works for SECOM \citep{shadbahr2023}. These sources motivate matched folds and training-only preprocessing. We make no algorithmic novelty claim.
+
+\section{Dataset and exploratory analysis}\label{sec:data}
+The downloaded \texttt{secom.data} matrix contains 1,567 rows and 590 numeric sensor columns; timestamps and labels are separate. UCI metadata lists 591 features, but that does not imply the downloaded numeric matrix contains a timestamp. We never use timestamp as a model predictor. The original $+1$ label denotes failure and is encoded as software label 1; $-1$ becomes 0. The saved seed-42 stratified split has 1,253 development rows with 83 failures (6.62\%) and a reserved 314-row holdout with 21 failures. The latter count describes the split only; the holdout has not been scored or used to choose a workflow.
+
+\begin{table}[htbp]\centering
+\caption{Source and development-only descriptive counts. Full-source values are descriptive, not holdout performance.}\label{tab:data}
+\begin{tabular}{lrr}\toprule
+Characteristic & Full source & Development\\\midrule
+Rows / failures & 1,567 / 104 & 1,253 / 83\\
+Numeric sensors & 590 & 590\\
+Missing sensor cells & 41,951 / 924,530 (4.54\%) & 33,868 / 739,270 (4.58\%)\\
+Sensors with missing values & --- & 506 / 590\\
+Rows with any missing value & --- & 1,253 / 1,253\\
+Median / maximum missing sensors per row & --- & 24 / 152\\\bottomrule
+\end{tabular}
+\end{table}
+
+Missingness affects every development row despite a 4.58\% cell-level rate. Igor's notebook found that 506 incomplete sensors share 34 exact missingness patterns on development rows; 24 sensors are more than 50\% missing. These are descriptive patterns, not evidence of a shared physical cause. Sensor names cannot establish whether an absent reading represents an unmeasured process, a sensor fault or structural inapplicability. Missing fractions alone cannot distinguish missing completely at random, at random conditional on observed information, and not at random \citep{lecture41,ps04}.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{eda_missingness.pdf}
+\caption{\textbf{A:} Development sensors by original missing fraction. \textbf{B:} Monthly missing fraction for eight highly incomplete exact-pattern groups, labeled by representative sensor and group size. July contains 47 units. Development-only missingness, with no model fitting or holdout use; no process mechanism or validated time trend is inferred.}\label{fig:eda}
+\end{figure}
+
+\section{Experimental methodology}\label{sec:methods}
+Diagram~\ref{diag:protocol} traces the saved split and the two development evaluation procedures. Earlier exploratory results informed the shortlist used in every outer fold.
+
+\begin{protocol}[htbp]\centering
+\includegraphics[width=\linewidth]{evaluation_protocol.pdf}
+\caption{Evaluation design. The dashed arrow shows how exploratory results informed the nested shortlist. The holdout is isolated from both development procedures.}\label{diag:protocol}
+\end{protocol}
+
+The baseline and exploratory studies used the same shuffled, stratified five-fold development split (seed 42). Pipelines learned imputation, constant-column filtering, scaling where used, supervised selection and PCA only on training rows, then transformed validation rows without refitting. Batch 002 native-NaN tree variants used their separately recorded preprocessing. We distinguish the arithmetic mean of five fold metrics from a metric computed on pooled out-of-fold (OOF) scores. The fold sample standard deviation (SD) is descriptive, not a confidence interval: training sets overlap \citep{ps03,ps05}.
+
+\Needspace{6\baselineskip}
+For score-threshold groups $j$ ordered from high to low, let $P_j$ and $R_j$ be precision and recall after group $j$, with $R_0=0$. The failure-class non-interpolated average precision is
+\begin{equation}\label{eq:ap}
+\mathrm{AP}=\sum_j (R_j-R_{j-1})P_j.
+\end{equation}
+Tied scores form one threshold group; AP is not trapezoidal precision--recall area \citep{sklearnap,ps06}. For a failure $X^+$ and passing unit $X^-$ with score $s$, ROC-AUC is
+\begin{equation}\label{eq:auc}
+\mathrm{ROC\mbox{-}AUC}=\Pr\{s(X^+)>s(X^-)\}+\tfrac12\Pr\{s(X^+)=s(X^-)\}.
+\end{equation}
+At a specified binary threshold, balanced accuracy is
+\begin{equation}\label{eq:ba}
+\mathrm{BA}=\tfrac12\left(\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FN}}+\frac{\mathrm{TN}}{\mathrm{TN}+\mathrm{FP}}\right),
+\end{equation}
+where TP, FN, TN and FP are true positives, false negatives, true negatives and false positives. AP and ROC-AUC assess rankings without choosing a single operating threshold; confusion counts and BA depend on that choice \citep{sklearnauc,ps06}.
+
+The baseline included a prior dummy, balanced logistic regression, balanced random forest, balanced histogram gradient boosting and one-sensor logistic regression. Batch 001 evaluated 19 prespecified configurations. Batch 002 registered 59, completed 50 and skipped nine because conditional or optional dependencies were unavailable; its candidate manifest records initial plans and its attempt log records final status. A later restricted shortlist contained F12 logistic regression (L2, $C=1$), E02 and E03 ExtraTrees (200 trees, minimum leaf sizes 2 and 5), R03 random forest (500 trees, leaf size 2) and E05 ExtraTrees (500 trees, leaf size 2). These frozen configurations used balanced class weights, square-root feature sampling for ensembles, seed 42 and one estimator worker. Exact parameters are archived.
+
+The restricted procedure used five stratified outer development folds (seed 20260401). In each outer training partition, three inner folds selected the candidate with highest mean inner AP, with tie order F12, E02, E03, R03, E05. If $\mathcal M$ denotes that shortlist and $t$ an outer fold, selection was
+\begin{equation}\label{eq:selection}
+\hat m_t=\operatorname*{arg\,max}_{m\in\mathcal M}\overline{\mathrm{AP}}_{\mathrm{inner},t}(m).
+\end{equation}
+The chosen pipeline was refitted on all outer-training rows and scored once on excluded outer validation rows \citep{ps03,cawley2010}. The shortlist was formed after earlier development exploration, so outer CV does not remove prior family-selection bias. Later fixed-candidate fits on these outer folds are diagnostics, not evaluations of the nested-selected procedure.
+
+\section{Missing-data handling (RQ1)}\label{sec:missing}
+We held the F12 and E02 classifiers, row identities and five exploratory folds fixed. Median imputation fitted each feature's median on training rows and retained empty columns until variance filtering. The indicator arm added one binary missingness column for every input column missing in that training fold; its width varied from 1,044 to 1,096 across folds. The independent KNN5 reference fitted a scaler on observed training values, preserving NaNs, then fitted uniform five-neighbor \texttt{KNNImputer} with \texttt{nan\_euclidean} distance and empty-feature retention. Validation rows used the training reference set \citep{ps04,sklearnpitfalls}. This whole-matrix sklearn KNN5 arm is a project reference, separate from Igor's workflow.
+
+Igor's supplied notebook implements donor-first sparse repair. Within each training fold it screens nonconstant sensor pairs for absolute Spearman correlation at least 0.8 on at least 100 jointly observed readings. A donor is accepted only if all shared readings match exactly and vary; accepted donors are ordered by overlap and sensor index. Only originally observed same-row donor values are copied. A sensor is sparse if more than half its \emph{original training-fold} values are missing. After copying, training medians are fitted; nonconstant copied columns are scaled and a uniform five-neighbor KNN imputer is fitted. KNN estimates fill only residual gaps in sparse sensors, converted back to original units. Other residual gaps receive the training median, or zero for a training-empty column. Validation uses fitted objects unchanged and originally observed values remain intact. The five archived fold matrices reproduce the notebook code and saved row identities; the numerical check is recorded in the accompanying typesetting audit.
+
+\begin{table}[H]\centering\small
+\caption{Matched seed-42 development CV for two fixed classifiers. AP is mean $\pm$ sample SD across five folds; $\Delta$AP is the paired mean relative to median.}\label{tab:impute}
+\begin{tabular}{llccc}\toprule
+Classifier & Imputation workflow & AP & ROC-AUC & $\Delta$AP\\\midrule
+F12 logistic & Median & $0.1628\pm0.0547$ & 0.6337 & reference\\
+ & Median + indicators & $0.1729\pm0.0598$ & 0.6622 & $+0.0100$\\
+ & Scaled sklearn KNN5 & $0.1709\pm0.0567$ & 0.6440 & $+0.0081$\\
+ & Igor donor + sparse KNN + median & $0.1550\pm0.0413$ & 0.6359 & $-0.0078$\\\addlinespace
+E02 ExtraTrees & Median & $0.2223\pm0.0321$ & 0.7350 & reference\\
+ & Median + indicators & $0.2022\pm0.0257$ & 0.6977 & $-0.0201$\\
+ & Scaled sklearn KNN5 & $0.1993\pm0.0392$ & 0.7093 & $-0.0230$\\
+ & Igor donor + sparse KNN + median & $0.1978\pm0.0637$ & 0.6824 & $-0.0245$\\\bottomrule
+\end{tabular}
+\end{table}
+
+For F12, Igor-minus-median fold AP differences were $+0.0226$, $+0.0059$, $-0.0551$, $+0.0002$ and $-0.0127$. For E02 they were $-0.0556$, $-0.0555$, $-0.0479$, $-0.0580$ and $+0.0947$. Mean AP fell for Igor's workflow under both classifiers, but the fold pattern does not support general superiority of either imputer. At threshold 0.5, F12 made TP 25, FP 124, TN 1,046 and FN 58 under either imputer; E02 made no positive calls under either. Igor's separate SVM outage study uses a different evaluation design and remains outside the primary comparison. Recorded runtimes use different timing boundaries and cannot support a controlled speed comparison.
+
+\section{PCA and feature selection (RQ2)}\label{sec:pca}
+For descriptive PCA, development rows were median-imputed, constant columns removed and standardized, leaving $m=474$ active features and numerical covariance rank 469. Classifier evaluation repeated every operation within each training fold. Let $s_i$ be descending singular values of a centered, standardized training matrix with $n$ rows. Sample-covariance eigenvalues are $\lambda_i^{(s)}=s_i^2/(n-1)$, population-covariance eigenvalues are $\lambda_i^{(p)}=s_i^2/n$, and normalized explained-variance shares are
+\begin{equation}\label{eq:pca-share}
+r_i=\frac{s_i^2}{\sum_{j=1}^{m}s_j^2},\qquad i=1,\ldots,m.
+\end{equation}
+The share is invariant to covariance divisor. Course-rule denominators retain all $m$ eigenvalues, including numerical zeros from redundant nonconstant features \citep{lecture43,ps05}.
+
+The five course-compatible retention rules are
+\begin{align}
+\text{Kaiser:}\quad & r_i>1/m;\label{eq:kaiser}\\
+\text{Broken Stick:}\quad & k=\min\left\{i:r_i<\frac1m\sum_{j=i}^{m}\frac1j\right\},\quad d=k-1;\label{eq:broken}\\
+\text{condition number 10:}\quad & r_i\ge r_1/10;\label{eq:condition}\\
+\text{PS05 elbow:}\quad & d=\min\{i:r_{i+2}-2r_{i+1}+r_i>0\};\label{eq:elbow}\\
+\text{cumulative variance:}\quad & d=\min\left\{k:\sum_{i=1}^{k}r_i>0.95\right\}.\label{eq:cumulative}
+\end{align}
+Here $d$ is retained component count; in the Kaiser and condition rules it is the number of shares satisfying the inequality. The elbow uses PS05's one-based PC count at the first positive discrete second difference. PS05 writes a strict condition-number boundary whereas the lecture writes $\ge$; no observed SECOM or teaching-example eigenvalue lies exactly on it. Independent reproduction of the PS05 breast-cancer exercise yields Kaiser 6, Broken Stick 3 and condition 5 \citep{lecture43,ps05}.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{pca_normalized_spectrum.pdf}
+\caption{\textbf{A:} Normalized variance shares and course Kaiser reference $1/474$. \textbf{B:} Cumulative share and 95\% reference. Descriptive full-development PCA after median imputation, constant filtering and standardization; these dimensions did not determine validation-fold models.}\label{fig:spectrum}
+\end{figure}
+
+\begin{table}[htbp]\centering
+\caption{Five fold-fitted PCA rules in the fixed F12 logistic pipeline, seed-42 exploratory development CV. AP is fold mean $\pm$ sample SD.}\label{tab:pca}
+\begin{tabular}{lcc}\toprule
+Rule & Training-fold PCs & AP\\\midrule
+No PCA (active features) & 468--474 & $0.1628\pm0.0547$\\
+Kaiser & 112--115 & $0.1268\pm0.0221$\\
+Broken Stick & 76--79 & $0.1262\pm0.0341$\\
+Eigenvalue condition 10 & 51--55 & $0.1219\pm0.0241$\\
+PS05 elbow & 1 in every fold & $0.0777\pm0.0271$\\
+Cumulative $>95\%$ & 162--166 & $0.1485\pm0.0467$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.91\linewidth]{pca_course_ap.pdf}
+\caption{Failure-class AP for F12 on the same five seed-42 development folds. Pale points are fold values; larger points and bars are means $\pm$ fold sample SD, not confidence intervals. All preprocessing and PCA are fitted within each training fold.}\label{fig:pcaap}
+\end{figure}
+
+All five rules had lower mean AP than the full-feature logistic control in this fixed pipeline. Descriptive full-development dimensions were respectively 113, 79, 54, 1 and 166; they did not choose fold models. ROC-AUC sometimes moved in the opposite direction, so the result is metric-specific. A one-PC PS05 elbow result does not imply a one-dimensional physical process.
+
+PCA preserves directions with high predictor variance without using the failure labels. If failures differ along a low-variance direction, truncation can discard that signal. The observed AP drop is consistent with this possibility, but the experiment does not identify which directions carry class information.
+
+Supervised selection was also exploratory and fitted within training folds \citep{ps07}. ANOVA selection of 100 features gave mean AP 0.1587 for balanced logistic regression, below its 0.1628 full-feature control. A 30-feature correlation selector with E02 gave 0.1989 versus 0.2223 on matched folds. Frequent selection of an anonymous sensor cannot explain the process.
+
+\FloatBarrier
+\section{Classification and model selection (RQ3)}\label{sec:class}
+\begin{table}[htbp]\centering\small
+\caption{Development-only classifier and procedure estimates. The nested selector uses different outer folds and is not a fixed-model ranking against exploratory rows.}\label{tab:models}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}Xlcc}\toprule
+Procedure or workflow & Scheme & AP & ROC-AUC\\\midrule
+Prior dummy & Exploratory CV & $0.0662\pm0.0020$ & 0.5000\\
+Balanced logistic F12 & Exploratory CV & $0.1628\pm0.0547$ & 0.6337\\
+Balanced random forest baseline & Exploratory CV & $0.1965\pm0.0366$ & 0.7082\\
+E02 ExtraTrees reference & Exploratory CV & $0.2223\pm0.0321$ & 0.7350\\
+E05 ExtraTrees screen leader & Exploratory CV & $0.2344\pm0.0299$ & 0.7481\\\midrule
+Restricted five-workflow selector & Nested outer CV & $0.1926\pm0.0309$ & 0.7141\\\bottomrule
+\end{tabularx}
+\end{table}
+
+E05 exceeded E02 by mean paired exploratory AP $+0.0121$, positive in three of five folds. The nested selector subsequently chose E05 once, R03 once and E03 three times. Fixed candidate fits on the \emph{new outer folds}, added for diagnosis, gave mean AP 0.2228 for E02 and 0.2077 for E05; E02 exceeded E05 in all five pairs. This reversal suggests selection sensitivity, not that E02 is best. The nested mean-fold AP 0.1926 and pooled selected OOF AP 0.1481 are different quantities: the latter combines scores from separately fitted models. Related outer folds and the previously explored shortlist limit inference.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{outer_fixed_e02_e05_ap.pdf}
+\caption{Post-selection fixed-candidate diagnostic on identical seed-20260401 outer validation folds. \textbf{A:} Paired E02 and E05 AP. \textbf{B:} Within-fold $\mathrm{AP}(\mathrm{E02})-\mathrm{AP}(\mathrm{E05})$ with zero reference. Archived differences are $+0.017929$, $+0.009088$, $+0.000398$, $+0.032148$, $+0.015821$ (mean $+0.015077$). All ten fold AP values match with round-trip CSV parsing. Default pandas parsing merged two close fold-5 E02 scores into a tie, lowering recomputed AP by 0.000117. This is not a nested-selector estimate or significance test.}\label{fig:outer}
+\end{figure}
+
+\FloatBarrier
+\section{Robustness, operating decisions and chronology}\label{sec:operations}
+The nested-selected outer scores gave default-decision TP 0, FP 0, TN 1,170 and FN 83, despite mean-fold AP 0.1926. A score may support ranking at a fixed review capacity even when its default binary rule calls no failures. For outer fold $f$ with $n_f$ validation rows and $p_f$ failures, review fraction $q$ selects $k_f=\lceil qn_f\rceil$ highest scores, breaking ties by original row ID. Then
+\begin{equation}\label{eq:topk}
+\operatorname{Precision@}k_f=\frac{\mathrm{TP}_{k,f}}{k_f},\qquad
+\operatorname{Recall@}k_f=\frac{\mathrm{TP}_{k,f}}{p_f}.
+\end{equation}
+The review capacities are illustrative; no factory constraint was supplied \citep{ps06}.
+
+\begin{table}[htbp]\centering
+\caption{Fold-local top-$k$ review using nested-selected outer scores. Counts are pooled; precision and recall are unweighted means across folds.}\label{tab:topk}
+\begin{tabular}{lrrrr}\toprule
+Budget & Reviewed & Failures found / 83 & Precision & Recall\\\midrule
+Top 5\% & 65 & 14 & 0.2154 & 0.1713\\
+Top 10\% & 128 & 21 & 0.1646 & 0.2544\\
+Top 20\% & 253 & 37 & 0.1462 & 0.4456\\\bottomrule
+\end{tabular}
+\end{table}
+
+At the 10\% budget in Table~\ref{tab:topk}, inspecting 128 units would have identified 21 failures and flagged 107 passing units. This covers roughly one quarter of the 83 observed failures, leaving 62 outside the review budget. These totals describe retrospective allocation within the saved folds.
+
+Within each outer training partition, a threshold maximizing balanced accuracy on cross-fitted inner predictions of the chosen workflow was transferred to outer validation rows. It produced TP 51, FP 372, TN 798 and FN 32; mean fold precision 0.120, recall 0.615 and BA 0.649. More than seven false alarms per failure found is a substantial trade-off. The same inner labels contributed to model and threshold choices; no false-alarm cost or operating threshold has been agreed. For fixed E05 only, training-isolated sigmoid calibration changed mean Brier score from 0.059536 to 0.059530 and left mean AP at 0.207684. This tiny change and sparse reliability bins do not establish calibration improvement \citep{sklearnpitfalls}.
+
+For chronological sensitivity, development observations were ordered by original timestamp. Frozen E02, E05 and R03 workflows were trained on earlier rows and evaluated in three later windows, keeping identical timestamps on the same side of each boundary. Training size, prevalence and possible process conditions changed together, so this is no isolated drift experiment.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.93\linewidth]{chronological_ap.pdf}
+\caption{AP for three frozen classifiers in later development validation windows; hollow markers denote each window's failure prevalence. Labels give failures/rows (3/126, 7/125, 16/251). Points are intentionally unconnected. This is chronological development sensitivity, not prospective production or holdout evaluation.}\label{fig:chronology}
+\end{figure}
+
+E05 AP was 0.0676, 0.0578 and 0.0678 across the three windows; E02 AP was 0.0368, 0.0550 and 0.0693; R03 AP was 0.0998, 0.0696 and 0.1254. Failure prevalences were 0.0238, 0.0560 and 0.0637. Random-fold scores should not be presented as prospective performance. The small positive counts, different training histories and changing prevalence prevent a causal claim of production drift.
+
+\section{Discussion and limitations}\label{sec:discussion}
+\paragraph{Observed results.} The nested-selected scores ranked failures above prevalence even though the default decision rule called none. Under matched evaluation, Igor's donor-first sparse KNN had lower mean AP than median imputation for both fixed classifiers. All five PCA rules had lower mean AP than the full-feature F12 control. The E05 exploratory lead reversed in the fixed outer-fold diagnostic, and the operating rule changed how many failures were found and how many passing units were flagged.
+
+\paragraph{Plausible explanations.} Sparse repair can change predictors without improving their relationship with the failure label. PCA can discard low-variance class information, and screening many configurations against the same development observations can favor a noisy maximum. The available comparisons cannot isolate these mechanisms \citep{ps03,cawley2010}.
+
+\paragraph{Open limitations.} Natural missing values lack observed truth, anonymous sensors lack validated process meaning, and the cost of a false alarm remains unspecified. The imputation comparison covers two fixed classifiers, and the PCA comparison covers one logistic pipeline under the inspected lecture and PS05 conventions. Igor's separate SVM and hot-deck study has archived code and scores. Our conclusions concern the matched comparisons reported here. The nested shortlist reflects earlier development exploration. Five overlapping folds and three windows with few failures cannot establish statistical significance, production drift or deployment readiness. The reserved holdout remains unscored.
+
+The accompanying reproducibility register records archived evidence and the historical exclusions. The official project rubric and page limit remain unavailable in the supplied archives. Lecture 1 requires English reports and assigns 40\% of assessment to the project \citep{lecture1}.
+
+\section{Conclusion}\label{sec:conclusion}
+On saved development data, several models ranked failures above class prevalence, but results depended on evaluation protocol and operating rule. E05's exploratory lead reversed in later fixed outer-fold diagnostics, and the restricted nested selector made varying choices. Five course-defined PCA reductions did not improve mean AP over full-feature logistic regression in the tested pipeline. Igor's verified donor-first sparse KNN did not improve mean AP over median for either fixed classifier. Top-$k$ review recovered some failures, whereas a lower threshold greatly increased false alarms. Small chronological windows and changing training histories limit inference about later performance. A final workflow, operating objective and once-only holdout assessment require human scientific review before any test evaluation.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}
