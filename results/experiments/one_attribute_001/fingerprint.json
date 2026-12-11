@@ -1,0 +1,21 @@
+{
+  "raw_files_sha256": {
+    "secom.data": "20f0e7ee434f7dcbae0eea9ffff009a2b57f42d6b0dc9a5bd4f00782c0a3374c",
+    "secom_labels.data": "126884cf453705c9e61a903fe906f0665a3b45ce3639e621edc5c93c89627e03",
+    "secom.names": "6d91b0b46cdee03064ee3e3112f937c1b3f7fcd9933575794ec07974e6f1ea59"
+  },
+  "split_file_sha256": "3d5f3ddaf4ccfdff63ecef8d495aabac94080d9fb6174a75da88fb3e8f3ff830",
+  "fold_validation_rows_sha256": "ba468ba67e8972337d2d3ee3429bf87c02ee6985305f5ef4944d6f0005ef55d7",
+  "baseline_cv_folds_sha256": "655026d49c734a7629d8bad2e2373175fe2c823013cae12a3dadba7eddffba7d",
+  "script_sha256": "4691ca97289e35ac80aa08a8eebefb9bf07b51af3ef4f31078863e30858edec1",
+  "module_sha256": "ae04591444ddea41821cd8f54a63f3166234b845e88f318f86095aa39a24efc6",
+  "development_rows": 1253,
+  "holdout_rows_scored": 0,
+  "fold_seed": 42,
+  "python": "3.11.15",
+  "numpy": "2.4.6",
+  "pandas": "2.3.3",
+  "scikit_learn": "1.9.1",
+  "matplotlib": "3.11.2",
+  "parity_with_single_attribute_logistic": true
+}

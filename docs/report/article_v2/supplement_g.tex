@@ -1,0 +1,45 @@
+\clearpage
+\section{Frozen workflow and holdout diagnostics}\label{supp:G}
+
+\textbf{Protocol.} We fixed the E02 configuration, data split, metrics and operating policies before scoring. The pipeline applies median imputation with empty columns retained, zero-variance filtering and standardization, all fitted on development data. ExtraTrees uses 200 trees, balanced class weights, square-root feature sampling, a minimum leaf size of two, one worker and random state 42. The manifest lists the remaining defaults. Raw label $+1$ denotes a failure. The score is the ensemble's output for that class.
+
+\textbf{Cutoffs.} In addition to 0.5, we considered one cutoff learned from the pooled E02 out-of-fold development scores from five fixed outer folds. The candidate cutoffs were the distinct OOF scores and 0.5. For each, a score at or above the cutoff is a positive call. We maximized balanced accuracy and preferred the higher cutoff for an exact tie. The chosen cutoff was \texttt{0.07747616882282328}, with development pooled OOF balanced accuracy 0.6974. Its selection used multiple fitted E02 models on development folds. The holdout scores came from a single full-development fit.
+
+\begin{table}[H]\centering
+\caption{Holdout confusion counts at the two fixed cutoffs.}\label{tab:g-confusion}
+\begin{tabular}{lrrrr}\toprule
+Cutoff policy & True pass & False alarm & Missed failure & True failure\\\midrule
+\input{tables/holdout_confusion}
+\end{tabular}
+\end{table}
+
+\begin{table}[H]\centering
+\caption{Holdout threshold metrics. Precision is reported as zero when no unit is flagged.}\label{tab:g-threshold}
+\begin{tabular}{lrrrrr}\toprule
+Cutoff policy & Precision & Recall & Specificity & F1 & Balanced accuracy\\\midrule
+\input{tables/holdout_thresholds}
+\end{tabular}
+\end{table}
+
+\begin{table}[H]\centering
+\caption{Holdout review budgets and the expected number of failures under uniform random review.}\label{tab:g-budget}
+\begin{tabular}{lrrrrrrr}\toprule
+Budget & Reviews & Found & Passes & Missed & Precision & Recall & Random\\\midrule
+\input{tables/holdout_budgets}
+\end{tabular}
+\end{table}
+
+At budget fraction $q$, $k=\lceil qn\rceil$ units are chosen by descending score, breaking ties by original row ID in ascending order. Each of the 21 failures has probability $k/314$ of being selected under uniform review without replacement. The expectation is therefore $21k/314$. We report point estimates from a single holdout. The 21 failures and the shared source population limit what can be inferred about future inspection batches.
+
+\clearpage
+\begin{figure}[H]\centering
+\includegraphics[width=0.83\linewidth]{holdout_roc.pdf}
+\caption{ROC curve for the same frozen holdout scores used in Figure~\ref{fig:holdout-pr}. ROC-AUC is \FinalAUC{}.}
+\label{fig:g-roc}
+\end{figure}
+
+\textbf{Development single-sensor control.}
+In each exploratory training fold we imputed each eligible sensor with its training median. For each nonconstant sensor we tried midpoints between consecutive distinct training values in both directions. A rule predicted failure either above its midpoint or at or below it. We kept the rule maximizing training balanced accuracy, breaking ties by smaller midpoint and then preferring the above-midpoint rule. We compared choosing the sensor by maximum training balanced accuracy with choosing it by the largest training ANOVA $F$ statistic. Both choices selected sensor 103 in every fold. Signed imputed values gave the same per-fold AP and ROC-AUC as the ANOVA-selected logistic baseline. The threshold rule had mean validation balanced accuracy of 0.6595, sensitivity of 0.6147 and specificity of 0.7043. All these results are from development folds.
+
+\textbf{Evidence.}
+The freeze protocol, exact pipeline and hashes are under \path{docs/final_evaluation/}, along with the aggregate results. The final evaluator is \path{scripts/final_evaluation.py}. The archived outer plans and fixed E02 out-of-fold scores define the development cutoff. The single-sensor fold results and parity records are under \path{results/experiments/one_attribute_001/}. The report tables and figures are built from saved numerical outputs.

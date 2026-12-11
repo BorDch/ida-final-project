@@ -1,4 +1,6 @@
-# Results supported by the saved development evidence
+# SECOM results
+
+## Development comparisons
 
 | Question | Result | Scope |
 |---|---|---|
@@ -8,4 +10,8 @@
 | Review budget | Inspecting the highest-scored 10% per outer fold would have found 21 of 83 failures among 128 reviewed units. | Retrospective allocation. Inspection costs and capacity were unspecified. |
 | Chronology | Later validation windows contained 3, 7 and 16 failures. | Small, changing populations limit inference about future performance. |
 
-The 314-unit holdout remains unscored. These studies leave production drift, statistical significance and deployment readiness unresolved. Igor's separate SVM/outage study has code and archived scores. Its archived fold metrics reproduce from those scores, and it remains outside the report's primary findings. [Current report](report/latex_iteration19/SECOM_FINAL_REPORT.pdf) · [Scientific claims and sources](audit/CURRENT_EVIDENCE.md)
+## One-time holdout
+
+The frozen ExtraTrees E02 pipeline achieved AP 0.2360 and ROC-AUC 0.7372 on 314 reserved units with 21 failures. At 5%, 10% and 20% review budgets it found 5, 8 and 10 failures in 16, 32 and 63 reviews. Uniform random review at the same budgets would yield 1.07, 2.14 and 4.21 expected failures. The 0.5 cutoff flagged no units. The development-derived threshold flagged 17 failures and 136 passing units.
+
+The result supports retrospective prioritization on SECOM. A single stratified holdout from the same source gives limited evidence about future factory performance. Prospective validation, sensor availability, inspection capacity and error costs remain open. Igor's separate SVM/outage study reproduces archived fold metrics and remains outside the report's primary comparisons. [Canonical artifacts](FINAL_ARTIFACTS.md) · [Aggregate holdout results](final_evaluation/holdout_aggregate.json)

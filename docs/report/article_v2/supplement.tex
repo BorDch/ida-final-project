@@ -1,0 +1,135 @@
+\appendix
+\setcounter{figure}{0}
+\setcounter{table}{0}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theHfigure}{supp.\arabic{figure}}
+\renewcommand{\theHtable}{supp.\arabic{table}}
+\renewcommand{\theequation}{\thesection.\arabic{equation}}
+\counterwithin*{equation}{section}
+\section*{Supplementary material}
+
+\section{Additional dataset and missingness diagnostics}\label{supp:A}
+The full sensor matrix contains 924,530 cells, including 41,951 missing entries. The development submatrix contains 739,270 cells, including 33,868 missing entries. Each development row is incomplete. The median and maximum numbers of missing readings per development row are 24 and 152. The split was stratified and saved with seed 42. The 314-row holdout was reserved before development comparisons.
+
+In Figure~\ref{fig:eda}, a group consists of all incomplete sensors with the same binary missingness vector over the 1,253 development rows. The first sensor in column order labels the group. The plotted groups have the eight highest overall missing fractions, with sensor name used to break ties. The monthly percentage is the number of rows in that month missing the representative sensor divided by the number of development rows in the month. The denominator is displayed under each month label. Timestamps did not enter any classifier.
+
+The class-specific medians of the missing-count distribution were both 24. The interquartile ranges were 20--32 for passing units and 20--28 for failures, with maxima of 152 and 48. The development-wide descriptive summary used median imputation before calculating variance and Pearson correlation. There were 112,101 unordered pairs among the 474 nonconstant sensors. These summaries describe possible redundancy and cannot identify what physical quantities the sensors measure. The archived descriptive values are in \path{docs/report/eda_v1/eda_numbers.json}.
+
+\section{Missing-value methods and fold results}\label{supp:B}
+For the median baselines, fitting retains training-empty columns until variance filtering. The indicator arm appends indicators only for columns with missing readings in that fold's training set, giving 1,044--1,096 columns before filtering. The independent scaled KNN5 arm applies a scaler fitted on observed training values. Its uniform five-neighbor imputer computes Euclidean distance on features jointly observed for a pair, adjusting for the number of available features.
+
+The donor-assisted implementation screens nonconstant training sensor pairs at absolute Spearman correlation of at least 0.8 and at least 100 jointly observed readings. It accepts a donor only if all shared readings agree exactly and vary. It orders accepted donors by overlap and then sensor index, and copies only originally observed donor values. Donor copies cannot propagate through chains. The sparse mask is determined before copying from the original training missingness fraction, using a strict 50\% threshold. On donor-completed training rows, the implementation fits medians, a scaler for nonconstant columns and a uniform five-neighbor imputer. Scaled KNN fills only remaining gaps in sparse sensors and returns estimates to original units. The fallback is the training median, or zero if the training column is empty. Validation uses those same fitted objects. The reconstructed archived matrices agree to a maximum absolute discrepancy of $2.27\times10^{-13}$.
+
+\begin{table}[!htbp]\centering\setlength{\tabcolsep}{2.45pt}
+\caption{Imputation fold AP, mean AP, sample SD, mean ROC-AUC and mean paired AP difference from median. Both classifiers use the same five validation folds.}\label{tab:s-imputation}
+\begin{tabular}{@{}llrrrrrrrrr@{}}\toprule
+Model & Method & F1 & F2 & F3 & F4 & F5 & Mean & SD & AUC & $\Delta$ AP\\\midrule
+\input{tables/imputation}
+\end{tabular}
+\end{table}
+
+At the default 0.5 decision threshold, logistic regression produced TP 25, FP 124, TN 1,046 and FN 58 with either median or donor-assisted imputation. The ExtraTrees reference made no positive decisions under either method. Archived timing boundaries differ, so they cannot support a direct runtime comparison.
+
+\Needspace{7\baselineskip}
+Igor Meleshin's separate study examines SVM decision margins under natural and simulated sensor outages, including an empirical hot-deck arm. An independent read-only audit matched the folds, labels and metrics for 245 seed/fold records from 61,397 saved margins, with fold-level and summary AP aggregation also reproduced. The audit did not refit the SVM or independently validate every subgroup and reconstruction statistic. Those results are outside the primary imputation comparisons here.
+
+\FloatBarrier
+\section{PCA definitions and course-rule verification}\label{supp:C}
+For each fitted PCA, let $s_i$ be the descending singular values of the centered, standardized training matrix with $n$ rows and $m$ active features. Using sample covariance gives eigenvalues $\lambda_i=s_i^2/(n-1)$. Using population covariance gives $s_i^2/n$. The normalized variance share is identical under either divisor:
+\begin{equation}
+r_i=\frac{s_i^2}{\sum_{j=1}^m s_j^2},\qquad i=1,\ldots,m.
+\end{equation}
+All $m$ terms are retained in the denominator, including numerical zeros. Let $d$ denote the number of retained components. The five rules used in the comparison were \citep{lecture43,ps05}
+\begin{align}
+\text{Kaiser}\quad & d=\#\{i:r_i>1/m\},\\
+\text{Broken Stick}\quad & d=k-1,\qquad k=\min\left\{i:r_i<\frac1m\sum_{j=i}^{m}\frac1j\right\},\\
+\text{Eigenvalue condition 10}\quad & d=\#\{i:r_i\ge r_1/10\},\\
+\text{PS05 elbow}\quad & d=\min\{i:r_{i+2}-2r_{i+1}+r_i>0\},\\
+\text{Cumulative variance}\quad & d=\min\left\{k:\sum_{i=1}^{k}r_i>0.95\right\}.
+\end{align}
+Broken Stick uses the initial prefix and the elbow uses the course's one-based count. The practical session writes a strict condition-number boundary and the lecture includes the boundary. None of the checked SECOM or teaching-example eigenvalues lies exactly on it. The reproduced breast-cancer exercise retained 6, 3 and 5 components under Kaiser, Broken Stick and the eigenvalue condition rule, respectively.
+
+For description only, median-imputing and standardizing the full development sample after removing constant columns leaves 474 active features and numerical rank 469. The five full-development rules retain 113, 79, 54, 1 and 166 components. Classifier comparisons fit and select PCA within each training fold (Table~\ref{tab:s-pca}). For standardized inputs, applying a strict threshold of one to sample covariance eigenvalues with a population scaling step can retain an extra component. This occurred in fold 1. The corrected fold 1 AP is 0.1561 and the corrected mean AP is 0.1268. A historical singular-value ratio of 10 is distinct from the course eigenvalue ratio of 10, because the variances depend on squared singular values.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.98\linewidth]{pca_normalized_spectrum.pdf}
+\caption{Descriptive full-development variance shares and cumulative variance. The reference lines mark $1/474$ and 95\%.}
+\label{fig:s-spectrum}
+\end{figure}
+
+\begin{table}[H]\centering\setlength{\tabcolsep}{3.5pt}
+\caption{PCA dimension and AP by fold. The first row gives active features with no projection. Other rows give retained components.}\label{tab:s-pca}
+\begin{tabular}{@{}llrrrrrrr@{}}\toprule
+Rule & Dimensions & F1 & F2 & F3 & F4 & F5 & Mean & SD\\\midrule
+\input{tables/pca}
+\end{tabular}
+\end{table}
+
+\section{Configurations, protocols and ranking metrics}\label{supp:D}
+The exploratory CV used five shuffled stratified development folds (seed 42). It included a class-prior dummy, balanced logistic regression, balanced random forest, balanced histogram gradient boosting and a logistic model using one sensor. A first screen evaluated 19 specified workflows. A second registered 59 candidates and completed 50. Nine depended on conditions or optional software that were unavailable. The exploratory native-missing tree variants followed their archived preprocessing.
+
+The restricted shortlist contained L2 logistic regression with $C=1$ (F12), ExtraTrees with 200 trees and minimum leaf size 2 (E02) or 5 (E03), a random forest with 500 trees and minimum leaf size 2 (R03), and ExtraTrees with 500 trees and minimum leaf size 2 (E05). These frozen configurations used balanced class weights, seed 42 and one estimator worker. Ensembles sampled the square root of the feature count at splits. The later outer partition used seed 20260401. Within each outer training partition the chosen workflow was $\hat m_t=\arg\max_{m\in\mathcal M}\overline{\mathrm{AP}}_{\mathrm{inner},t}(m)$, with ties broken in order F12, E02, E03, R03, E05. The fixed outer diagnostic fitted both ExtraTrees configurations on those outer training sets with no inner selection.
+
+The restricted selector achieved mean outer ROC-AUC of 0.7141.
+
+\begin{table}[!htbp]\centering\small
+\caption{Fixed-candidate AP and nested-selected outer AP. Fold numbers index distinct row partitions for exploratory and outer evaluation. $\Delta$ is fixed outer E02 minus E05.}\label{tab:s-folds}
+\begin{tabular}{crrr rr lr}\toprule
+ & \multicolumn{2}{c}{Exploratory} & \multicolumn{3}{c}{Fixed outer} & \multicolumn{2}{c}{Nested outer}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}\cmidrule(lr){7-8}
+Fold & E02 & E05 & E02 & E05 & $\Delta$ & Selected & AP\\\midrule
+\input{tables/classifier_folds}
+\end{tabular}
+\end{table}
+
+\Needspace{5\baselineskip}
+For descending score groups indexed by $j$, let $R_j$ and $P_j$ be recall and precision after adding group $j$, with $R_0=0$. Equation~\ref{eq:ap} uses the precision after each entire tie group has entered the ranking. ROC-AUC is the probability that a failure has a higher score than a passing unit, with half credit for a tie \citep{sklearnap,sklearnauc,ps06}. Balanced accuracy is the average of the true-positive and true-negative rates at a specified decision threshold.
+
+\FloatBarrier
+\section{Chronological and operational diagnostics}\label{supp:E}
+The chronological check trains on earlier development observations and evaluates on later ones. Identical timestamps are kept together at boundaries. Training size, failure prevalence and potential process conditions change together. Table~\ref{tab:s-time} and Figure~\ref{fig:s-time} summarize the sensitivity of the frozen 200-tree and 500-tree ExtraTrees classifiers and the 500-tree random forest.
+
+\begin{table}[!htbp]\centering\small
+\caption{Chronological AP and failure prevalence in three later development windows. E02 and E05 denote the two ExtraTrees configurations. R03 denotes the random forest.}\label{tab:s-time}
+\begin{tabular}{crrrrrr}\toprule
+Window & Training rows & Failures / rows & Prevalence & E02 & E05 & R03\\\midrule
+\input{tables/chronology}
+\end{tabular}
+\end{table}
+\articlefigure{0.94}{chronological_ap.pdf}{Failure-class AP and observed prevalence by development validation window. The unconnected points describe three different train/validation histories. Hollow circles show the prevalence of the corresponding validation window.}{fig:s-time}
+
+In a fold with $n_f$ rows, a review fraction $q$ selects $k_f=\lceil q n_f\rceil$ rows in descending score order, breaking ties by original row ID. Precision is the fraction of reviewed units that failed. Recall is the fraction of all failures that were reviewed. Fold values are averaged without weights. The reviewed and recovered counts are sums across folds.
+
+\begin{table}[!htbp]\centering\small
+\caption{Fold-local inspection budgets applied to saved nested-selected scores. Precision and recall are mean fold measures.}\label{tab:s-budget}
+\begin{tabular}{lrrrrrr}\toprule
+Budget & Reviews & Found & Pass reviewed & Missed & Precision & Recall\\\midrule
+\input{tables/budget}
+\end{tabular}
+\end{table}
+
+The default decisions yielded TP 0, FP 0, TN 1,170 and FN 83. The alternative threshold maximized balanced accuracy on cross-fitted inner predictions of the chosen workflow, then transferred to the outer validation rows. The same inner labels informed both workflow and threshold. The transferred decisions yielded TP 51, FP 372, TN 798 and FN 32. Mean fold precision, recall and balanced accuracy were 0.120, 0.615 and 0.649. For the fixed 500-tree ExtraTrees workflow, sigmoid calibration isolated to training changed the mean Brier score from 0.059536 to 0.059530 and left mean AP at 0.207684. The small difference and sparse reliability bins limit inference about calibration.
+
+\FloatBarrier
+\section{Reproducibility and numerical precision}\label{supp:F}
+The archived evidence preserves source and split fingerprints, row identity and predictions for each comparison. See the accompanying final audit and the repository's reproducibility guide and historical evidence register for exact file locations. The figures and supplementary tables can be regenerated from the saved data and scores.
+
+The outer AP audit reads decimal scores using round-trip parsing. In fold 5 for the 200-tree ExtraTrees configuration, a failure (row 1438) had score \texttt{0.099650573586148955} and a pass (row 403) had score \texttt{0.099650573586148927}. Default pandas 2.3.3 parsing rounds both to \texttt{0.0996505735861489}. The artificial tie changes precision at that recall step from $13/83$ to $13/84$ and gives AP 0.29952852714205347. Round-trip parsing keeps the ordering and reproduces archived AP 0.29964506472094043. All ten fixed E02/E05 fold values reproduce under the $10^{-12}$ check. The figure uses the verified values. The imputation predictions store exact hexadecimal scores, which are decoded before AP is calculated.
+
+
+\paragraph{Archived evidence.}
+The following records are indexed from the repository root. Their paths and checksums are separate from the LaTeX build.
+
+{\small\raggedright\noindent
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+Analysis & Archived source\\\midrule
+Source and split & \path{data/manifest.json}, \path{data/splits/indices.json}\\
+Imputation & \path{evidence_12/imputation/} and \path{evidence_16/igor/}\\
+Course PCA & \path{evidence_13/pca_course/}\\
+Exploratory classifier screen & \path{portable_evidence/results/experiments/batch_002/}\\
+Nested, fixed outer and chronological & \path{portable_evidence/results/experiments/deep_validation_001/}\\
+Separate SVM audit & \path{results/imputation_study/}, \path{scripts/verify_igor_svm.py}\\
+\bottomrule
+\end{tabularx}\par}

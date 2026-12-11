@@ -1,5 +1,5 @@
 # Defense materials
 
-**14 December 2026 at 13:30** · Boris Cherkassov and Igor Meleshin
+**December 14, 2026 at 13:30** · Boris Cherkassov and Igor Meleshin
 
-Start with the [speaking outline and examiner notes](SECOM_DEFENSE_16.md) and the [Igor handoff](IGOR_DEFENSE_HANDOFF_v3.md). Use the [current report](../report/latex_iteration19/SECOM_FINAL_REPORT.pdf) for the final figures, protocol labels and numerical claims. The [results summary](../RESULTS_SUMMARY.md) gives the main findings and limits. The slide plan is provided as Markdown.
+Use the [Beamer rehearsal deck](../presentation/SECOM_DEFENSE.pdf), [editable source](../presentation/secom_defense.tex), [timed speaker notes](../presentation/speaker_notes.md) and [Igor handoff](../presentation/IGOR_HANDOFF.md). The outlines in this directory are historical. [Canonical project artifacts](../FINAL_ARTIFACTS.md)

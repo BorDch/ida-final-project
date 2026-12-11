@@ -1,0 +1,187 @@
+{
+  "candidate": {
+    "anchor": "E02",
+    "candidate_id": "E02",
+    "dependency": null,
+    "family": "extra_trees",
+    "input_mode": "common",
+    "model": "extra_trees",
+    "optional": false,
+    "parameters": {
+      "class_weight": "balanced",
+      "max_features": "sqrt",
+      "min_samples_leaf": 2,
+      "n_estimators": 200,
+      "n_jobs": 1,
+      "random_state": 42
+    },
+    "selector": null,
+    "source": "batch001:extra_trees_200_leaf2"
+  },
+  "candidate_sha256": "67aad8c1179d700c8d3d273f1039a667a4a07a528e73c74873bb4e029fe74128",
+  "classification": {
+    "comparison": "score >= threshold",
+    "metrics": [
+      "TP",
+      "FP",
+      "TN",
+      "FN",
+      "precision",
+      "recall",
+      "specificity",
+      "F1",
+      "balanced accuracy"
+    ],
+    "selection": "Maximize pooled development OOF balanced accuracy over distinct scores and 0.5; compare integer BA numerators and choose highest threshold among exact ties",
+    "thresholds": {
+      "default": 0.5,
+      "development_oof": 0.07747616882282328
+    },
+    "zero_division": 0
+  },
+  "development_fixed_outer": {
+    "fold_ap_sd": 0.043381084514401626,
+    "mean_fold_ap": 0.22276114619997314,
+    "mean_fold_roc_auc": 0.7360608345902464,
+    "pooled_oof_ap": 0.18866478739034875,
+    "pooled_oof_roc_auc": 0.7351508598496549,
+    "pooled_oof_selected_ba": 0.6973689630316137
+  },
+  "environment": {
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "python": "3.11.15",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1"
+  },
+  "frozen_utc": "2026-12-11T09:23:32.124384+00:00",
+  "inputs_sha256": {
+    "data/manifest.json": "97a729a502377e518646fd2ca0ddf60bd41d35c45c306722553c1b2a1923e9e4",
+    "data/splits/indices.json": "3d5f3ddaf4ccfdff63ecef8d495aabac94080d9fb6174a75da88fb3e8f3ff830",
+    "docs/final_evaluation/FINAL_MODEL_FREEZE.md": "62dfa148e02a1242c91aad6f69a61f26a37e840f857f3c1e248488ed93171f0c",
+    "portable_evidence/results/experiments/batch_002/candidate_manifest.json": "249fee1b22d84e874b0636110a10b49c4c4db84c4f704edcafbcfb7aea9c52cc",
+    "portable_evidence/results/experiments/deep_validation_001/candidate_configurations.json": "5bb427465c76ed598f7cf97d659258e1c7f3e970a93c3172d4396654b1e2c886",
+    "portable_evidence/results/experiments/deep_validation_001/nested_fold_1_plan.json": "340d3dfab3dc4b8388b107aa3c9d308ad978018c072575c20471c6de9faa5e25",
+    "portable_evidence/results/experiments/deep_validation_001/nested_fold_2_plan.json": "5771a0807f8cfe32c2dd30d945c90b9e1e7590563ef349ae938d9a77408f547e",
+    "portable_evidence/results/experiments/deep_validation_001/nested_fold_3_plan.json": "4a2f646009cbc4cd330abd4d56f1aa087b141c89640a2abd6f10480f7ec637aa",
+    "portable_evidence/results/experiments/deep_validation_001/nested_fold_4_plan.json": "93136fb72632cd9db806e5ec66c65e6f2aadf4f6a53d2cba41fe7a94f3988497",
+    "portable_evidence/results/experiments/deep_validation_001/nested_fold_5_plan.json": "7ccc587ba01cda3239654d3e663c5d6321153fc117b13021447f5c7ad0d76a58",
+    "portable_evidence/results/experiments/deep_validation_001/outer_reference_folds.csv": "438b3ad74fe3bf1e3dced0b1aec712d33c6ff377cd9d0885d18eb3358b0c590b",
+    "portable_evidence/results/experiments/deep_validation_001/outer_reference_oof.csv": "489c10865b39c656a69345226bb27b0969b0abf356b74366b6549a583f955585",
+    "scripts/final_evaluation.py": "da46fdff21c7ab6e720887a2251efe9b73ffe2e3ece14a3c4c683e4e3ade84d9",
+    "src/secom_baselines/batch2_engine.py": "25a8354cdb6960caa6fb09c6c51c79d46c3607a1aa3783ad8db085c938d9c380",
+    "src/secom_baselines/data.py": "39ab627c67e43e669d5b198a9dfdd51091fd00cd3718640871ea23e58996a4c7",
+    "src/secom_baselines/experiment.py": "03d84f9f794e2bfff9253e29cebff45b0c973c755ae0da26e9e315b610cb41d3"
+  },
+  "pipeline": [
+    {
+      "class": "SimpleImputer",
+      "parameters": {
+        "add_indicator": false,
+        "copy": true,
+        "fill_value": null,
+        "keep_empty_features": true,
+        "missing_values": {
+          "float_sentinel": "NaN"
+        },
+        "strategy": "median"
+      },
+      "step": "impute"
+    },
+    {
+      "class": "VarianceThreshold",
+      "parameters": {
+        "threshold": 0.0
+      },
+      "step": "filter"
+    },
+    {
+      "class": "StandardScaler",
+      "parameters": {
+        "copy": true,
+        "with_mean": true,
+        "with_std": true
+      },
+      "step": "scale"
+    },
+    {
+      "class": "ExtraTreesClassifier",
+      "parameters": {
+        "bootstrap": false,
+        "ccp_alpha": 0.0,
+        "class_weight": "balanced",
+        "criterion": "gini",
+        "max_depth": null,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 2,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 200,
+        "n_jobs": 1,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "step": "classifier"
+    }
+  ],
+  "positive_label": {
+    "encoded": 1,
+    "meaning": "failed in-house line test",
+    "raw": 1
+  },
+  "prior_holdout_scores_inspected": false,
+  "ranking": {
+    "primary": "sklearn average_precision_score (non-interpolated)",
+    "secondary": [
+      "ROC-AUC",
+      "failure prevalence",
+      "AP / prevalence",
+      "precision\u2013recall curve",
+      "ROC curve"
+    ]
+  },
+  "raw_files_sha256": {
+    "secom.data": "20f0e7ee434f7dcbae0eea9ffff009a2b57f42d6b0dc9a5bd4f00782c0a3374c",
+    "secom.names": "6d91b0b46cdee03064ee3e3112f937c1b3f7fcd9933575794ec07974e6f1ea59",
+    "secom_labels.data": "126884cf453705c9e61a903fe906f0665a3b45ce3639e621edc5c93c89627e03"
+  },
+  "review": {
+    "metrics": [
+      "reviewed",
+      "found",
+      "passes reviewed",
+      "missed",
+      "precision",
+      "recall",
+      "uniform random expectation"
+    ],
+    "order": [
+      "score descending",
+      "original row ID ascending"
+    ],
+    "percentages": [
+      5,
+      10,
+      20
+    ],
+    "size": "ceil(percent * n / 100)"
+  },
+  "schema_version": 1,
+  "source_commit": "660d88710578e7a8b061ac2ad08d5bb2c013e4af",
+  "split": {
+    "development_key": "development",
+    "development_n": 1253,
+    "holdout_key": "test",
+    "holdout_n": 314,
+    "oof_outer_seed": 20260401,
+    "path": "data/splits/indices.json",
+    "split_seed": 42
+  },
+  "uncertainty": "No interval prespecified"
+}

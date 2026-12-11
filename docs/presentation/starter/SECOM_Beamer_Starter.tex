@@ -1,0 +1,248 @@
+% SECOM defense starter — editable 16:9 Beamer deck.
+% Based on the structure of Boris Cherkassov's 2026 graduation slides.
+% Accent: Skoltech Mint #2CD996 from brand.skoltech.ru (inspired adaptation,
+% not an official institutional presentation template).
+% Build: latexmk -pdf -interaction=nonstopmode -halt-on-error SECOM_Beamer_Starter.tex
+\documentclass[aspectratio=169,11pt]{beamer}
+\usetheme{default}
+\usefonttheme{professionalfonts}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{xcolor}
+
+% One Skoltech brand accent plus neutrals. Replace these macros once Igor
+% approves the palette; keep plot colors semantically consistent.
+\definecolor{skmint}{HTML}{2CD996}
+\definecolor{deepink}{HTML}{16252E}
+\definecolor{muted}{HTML}{50616A}
+\definecolor{pale}{HTML}{F1FAF6}
+\definecolor{rulegray}{HTML}{D9E4DE}
+\definecolor{white}{HTML}{FFFFFF}
+\setbeamercolor{normal text}{fg=deepink,bg=white}
+\setbeamercolor{frametitle}{fg=deepink,bg=white}
+\setbeamercolor{title}{fg=deepink}
+\setbeamercolor{structure}{fg=deepink}
+\setbeamercolor{block title}{fg=deepink,bg=skmint!35}
+\setbeamercolor{block body}{fg=deepink,bg=pale}
+\setbeamercolor{itemize item}{fg=skmint}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[square]
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamerfont{normal text}{size=\normalsize}
+\setlength{\parskip}{.25em}
+
+% Minimal, modern interpretation of the broad header and footer from the
+% supplied Moscow State University source.
+\setbeamertemplate{frametitle}{%
+ \nointerlineskip
+ \begin{beamercolorbox}[wd=\paperwidth,ht=1.04cm,dp=.23cm,leftskip=.65cm,rightskip=.65cm]{frametitle}
+  \insertframetitle
+ \end{beamercolorbox}
+ \begin{tikzpicture}[remember picture,overlay]
+  \fill[skmint] (0,0) rectangle (\paperwidth,.055cm);
+ \end{tikzpicture}%
+}
+\setbeamertemplate{footline}{%
+ \leavevmode\hbox{%
+  \begin{beamercolorbox}[wd=.73\paperwidth,ht=.33cm,dp=.11cm,leftskip=.58cm]{normal text}%
+   \color{muted}\scriptsize Skoltech · Intelligent Data Analysis \quad | \quad Boris Cherkassov · Igor Meleshin
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.27\paperwidth,ht=.33cm,dp=.11cm,rightskip=.58cm plus 1fil]{normal text}%
+   \hfill\color{muted}\scriptsize 14 Dec 2026 \quad \insertframenumber/\inserttotalframenumber
+  \end{beamercolorbox}%
+ }%
+ \vskip0pt
+}
+\setbeamertemplate{headline}{}
+\setbeamersize{text margin left=.65cm,text margin right=.65cm}
+\newcommand{\emphmint}[1]{{\color{deepink}\bfseries #1}}
+\newcommand{\mutedline}[1]{{\color{muted}\small #1}}
+\newcommand{\takeaway}[1]{\vspace{.12cm}\begin{beamercolorbox}[sep=.22cm,rounded=true]{block body}\textbf{Takeaway:} #1\end{beamercolorbox}}
+\newcommand{\kpicard}[2]{%
+\begin{tikzpicture}
+ \node[draw=rulegray,very thick,rounded corners=3pt,fill=pale,minimum width=3.85cm,minimum height=1.25cm,inner sep=8pt,align=center] (p) {\LARGE\bfseries #1\\[-.02cm] {\color{muted}\normalsize #2}};
+\end{tikzpicture}}
+\newcommand{\sourcefoot}[1]{{\color{muted}\scriptsize #1}}
+
+\title{Failure Ranking from Incomplete\\Semiconductor Sensor Data}
+\subtitle{A SECOM Study}
+\author{Boris Cherkassov \and Igor Meleshin}
+\institute{Skoltech · Intelligent Data Analysis (MA060845)}
+\date{14 December 2026}
+
+\begin{document}
+
+% ---- 1: Cover ------------------------------------------------------------
+{\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+ \begin{tikzpicture}[remember picture,overlay]
+  \fill[skmint] (current page.north west) rectangle ([yshift=-.23cm]current page.north east);
+  \fill[deepink] ([yshift=.0cm]current page.south west) rectangle ([yshift=.12cm]current page.south east);
+  \fill[skmint] ([xshift=-1.15cm,yshift=-1.12cm]current page.north east) rectangle ([xshift=-.72cm,yshift=-.70cm]current page.north east);
+ \end{tikzpicture}
+ \vspace{.72cm}
+ {\color{muted}\large Skoltech / MA060845}\par\vspace{.48cm}
+ {\color{deepink}\fontsize{29}{33}\selectfont\bfseries Failure Ranking from\\Incomplete Semiconductor\\Sensor Data}\par
+ \vspace{.29cm}
+ {\color{muted}\Large A SECOM Study}\par\vspace{.5cm}
+ {\large Boris Cherkassov \quad · \quad Igor Meleshin}\par
+ \vfill
+ {\color{muted}\small Intelligent Data Analysis · Final project defense · 14 December 2026}
+ \vspace{.4cm}
+\end{frame}}
+
+% ---- 2: Problem frame ----------------------------------------------------
+\begin{frame}{A ranking can guide limited inspections}
+\begin{columns}[T,onlytextwidth]
+ \column{.48\textwidth}
+ {\Large\bfseries The problem}\par\vspace{.15cm}
+ \begin{itemize}\setlength\itemsep{.4em}
+  \item Failures are rare.
+  \item Sensor readings are incomplete.
+  \item Inspecting every unit may be impractical.
+ \end{itemize}
+ \column{.48\textwidth}
+ {\Large\bfseries Our task}\par\vspace{.17cm}
+ Rank units by \emphmint{predicted failure score}.\par\vspace{.15cm}
+ Review the highest-ranked units within an available budget.\par\vspace{.18cm}
+ \begin{beamercolorbox}[sep=.25cm,rounded=true]{block body}
+ \textbf{Primary metric}\quad Average Precision (AP)\\[.08cm]
+ \mutedline{Classification thresholds are evaluated separately.}
+ \end{beamercolorbox}
+\end{columns}
+\takeaway{We study inspection prioritization, not automatic rejection.}
+\end{frame}
+
+% ---- 3: Data frame -------------------------------------------------------
+\begin{frame}{SECOM combines rare failures and incomplete sensors}
+\vspace{.22cm}
+\begin{center}
+ \kpicard{1,567}{observations}\hspace{.12cm}
+ \kpicard{590}{numerical sensors}\hspace{.12cm}
+ \kpicard{104}{failures (6.64\%)}
+\end{center}
+\vspace{.28cm}
+\begin{columns}[T,onlytextwidth]
+\column{.54\textwidth}
+\textbf{Development set}\quad 1,253 units, 83 failures.\\[.2cm]
+\textbf{Reserved holdout}\quad 314 units, 21 failures.
+\column{.44\textwidth}
+\textbf{Missingness}\par\vspace{.12cm}
+Only 4.58\% of development sensor cells are absent, but \emphmint{every development row has a missing value}.
+\end{columns}
+\vspace{.32cm}
+\sourcefoot{Source: UCI SECOM. All reported model selection used development data only.}
+\end{frame}
+
+% ---- 4: Validation diagram ---------------------------------------------
+\begin{frame}{The holdout was reserved for one final evaluation}
+\vspace{.02cm}
+\centering
+\begin{tikzpicture}[>=Stealth, every node/.style={font=\small},
+ main/.style={draw=deepink!45,rounded corners=2pt,thick,fill=pale,align=center,minimum height=.75cm},
+ emph/.style={draw=skmint!85!black,rounded corners=2pt,thick,fill=skmint!13,align=center,minimum height=.75cm}]
+ \node[main,minimum width=3.7cm] (source) at (0,0) {Original SECOM\\1,567 observations};
+ \node[main,minimum width=3.8cm] (dev) at (-3.0,-1.14) {Development\\1,253 rows};
+ \node[emph,minimum width=3.8cm] (test) at (3.0,-1.14) {Holdout\\314 rows · one-time test};
+ \node[main,minimum width=3.8cm] (cv) at (-3.0,-2.32) {Exploratory / nested CV\\Training-only preprocessing};
+ \node[emph,minimum width=3.2cm] (freeze) at (1.2,-2.32) {Freeze E02\\and operating policy};
+ \draw[->,thick] (source.south west) -- (dev.north);
+ \draw[->,thick] (source.south east) -- (test.north);
+ \draw[->,thick] (dev) -- (cv);
+ \draw[->,thick] (cv.east) -- (freeze.west);
+ \draw[->,thick,skmint!75!black] (freeze.north) -- (test.south);
+\end{tikzpicture}
+\vspace{.32cm}
+\takeaway{The final model and decision policy were fixed before holdout scoring.}
+\end{frame}
+
+% ---- 5: Visual example --------------------------------------------------
+\begin{frame}{More complex imputation did not improve ExtraTrees AP}
+\vspace{.05cm}
+\begin{columns}[T,onlytextwidth]
+\column{.63\textwidth}
+\begin{tikzpicture}[x=15cm,y=.85cm]
+ \def\maxbar{0.24}
+ \foreach \v/\name/\y in {.2223/Median/3,.2022/Indicators/2,.1993/Scaled KNN5/1,.1978/Donor assisted/0}{
+   \node[anchor=east,font=\small] at (-.011,\y) {\name};
+   \fill[skmint!78!black] (0,\y-.20) rectangle (\v,\y+.20);
+   \node[anchor=west,font=\small] at (\v+.006,\y) {\v};
+ }
+ \draw[gray!60] (0,-.43)--(0,3.5);
+ \foreach \v/\lab in {0/0.00,.1/0.10,.2/0.20}{
+  \draw[gray!35] (\v,-.45)--(\v,3.47);
+  \node[anchor=north,font=\small,color=muted] at (\v,-.48) {\lab};
+ }
+ \node[anchor=north,font=\small] at (.12,-.97) {Mean five-fold AP};
+\end{tikzpicture}
+\column{.35\textwidth}
+\textbf{Controlled comparison}\par\vspace{.16cm}
+Same ExtraTrees classifier and validation folds; only the imputation changes.\par\vspace{.25cm}
+\mutedline{Bars show means. The final deck should reuse the archived fold-level vector plot.}
+\end{columns}
+\vspace{.25cm}
+\takeaway{Better-looking reconstructed readings do not guarantee better failure ranking.}
+\end{frame}
+
+% ---- 6: Holdout ----------------------------------------------------------
+\begin{frame}{The frozen model found 8 failures in 32 reviews}
+\vspace{.12cm}
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+\vspace{.15cm}
+{\fontsize{36}{40}\selectfont\bfseries 0.2360}\par
+\mutedline{Holdout average precision}\par\vspace{.37cm}
+{\fontsize{29}{33}\selectfont\bfseries 0.7372}\par
+\mutedline{Holdout ROC-AUC}\par\vspace{.34cm}
+\sourcefoot{Frozen ExtraTrees E02; 314 rows, 21 failures.}
+\column{.49\textwidth}
+{\large\bfseries Top 10\% review budget}\par\vspace{.22cm}
+\begin{tikzpicture}[x=.145cm,y=.65cm]
+ \fill[skmint!82!black] (0,1) rectangle (8,2);
+ \fill[deepink!19] (8,1) rectangle (32,2);
+ \node[font=\bfseries] at (4,1.5) {8};
+ \node[font=\bfseries] at (20,1.5) {24};
+ \node[anchor=west,font=\small] at (0,2.35) {32 inspected units};
+ \node[anchor=west,font=\small] at (0,.52) {\textcolor{skmint!65!black}{\rule{.25cm}{.20cm}} 8 failures};
+ \node[anchor=west,font=\small] at (15,.52) {\textcolor{gray}{\rule{.25cm}{.20cm}} 24 passes};
+\end{tikzpicture}
+\vspace{.23cm}
+\textbf{2.14} failures expected under uniform random review at this budget.
+\end{columns}
+\takeaway{The ranking is promising for retrospective prioritization, not factory deployment.}
+\end{frame}
+
+% ---- 7: Closing ----------------------------------------------------------
+\begin{frame}{Recommendation: prioritize reviews, not reject units}
+\vspace{.1cm}
+\begin{columns}[T,onlytextwidth]
+\column{.49\textwidth}
+\begin{block}{What we found}
+\begin{itemize}\setlength\itemsep{.35em}
+ \item Median imputation was a strong reference.
+ \item PCA did not improve the matched logistic baseline.
+ \item Model rankings changed across validation partitions.
+ \item Frozen E02 recovered failures on holdout.
+\end{itemize}
+\end{block}
+\column{.49\textwidth}
+\begin{block}{What remains unknown}
+\begin{itemize}\setlength\itemsep{.35em}
+ \item Prospective factory performance.
+ \item Inspection capacity and error costs.
+ \item Physical meaning and availability of sensors.
+ \item Generalization beyond this SECOM sample.
+\end{itemize}
+\end{block}
+\end{columns}
+\vspace{.32cm}
+\begin{center}{\large\bfseries Questions?}\end{center}
+\end{frame}
+
+\end{document}

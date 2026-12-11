@@ -1,0 +1,138 @@
+{
+  "rows": 1253,
+  "failures": 83,
+  "failure_rate": 0.06624102154828412,
+  "missing_per_row": {
+    "pass": {
+      "rows": 1170,
+      "median": 24.0,
+      "q1": 20.0,
+      "q3": 32.0,
+      "mean": 27.17948717948718,
+      "min": 4,
+      "max": 152
+    },
+    "fail": {
+      "rows": 83,
+      "median": 24.0,
+      "q1": 20.0,
+      "q3": 28.0,
+      "mean": 24.91566265060241,
+      "min": 8,
+      "max": 48
+    },
+    "roc_auc_missing_count_for_fail": 0.45453609309030996
+  },
+  "sensor_categories": {
+    "all_missing": 0,
+    "constant_after_median_imputation": 116,
+    "constant_with_single_observed_value": 116,
+    "near_constant_modal_share_ge_0.95": 10,
+    "variable": 464
+  },
+  "correlation": {
+    "sensors": 474,
+    "pairs": 112101,
+    "pairs_abs_r_gt_0.95": 323,
+    "pairs_abs_r_gt_0.80": 659,
+    "sensors_with_partner_abs_r_gt_0.95": 302,
+    "groups_linked_by_abs_r_gt_0.95": 109,
+    "largest_group_size": 10,
+    "pairs_abs_r_ge_0.9999": 30,
+    "strong_pairs_column_offset_134_138_or_270_274": 233,
+    "median_abs_r": 0.02238883725380975,
+    "share_pairs_abs_r_lt_0.10": 0.9367623839216421,
+    "pca_components_for_90pct_variance": 131,
+    "pca_components_for_95pct_variance": 166
+  },
+  "distribution": {
+    "sd_min": 0.00010478118293937174,
+    "sd_max": 6460.099737122859,
+    "sd_orders_of_magnitude": 7.789955925937599,
+    "sensors_abs_skew_gt_2": 270,
+    "sensors_abs_skew_gt_10": 124
+  },
+  "panel_b_sensors": {
+    "source": "results/experiments/one_attribute_001/sensor_summary.csv",
+    "sensors": [
+      "sensor_103",
+      "sensor_477",
+      "sensor_205",
+      "sensor_059",
+      "sensor_377"
+    ],
+    "axis": {
+      "sensor_103": "linear",
+      "sensor_477": "log",
+      "sensor_205": "log",
+      "sensor_059": "linear",
+      "sensor_377": "log"
+    },
+    "one_attribute_cv_roc_auc_mean": {
+      "sensor_103": 0.6820669935,
+      "sensor_477": 0.6397373052,
+      "sensor_205": 0.637110357,
+      "sensor_059": 0.6617301408,
+      "sensor_377": 0.5787110357
+    },
+    "missing_cells": {
+      "sensor_103": 2,
+      "sensor_477": 4,
+      "sensor_205": 4,
+      "sensor_059": 5,
+      "sensor_377": 2
+    }
+  },
+  "clustermap_sensors": [
+    "sensor_162",
+    "sensor_161",
+    "sensor_297",
+    "sensor_024",
+    "sensor_296",
+    "sensor_023",
+    "sensor_159",
+    "sensor_021",
+    "sensor_204",
+    "sensor_160",
+    "sensor_294",
+    "sensor_003",
+    "sensor_225",
+    "sensor_140",
+    "sensor_090",
+    "sensor_067",
+    "sensor_511",
+    "sensor_419",
+    "sensor_499",
+    "sensor_500",
+    "sensor_022",
+    "sensor_340",
+    "sensor_418",
+    "sensor_486",
+    "sensor_295",
+    "sensor_482",
+    "sensor_139",
+    "sensor_487",
+    "sensor_488",
+    "sensor_468",
+    "sensor_489",
+    "sensor_433",
+    "sensor_485",
+    "sensor_484",
+    "sensor_483",
+    "sensor_363",
+    "sensor_275",
+    "sensor_158",
+    "sensor_432",
+    "sensor_521",
+    "sensor_589",
+    "sensor_274",
+    "sensor_572",
+    "sensor_001",
+    "sensor_000",
+    "sensor_252",
+    "sensor_051",
+    "sensor_223",
+    "sensor_135",
+    "sensor_250"
+  ]
+}
