@@ -2,7 +2,7 @@
 
 Boris Cherkassov and Igor Meleshin · Skoltech Intelligent Data Analysis final project · Defense on 14 December 2026
 
-We study whether incomplete sensor measurements can rank semiconductor manufacturing failures for inspection. The [UCI SECOM dataset](https://archive.ics.uci.edu/dataset/179/secom) contains 1,567 units, 590 numeric sensor columns and 104 failures. We use a saved stratified split of 1,253 development units and 314 reserved holdout units. The holdout remains unscored.
+We study whether incomplete sensor measurements can rank semiconductor manufacturing failures for inspection. The [UCI SECOM dataset](https://archive.ics.uci.edu/dataset/179/secom) contains 1,567 units, 590 numeric sensor columns and 104 failures. We use a saved stratified split of 1,253 development units and 314 reserved holdout units. Frozen E02 was evaluated once on the reserved holdout. It achieved AP 0.2360 and ROC-AUC 0.7372.
 
 We investigate three questions.
 
@@ -15,8 +15,8 @@ In matched development folds, Igor's donor-assisted sparse KNN had lower mean av
 ## Start here
 
 - Install the project and verify the saved scores, split and evidence fingerprints. [Reproducibility guide](docs/REPRODUCIBILITY.md)
-- Read the [current report](docs/report/latex_iteration19/SECOM_FINAL_REPORT.pdf) or upload the [LaTeX sources and figures](docs/report/latex_iteration19/) to Overleaf.
-- Use the [defense materials](docs/defense/) and [contribution record](docs/CONTRIBUTIONS.md).
+- Find the [canonical report, Beamer deck and editable sources](docs/FINAL_ARTIFACTS.md).
+- Use the [defense rehearsal handoff](docs/presentation/IGOR_HANDOFF.md) and [contribution record](docs/CONTRIBUTIONS.md).
 
 | Location | Contents |
 |---|---|

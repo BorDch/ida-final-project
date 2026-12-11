@@ -1,5 +1,5 @@
 # Scientific report
 
-The current review PDF and its Overleaf sources are in [latex_iteration19](latex_iteration19/). The accompanying verification record describes the saved-score checks. Upload `main.tex`, `secom_style.sty`, `references.bib` and the six vector figures to Overleaf.
+The [complete report](article_v2/SECOM_HOLDOUT_COMPLETE.pdf) includes Supplements A–G. The [main-only PDF](article_v2/SECOM_HOLDOUT_MAIN.pdf), [editable LaTeX project](article_v2/) and [Overleaf ZIP](article_v2/SECOM_HOLDOUT_OVERLEAF.zip) share the same source.
 
-The v3 Markdown, bibliography audit and evidence map in this directory are historical sources. The current report incorporates Iteration 19 layout changes and the confirmed author names.
+The v3 files and [Iteration 19](latex_iteration19/) preserve earlier development-only work. [Current artifact index](../FINAL_ARTIFACTS.md) · [Final verification](../final_evaluation/VERIFICATION.md)

@@ -1,0 +1,168 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{secom_style}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{etoolbox}
+\setlength{\bibsep}{2pt}
+\AtBeginEnvironment{thebibliography}{\interlinepenalty=10000}
+\graphicspath{{figures/}}
+\hypersetup{pdftitle={Failure Ranking from Incomplete Semiconductor Sensor Data: A SECOM Study},
+  pdfauthor={Boris Cherkassov and Igor Meleshin}}
+\newcommand{\articlefigure}[4]{%
+  \begin{figure}[!htbp]\centering
+  \includegraphics[width=#1\linewidth]{#2}
+  \caption{#3}\label{#4}
+  \end{figure}}
+\newcommand{\suppref}[1]{\ifdefined\mainonly Supplement~#1\else\hyperref[supp:#1]{Supplement~#1}\fi}
+\input{tables/holdout_values}
+\begin{document}
+
+\reporttitle{Failure Ranking from Incomplete Semiconductor Sensor Data: A SECOM Study}
+\reportmeta{Boris Cherkassov \quad and \quad Igor Meleshin\par Skoltech\par Defense: 14 December 2026}
+
+\begin{abstract}
+When inspection capacity is limited, semiconductor sensor measurements can help identify which units to review first. We used matched cross-validation folds on the SECOM development set to compare imputation methods and assess whether reducing the number of features preserved failure ranking. Median imputation gave higher mean average precision than donor-assisted sparse nearest-neighbor imputation for both classifiers tested. All five principal component retention rules gave lower mean average precision than the full-feature logistic model. The exploratory ordering of two ExtraTrees configurations reversed on a different partition of the same development data. Nested cross-validation evaluated model selection from a shortlist informed by earlier analyses of those data. The final 200-tree ExtraTrees workflow was fixed before a single evaluation on the reserved holdout. It achieved average precision of \FinalAP{} against a failure prevalence of \FinalPrevalence{}. Reviewing the top 10\% would have found 8 of 21 failures among 32 units. The result supports retrospective prioritization on this sample. Performance under future factory conditions remains unknown.
+\end{abstract}
+
+\section{Introduction}
+Production sensors can help an inspection team decide which semiconductor units to check first. The SECOM dataset links process measurements to pass or fail outcomes from in-house testing \citep{uci}. It poses three problems for prediction. Failures are rare, sensor readings are incomplete, and there are hundreds of measurements per unit.
+
+A threshold turns model scores into pass or fail predictions. Ranking orders units by those scores, allowing an inspection team to review as many as its capacity permits. Precision--recall analysis shows how the fraction of reviewed units that fail changes as more failures are found \citep{saito2015}. We use average precision to summarize this relationship across score cutoffs.
+
+On SECOM, Cho et al.\ compared combinations of imputation and class balancing, and Park et al.\ examined preprocessing that included correlation-based feature selection \citep{cho2022,park2024}. Their studies motivate asking how much each step contributes to failure ranking under matched conditions. Imputation benchmarks also distinguish the accuracy of reconstructed values from the performance of models trained with them \citep{jager2021,shadbahr2023}. With the true values of naturally missing SECOM readings unavailable, we evaluate imputation by its effect on ranking.
+
+We ask three questions. How does imputation affect failure ranking when the classifier is held fixed? How much ranking performance is retained after principal component analysis or feature selection? How sensitive are model comparisons and selection to the validation protocol?
+
+We compare preprocessing and feature reduction on common folds, then examine model comparisons and selection under separate validation designs. We also estimate how many failures the resulting rankings would have found at fixed review budgets. Together, these comparisons show how choices made during model development affect the inspection workload suggested by the saved rankings.
+
+\section{Dataset and exploratory analysis}
+SECOM records semiconductor production measurements, pass/fail outcomes and timestamps \citep{uci}. The downloaded sensor matrix has 590 numerical columns. Timestamps are stored separately and used only to define chronological windows. The original failure label $+1$ was mapped to 1, and the pass label $-1$ to 0. Table~\ref{tab:data} describes the source and the saved development partition. The remaining 314 observations were reserved for a single final evaluation.
+
+\begin{table}[!htbp]\centering
+\caption{Source and development counts. The development partition was used for workflow and cutoff selection.}
+\label{tab:data}
+\begin{tabular}{lrr}\toprule
+Characteristic & Full source & Development\\\midrule
+Observations & 1,567 & 1,253\\
+Failures & 104 (6.64\%) & 83 (6.62\%)\\
+Numerical sensors & 590 & 590\\
+Missing sensor cells & 41,951 (4.54\%) & 33,868 (4.58\%)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Although only 4.58\% of sensor cells are missing, every development observation contains at least one missing value. Of the 590 sensors, 506 are missing at least once and 24 are missing in more than half of the development observations. The 506 incomplete sensors form 34 groups when sensors with identical missingness across all development rows are grouped together. Figure~\ref{fig:eda} shows the distribution across sensors and the monthly profiles of eight highly incomplete groups. These profiles describe the sample. In particular, July contributes only 47 observations. Anonymous sensor labels and missingness patterns alone cannot distinguish equipment faults, measurements that did not apply, or other reasons for missingness \citep{lecture41,ps04}.
+
+\articlefigure{1}{eda_missingness.pdf}{Development missingness by sensor (A) and month (B). Each row in B represents sensors with identical missingness across the development partition. It is labeled by a representative sensor and the number of sensors in the group. The eight groups are ordered by overall missing fraction. Column labels give the monthly sample sizes.}{fig:eda}
+
+The median unit has 24 missing measurements in both outcome classes, although passing units have a longer upper tail. After development-wide median imputation for description, 116 sensors are constant and 10 additional sensors have the same value in at least 95\% of units. Among the 474 nonconstant sensors, the median absolute Pearson correlation across pairs is 0.022, and 323 pairs exceed 0.95. A relatively small set of highly correlated pairs therefore coexists with mostly weak pairwise correlations. This motivates testing PCA while leaving its predictive value to fold-level evaluation.
+
+\section{Experimental design}
+The original labeled dataset was divided once into a stratified 80\% development and 20\% holdout split using seed 42. The row indices were saved and reused across experiments. Exploration and workflow selection used the development partition. We first used five stratified folds to compare fixed workflows on identical validation rows. Within each fold, operations that learn from data, including imputation, constant-feature filtering, scaling, feature selection and PCA, used the training rows alone. The fitted transformations were then applied to the corresponding validation rows \citep{ps03,ps05,sklearnpitfalls}. This prevents validation readings or labels from shaping the learned features, just as future units would be processed using a workflow already fitted on earlier data.
+
+The exploratory results informed a shortlist of five workflows. We evaluated a restricted selection procedure on five later outer folds. Within the training part of each outer fold, three inner folds identified the workflow with the highest mean AP. We refitted that workflow on all outer training rows and scored the excluded outer validation rows once. The outer validation rows were excluded from fitting and selection \emph{within that outer fold}. Earlier exploration had already used the development partition to shape the shortlist, so the estimate remains conditional on that choice \citep{cawley2010}. Figure~\ref{fig:design} shows the two paths.
+
+\articlefigure{1}{evaluation_protocol.pdf}{Development and validation design. The dashed arrow shows how exploratory cross-validation (CV) informed the nested shortlist. The 314-unit holdout remained unscored during these development comparisons.}{fig:design}
+
+AP increases when failures appear near the top of the score ranking. At a given cutoff, precision is the fraction of reviewed units that failed, and recall is the fraction of all failures found among those units. Let $P_j$ and $R_j$ denote these quantities after including the $j$th distinct score in descending order, with $R_0=0$. Non-interpolated AP is
+\begin{equation}
+  \mathrm{AP}=\sum_j (R_j-R_{j-1})P_j .
+  \label{eq:ap}
+\end{equation}
+Tied scores enter together at the same cutoff \citep{sklearnap,ps06}. Mean fold AP gives each fold equal weight. Pooled out-of-fold (OOF) AP instead ranks scores from different fitted models together, and can change when score scales differ across folds. Fold standard deviations (SDs) describe the spread of observed values. Overlapping training sets limit the uncertainty that can be inferred from five folds.
+
+\section{Handling missing sensor values}
+We compared four ways of filling missing readings while keeping the folds and both classifiers fixed. The first fills each gap with its training median. The second also gives the classifier a binary indicator for each sensor that is missing in the training fold. The third scales the training measurements and estimates a missing value from five nearby training rows, using distance based on jointly observed features \citep{ps04,sklearnpitfalls}.
+
+The fourth method is Igor Meleshin's donor-assisted sparse KNN. It looks for sensors that agree exactly where both report a value in the training fold. When such a donor reports a value on the same row, the method can copy the reading into a gap. It then uses scaled five-neighbor imputation for remaining gaps in sensors that were more than half missing in the original training fold. Other gaps receive the training median. The supplied fold matrices and the reconstruction were checked against the archived notebook and row identities. \suppref{B} gives the donor acceptance rule and implementation details.
+
+\articlefigure{1}{imputation_ap.pdf}{Identical exploratory folds for four imputation methods and two fixed classifiers. Small points represent individual folds. Diamonds and bars show mean $\pm$ sample SD across the five folds.}{fig:impute}
+
+Figure~\ref{fig:impute} shows that the effect of changing the imputer depends on the classifier. Adding indicators slightly improved mean AP for logistic regression but reduced it for ExtraTrees. Donor-assisted sparse KNN had lower mean AP than median for both classifiers (0.1550 vs.\ 0.1628 and 0.1978 vs.\ 0.2223, respectively). The ExtraTrees comparison included one fold where the donor-assisted method did clearly better. Independent scaled KNN gave mean AP of 0.1709 for logistic regression and 0.1993 for ExtraTrees, again showing that the same preprocessing change can help one classifier and hurt another. Neighbor-based estimates depend on how well jointly observed sensors represent similarity between units. A more accurate reconstruction could also preserve variation unrelated to the failure label. These are possible explanations. With no ground truth for naturally missing readings, this comparison measures downstream ranking and leaves reconstruction accuracy unresolved.
+
+\section{Dimensionality reduction and feature selection}
+Principal component analysis (PCA) replaces correlated sensor measurements with orthogonal combinations ordered by how much variation they explain. The ranking task can benefit from a smaller input when the discarded directions mainly contain noise. It can also lose information if differences between failures and passing units occur in directions with little overall variance. PCA does not use the failure labels when deciding which directions to keep.
+
+We held the logistic classifier fixed and compared the full active feature set with five retention rules. Kaiser keeps components above the average variance share. Broken Stick keeps the initial run of components whose shares meet or exceed the expected ordered shares from randomly breaking a unit interval. The eigenvalue rule keeps components with at least one tenth of the leading share. The practical-session elbow uses the first positive second difference of the ordered shares. The cumulative rule keeps enough components to exceed 95\% of explained variance \citep{lecture43,ps05}. \suppref{C} defines the rules precisely and gives the descriptive spectrum.
+
+\articlefigure{1}{pca_course_ap.pdf}{Failure-class AP for the fixed logistic pipeline on identical exploratory folds. Labels give retained components or, for the reference, active features across training folds. Diamonds and bars show mean $\pm$ sample SD, with individual folds displayed as small points.}{fig:pca}
+
+Every PCA rule gave lower mean AP than the full active-feature reference in these folds (Figure~\ref{fig:pca}). The 95\% rule came closest, with mean AP of 0.1485 versus 0.1628. The one-component elbow result reflects the specified rule and says little about the number of underlying physical processes. ROC-AUC \citep{sklearnauc} sometimes moved in the opposite direction. Two supervised comparisons also fell below their matched full-feature controls. Selecting 100 features by an ANOVA score gave logistic regression AP of 0.1587, and a 30-feature correlation selector gave ExtraTrees AP of 0.1989 versus 0.2223 \citep{ps07}.
+
+\FloatBarrier
+\section{Classifier comparison and model selection}
+Table~\ref{tab:baselines} puts the ExtraTrees comparisons in context. The class-prior dummy assigns a constant score, so its AP within each fold equals that fold's failure prevalence. The one-sensor logistic baseline selects the largest ANOVA $F$ score after training-fold preprocessing. A separate single-sensor threshold rule selected sensor 103 in all five folds under either training balanced accuracy or ANOVA ranking. Its mean validation AP was 0.1823, ROC-AUC 0.6821, and balanced accuracy 0.6595. \suppref{G} gives the rule. Among these exploratory references, the tree ensembles generally achieved higher mean AP than logistic regression.
+
+\begin{table}[!htbp]\centering
+\caption{Selected exploratory baselines on the same five stratified development folds. SD is the sample standard deviation of fold AP.}
+\label{tab:baselines}
+\begin{tabular}{lrrr}\toprule
+Workflow & Mean AP & SD & Mean ROC-AUC\\\midrule
+Class-prior dummy & 0.0662 & 0.0020 & 0.5000\\
+Logistic regression, all active features & 0.1628 & 0.0547 & 0.6337\\
+Logistic regression, one training-selected sensor & 0.1823 & 0.0637 & 0.6821\\
+Histogram gradient boosting & 0.1871 & 0.0429 & 0.6949\\
+Random forest & 0.1965 & 0.0366 & 0.7082\\
+ExtraTrees, 200 trees (E02) & 0.2223 & 0.0321 & 0.7350\\
+ExtraTrees, 500 trees (E05) & 0.2344 & 0.0299 & 0.7481\\
+\bottomrule
+\end{tabular}
+\end{table}
+ ExtraTrees grows an ensemble of randomized trees and combines their predictions. In the exploratory folds, the 500-tree ExtraTrees configuration (E05) averaged AP 0.2344 and the 200-tree reference (E02) averaged 0.2223. Their mean paired difference favored the 500-tree configuration by 0.0121, with an advantage on three of five folds.
+
+We later fitted both fixed configurations on training partitions of the five outer folds. Here the 200-tree reference averaged AP 0.2228 and the 500-tree configuration averaged 0.2077. The reference ranked higher in all five pairs (Figure~\ref{fig:models}). The two protocols partitioned the same development sample with different stratified splits. The outer folds therefore reflect a change of partition, while chronological validation is a separate analysis. The reversal is a descriptive sensitivity result from five paired folds.
+
+\articlefigure{1}{model_comparison.pdf}{Matched ExtraTrees AP on the exploratory (A) and fixed outer (B) partitions. Each line connects the two results on the same validation fold.}{fig:models}
+
+The restricted nested selector answered a separate question: how well did the workflow chosen inside each outer training partition rank its excluded validation rows? It chose the 200-tree ExtraTrees variant with larger leaves three times, the 500-tree ExtraTrees once and the 500-tree random forest once. Mean outer AP was 0.1926 (fold SD 0.0309), while pooled OOF AP was 0.1481.
+
+\section{Ranking and inspection decisions}
+All default decisions from the nested selector were passes. A review budget uses the scores differently. It takes the highest-scored units within each validation fold. For each budget, we rounded the number reviewed up to a whole unit separately in each fold. At 10\%, this would have reviewed 128 units and found 21 of the 83 failures, with 107 passing units also reviewed. Figure~\ref{fig:budget} shows that a larger budget finds more failures and requires more reviews of passing units. At 5\%, 14 failures and 51 passing units would have been reviewed. Increasing the budget from 10\% to 20\% adds 125 reviews and finds 16 more failures. The 20\% budget finds 37 of 83 failures and reviews 216 passing units. These are development results for illustrative capacities \citep{ps06}.
+
+\articlefigure{0.94}{inspection_budget.pdf}{Inspection outcomes from nested-selected outer validation scores using fold-local top-$k$ budgets. Counts are summed across folds. Of the 83 observed failures, 69, 62 and 46, respectively, fall outside the three review budgets.}{fig:budget}
+
+A threshold learned from inner predictions found 51 failures and flagged 372 passing units when transferred to the outer folds. A fixed threshold allows review volume to vary. Its usefulness depends on inspection capacity and the cost of false alarms. We used classifier outputs as ranking scores. The calibration check for one ExtraTrees configuration showed little improvement (\suppref{E}).
+
+\FloatBarrier
+\subsection{Final holdout evaluation}
+We chose the 200-tree ExtraTrees workflow (E02) before scoring the holdout. It was competitive in exploratory cross-validation, used fewer trees than E05, and had higher AP in all five paired fixed outer folds. We retained the archived median imputation, constant-feature filtering, standardization and classifier settings. One model was fitted on the full development partition and scored once on the 314 reserved units. Both score thresholds and all review budgets were fixed beforehand (\suppref{G}).
+
+\begin{table}[!htbp]\centering
+\caption{Fixed E02 across development protocols and the reserved holdout. Fold means and pooled scores summarize different rankings.}
+\label{tab:final}
+\begin{tabular}{llrr}\toprule
+Evaluation & Aggregation & AP & ROC-AUC\\\midrule
+\input{tables/holdout_comparison}
+\end{tabular}
+\end{table}
+
+Holdout AP was \FinalAP{}, or \FinalLift{} times the failure prevalence of \FinalPrevalence{} (21 of 314 units). It was slightly higher than either development fold mean. Holdout ROC-AUC was \FinalAUC{}, close to the fixed outer development mean of 0.7361 (Table~\ref{tab:final}). The AP difference is descriptive and falls within the spread of fixed outer fold scores. The holdout evaluates one frozen workflow, while the nested estimate describes a procedure that could choose different classifiers across folds.
+
+\articlefigure{0.83}{holdout_pr.pdf}{Precision and recall for the frozen E02 workflow on the reserved holdout. The dashed line gives observed failure prevalence.}{fig:holdout-pr}
+
+At the 5\%, 10\% and 20\% budgets, the ranking would have found 5, 8 and 10 failures, respectively. At 10\%, 32 reviews include 8 failures and 24 passing units, leaving 13 failures outside the budget. Uniform random review of 32 units would find $32(21/314)=2.14$ failures in expectation. The default score cutoff flagged no units. The development-derived cutoff found 17 failures and missed 4, while flagging 136 passing units. These numbers describe alternatives fixed in advance and illustrate how review capacity changes the interpretation of a score.
+
+\FloatBarrier
+\Needspace{10\baselineskip}
+\section{Discussion and limitations}
+Changing the imputer affected both classifiers, but the ordering of the four methods depended on the classifier. Median imputation outperformed donor-assisted sparse KNN on mean AP for both classifiers. Indicators and independent KNN improved the logistic mean, while median gave the highest ExtraTrees mean. The donor comparison also contained a fold with a large gain for ExtraTrees. Taken together, these results favor median as a reference and leave room for benefits from more complex repair under particular missingness patterns.
+
+Reducing the input did not preserve mean AP in the settings tested. The 95\% PCA rule came closest to the full logistic input, and the two supervised selection comparisons also trailed their matched controls. Low-variance directions may contain ranking information, and a selector estimated from a small number of failures may be unstable. The comparisons do not identify which explanation accounts for the losses.
+
+The exploratory ExtraTrees lead reversed under the fixed outer comparison. The nested procedure estimates the performance of selection from a shortlist informed by prior development analyses. Shared training rows and the small number of folds limit conclusions about the stability of a winner. In the separate chronological diagnostic, each frozen workflow scored lower in all three windows than its respective exploratory mean. The windows contained 3, 7 and 16 failures. Training sizes and failure prevalence also changed, so the diagnostic cannot isolate process drift.
+
+The holdout provides an independent check within a split of the same dataset, with only 21 failures. It leaves prospective performance and the effects of production drift unresolved. Before factory use, we would need to establish which sensors are available before the inspection decision, evaluate on later lots or production periods, and measure inspection capacity and the costs of reviewing a passing unit or missing a failure. The observed difference between the fixed cutoff and the review budgets makes those quantities consequential.
+
+\section{Conclusion}
+The preprocessing comparisons favor median imputation and the full active feature set as development references. The final E02 holdout ranking concentrated failures near the top despite the default cutoff producing no failure calls. Its \FinalAP{} average precision and the yield of 8 failures in 32 reviews support using E02 as a retrospective inspection-prioritization reference on SECOM.
+
+\textbf{Final recommendation.} Use the frozen workflow for retrospective comparisons at a specified review capacity. A factory operating rule requires prospective validation and explicit costs for missed failures and inspections of passing units.
+
+\clearpage
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\ifdefined\mainonly\else
+  \clearpage
+  \input{supplement}
+  \input{supplement_g}
+\fi
+\end{document}

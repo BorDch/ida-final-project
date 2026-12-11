@@ -1,0 +1,329 @@
+% 16:9 adaptation of the supplied seven-slide starter.
+% Build with latexmk -pdf secom_defense.tex. Palette is editable below.
+\documentclass[aspectratio=169,12pt]{beamer}
+\usetheme{default}
+\usefonttheme{professionalfonts}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,booktabs,amsmath,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{skmint}{HTML}{2CD996}
+\definecolor{deepink}{HTML}{16252E}
+\definecolor{muted}{HTML}{50616A}
+\definecolor{pale}{HTML}{F1FAF6}
+\definecolor{rulegray}{HTML}{D9E4DE}
+\setbeamercolor{normal text}{fg=deepink,bg=white}
+\setbeamercolor{frametitle}{fg=deepink,bg=white}
+\setbeamercolor{structure}{fg=deepink}
+\setbeamercolor{highlight}{fg=deepink,bg=pale}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=.65cm,text margin right=.65cm}
+\setbeamertemplate{frametitle}{%
+ \nointerlineskip
+ \begin{beamercolorbox}[wd=\paperwidth,leftskip=.65cm,rightskip=.65cm,ht=.78cm,dp=.23cm]{frametitle}
+  \insertframetitle
+ \end{beamercolorbox}%
+ {\color{skmint}\hrule height 1.35pt}%
+}
+\newcommand{\pagename}{\insertframenumber\,/\,12}
+\setbeamertemplate{footline}{%
+ \leavevmode
+ \begin{beamercolorbox}[wd=\paperwidth,ht=.32cm,dp=.16cm,leftskip=.65cm,rightskip=.65cm]{normal text}
+  \color{muted}\scriptsize Skoltech \enspace / \enspace MA060845 \enspace / \enspace Cherkassov \& Meleshin
+  \hfill \pagename
+ \end{beamercolorbox}
+}
+\newcommand{\contextline}[1]{{\small\color{muted}#1\par}}
+\newcommand{\result}[1]{\begin{beamercolorbox}[sep=.18cm]{highlight}\raggedright #1\end{beamercolorbox}}
+\newcommand{\metric}[2]{{\fontsize{28}{30}\selectfont\bfseries #1}\par\contextline{#2}}
+\newcommand{\chart}[3]{\includegraphics[width=#1,height=#2,keepaspectratio]{figures/#3.pdf}}
+\tikzset{flow/.style={draw=rulegray,fill=pale,rounded corners=3pt,align=center,minimum height=.9cm},
+         patharrow/.style={-{Stealth},thick,draw=muted}}
+\input{defense_values}
+\title{Failure Ranking from Incomplete Semiconductor Sensor Data: A SECOM Study}
+\author{Boris Cherkassov and Igor Meleshin}
+
+\begin{document}
+
+% 1 / Igor / 0:35
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+ \fill[skmint] (current page.north west) rectangle ([yshift=-.23cm]current page.north east);
+ \fill[deepink] (current page.south west) rectangle ([yshift=.11cm]current page.south east);
+\end{tikzpicture}
+\vspace{.36cm}
+{\large\color{muted} Skoltech \enspace / \enspace Intelligent Data Analysis}\par
+\vspace{.55cm}
+{\fontsize{29}{33}\selectfont\bfseries Failure Ranking from\\Incomplete Semiconductor\\Sensor Data}\par
+\vspace{.19cm}
+{\LARGE\color{muted} A SECOM Study}\par
+\vspace{.55cm}
+{\large Boris Cherkassov \quad and \quad Igor Meleshin}\par
+\vfill
+\contextline{MA060845 final project defense \enspace / \enspace 14 December 2026}
+\vspace{.25cm}
+\end{frame}
+
+% 2 / Igor / 1:00
+\begin{frame}{A ranking can guide limited inspections}
+\centering
+\begin{tikzpicture}
+ \node[flow,minimum width=3.35cm] (s) at (0,0) {\textbf{Sensor readings}\\\small incomplete measurements};
+ \node[flow,minimum width=3cm] (m) at (4.25,0) {\textbf{Model score}\\\small one per unit};
+ \node[flow,minimum width=5cm] (r) at (9.4,.95) {\textbf{Rank and review}\\\small inspect the highest-scored units};
+ \node[flow,minimum width=5cm,fill=white] (t) at (9.4,-.95) {\textbf{Apply a score cutoff}\\\small flag scores at or above the cutoff};
+ \draw[patharrow] (s) -- (m);
+ \draw[patharrow] (m.east) -- ++(.6,0) |- (r.west);
+ \draw[patharrow] (m.east) -- ++(.6,0) |- (t.west);
+\end{tikzpicture}
+\vspace{.6cm}
+\result{\textbf{Average precision (AP)} summarizes how well the scores put failures near the top.}
+\end{frame}
+
+% 3 / Igor / 1:05
+\begin{frame}{Missing readings affect every development unit}
+\begin{columns}[c,onlytextwidth]
+ \column{.25\textwidth}
+ \metric{1,567}{production units}\vspace{.22cm}
+ \metric{590}{numeric sensor columns}\vspace{.22cm}
+ \metric{104}{failures in the full dataset}
+ \column{.73\textwidth}
+ \centering
+ \chart{\linewidth}{4.85cm}{eda_missingness}\par
+ \contextline{Development data. Panel B groups sensors with identical missingness patterns.}
+\end{columns}
+\vspace{.22cm}
+\result{Only \textbf{4.58\%} of development sensor cells are missing, spread across \textbf{all 1,253} development units.}
+\end{frame}
+
+% 4 / Igor / 1:15
+\begin{frame}{The holdout was reserved for one final evaluation}
+\centering
+\begin{tikzpicture}
+ \node[flow,minimum width=4cm] (d) at (0,1.6) {\textbf{Development}\\1,253 units / 83 failures};
+ \node[flow,minimum width=4.15cm] (e) at (5.05,1.6) {\textbf{Exploratory CV}\\5 stratified folds};
+ \node[flow,minimum width=4.25cm] (n) at (5.05,-.05) {\textbf{Restricted nested CV}\\\small 5 outer folds / 3 inner folds};
+ \node[flow,minimum width=4.0cm] (f) at (9.85,1.6) {\textbf{Freeze E02}\\\small workflow and policies};
+ \node[flow,minimum width=4.0cm,fill=skmint!21] (h) at (9.85,-.05) {\textbf{Reserved holdout}\\314 units / 21 failures};
+ \draw[patharrow] (d) -- (e);
+ \draw[patharrow] (e) -- node[right,font=\scriptsize]{informed shortlist} (n);
+ \draw[patharrow] (e) -- (f);
+ \draw[patharrow] (f) -- (h);
+ \node[align=center,font=\small,text=muted] at (0,-.05) {Saved stratified split\\from 1,567 units};
+\end{tikzpicture}
+\par\vspace{.46cm}
+\result{Every learned transformation was fitted on the training rows for its evaluation. The final E02 fit used all development rows.}
+\end{frame}
+
+% 5 / Igor / 1:20
+\begin{frame}{The imputation result depended on the classifier}
+\centering
+\chart{\textwidth}{4.95cm}{imputation_ap}\par
+\contextline{Matched development folds. Dots are folds, diamonds are means, and bars are sample SD.}
+\vspace{.18cm}
+\result{Igor's donor-assisted method combines exact donor copies, sparse KNN5 and a median fallback. Median had the highest mean AP for ExtraTrees.}
+\end{frame}
+
+% 6 / Boris / 1:15
+\begin{frame}{All five PCA rules lowered mean AP here}
+\begin{columns}[c,onlytextwidth]
+ \column{.69\textwidth}
+ \chart{\linewidth}{5.25cm}{pca_course_ap}\par
+ \contextline{Fixed logistic model, matched development folds}
+ \column{.29\textwidth}
+ {\large\bfseries Course rules}\par\vspace{.20cm}
+ Kaiser\par
+ Broken Stick\par
+ Condition number 10\par\vspace{.25cm}
+ \contextline{Also tested the course elbow and a 95\% variance rule.}
+\end{columns}
+\vspace{.23cm}
+\result{The closest PCA result was \textbf{0.1485 AP}, versus \textbf{0.1628} with all active features.}
+\end{frame}
+
+% 7 / Boris / 1:15
+\begin{frame}{One sensor gave a useful exploratory baseline}
+\begin{columns}[c,onlytextwidth]
+ \column{.58\textwidth}
+ \centering
+ \begin{tabular}{@{}lr@{}}
+ \toprule Workflow & Mean AP\\\midrule
+ \BaselineRows
+ \bottomrule
+ \end{tabular}
+ \par\vspace{.24cm}
+ \contextline{Five stratified development folds}
+ \column{.38\textwidth}
+ \metric{\SingleAP}{one-sensor logistic AP}\vspace{.33cm}
+ Select the largest ANOVA \(F\) score using the training fold only.\par\vspace{.24cm}
+ \contextline{Sensor 103 was selected in all five folds.}
+\end{columns}
+\end{frame}
+
+% 8 / Boris / 1:10
+\begin{frame}{The ExtraTrees ordering reversed across partitions}
+\centering
+\chart{\textwidth}{4.8cm}{model_comparison}\par
+\contextline{Lines connect paired results on the same fold within each development partition.}
+\vspace{.20cm}
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+\result{\textbf{Exploratory mean AP}\\E05 \ExploratoryEFive{} \(\,>\,\) E02 \ExploratoryETwo}
+\column{.49\textwidth}
+\result{\textbf{Fixed outer mean AP}\\E02 \OuterETwo{} \(\,>\,\) E05 \OuterEFive}
+\end{columns}
+\end{frame}
+
+% 9 / Boris / 1:30
+\begin{frame}{Frozen E02 ranked holdout failures above prevalence}
+\begin{columns}[c,onlytextwidth]
+ \column{.64\textwidth}
+ \centering
+ \chart{\linewidth}{5cm}{holdout_pr}\par
+ \contextline{One score per unit on the reserved stratified holdout}
+ \column{.32\textwidth}
+ \metric{\HoldAP}{holdout average precision}\vspace{.23cm}
+ \metric{\HoldAUC}{holdout ROC-AUC}\vspace{.22cm}
+ \textbf{\HoldN{} units / \HoldFailures{} failures}\par
+ \contextline{Failure prevalence \HoldPrev}
+\end{columns}
+\vspace{.18cm}
+\result{E02 used 200 trees, median imputation, constant-feature filtering and scaling. Fixed E02 outer-fold mean AP was \OuterETwo{}.}
+\end{frame}
+
+% 10 / Boris / 1:50
+\begin{frame}{At 10\% capacity, 32 reviews found 8 failures}
+\centering
+\begin{tabular}{@{}lrrrr@{}}
+ \toprule Holdout budget & Reviewed & Failures found & Passes reviewed & Missed\\\midrule
+ \BudgetRows
+ \bottomrule
+\end{tabular}
+\par\vspace{.30cm}
+\contextline{Uniform random review at the same budget yields \(32\times21/314=\RandomTen\) expected failures.}
+\vspace{.38cm}
+\begin{columns}[T,onlytextwidth]
+ \column{.47\textwidth}\result{\textbf{Default cutoff \(0.5\)}\\No units flagged}
+ \column{.50\textwidth}\result{\textbf{Development-derived cutoff}\\17 failures and 136 passes flagged}
+\end{columns}
+\end{frame}
+
+% 11 / Boris / 1:05
+\begin{frame}{E02 is a reference for retrospective prioritization}
+\begin{columns}[T,onlytextwidth]
+ \column{.46\textwidth}
+ {\Large\bfseries What SECOM supports}\par\vspace{.25cm}
+ Ranking concentrated failures near the top of a fixed review list.\par\vspace{.28cm}
+ \contextline{One reserved sample with 21 failures}
+ \column{.49\textwidth}
+ {\Large\bfseries Before factory use}\par\vspace{.25cm}
+ Check performance prospectively.\par\vspace{.22cm}
+ Confirm sensors are available before inspection.\par\vspace{.22cm}
+ Measure capacity and the costs of missed failures and unnecessary reviews.
+\end{columns}
+\end{frame}
+
+% 12 / Boris / 0:50
+\begin{frame}{Three conclusions from SECOM}
+\result{\textbf{Imputation} \quad The effect depended on the classifier. Median was a strong reference.}
+\vspace{.27cm}
+\result{\textbf{Feature reduction} \quad All five PCA rules lowered AP for the fixed logistic model.}
+\vspace{.27cm}
+\result{\textbf{Validation} \quad The development ordering changed. One frozen holdout evaluation quantified the review yield.}
+\vspace{.46cm}
+{\large\bfseries Questions}
+\end{frame}
+
+\section*{Backup}
+\renewcommand{\pagename}{Backup \Alph{framenumber}}
+\setcounter{framenumber}{0}
+
+\begin{frame}{Average precision and ROC-AUC}
+\begin{columns}[T,onlytextwidth]
+\column{.52\textwidth}
+\textbf{Average precision}\par
+\[
+ \mathrm{AP}=\sum_j (R_j-R_{j-1}) P_j
+\]
+Descending score groups enter together at ties. Constant-score AP equals prevalence.
+\column{.43\textwidth}
+\textbf{ROC-AUC}\par\vspace{.2cm}
+Probability that a random failure outscores a random passing unit, with half credit for ties.\par\vspace{.25cm}
+\contextline{Precision uses flagged units as the denominator. Recall uses all failures.}
+\end{columns}
+\vspace{.40cm}
+\result{A mean of fold APs and AP from pooled out-of-fold scores summarize different rankings.}
+\end{frame}
+
+\begin{frame}{The three required PCA rules}
+\contextline{\(p_j=\lambda_j/\sum_{i=1}^d\lambda_i\), with descending eigenvalues and \(d\) active features.}
+\vspace{.26cm}
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule Rule & Retention rule & Development fold PCs\\\midrule
+Kaiser & \(p_j>1/d\) & 112--115\\
+Broken Stick & Leading run with \(p_j\geq d^{-1}\sum_{i=j}^{d}1/i\) & 76--79\\
+Condition 10 & \(\lambda_1/\lambda_j\leq10\) & 51--55\\
+\bottomrule
+\end{tabular}
+\par\vspace{.38cm}
+\result{The elbow retained one component. The cumulative rule retained 162--166 and used a strict \(>95\%\) variance cutoff.}
+\vspace{.19cm}
+\contextline{PCA and the retention rule were fitted separately within each training fold.}
+\end{frame}
+
+\begin{frame}{How donor-assisted imputation works}
+\result{\textbf{Find donors.} Screen training sensor pairs by absolute Spearman correlation at least 0.8 and at least 100 joint readings. Require exact agreement on varying shared readings.}
+\vspace{.22cm}
+\result{\textbf{Fill remaining gaps.} Copy observed donor values. Apply scaled five-neighbor imputation to sensors originally more than 50\% missing. Use training medians for remaining gaps, or zero for an empty column.}
+\vspace{.22cm}
+\contextline{The separate SVM study checked archived margins and metrics. The audit scope excludes independent SVM refitting and subgroup validation.}
+\end{frame}
+
+\begin{frame}{Development selection and the frozen E02 fit}
+\begin{tabular}{@{}lp{9cm}@{}}
+\toprule Evaluation & What was evaluated\\\midrule
+Exploratory CV & Fixed candidate configurations on five stratified folds\\
+Restricted nested CV & Three inner folds select from the development-informed shortlist. Five outer folds evaluate the selected models. Mean AP 0.1926.\\
+Fixed outer comparison & Both E02 and E05 on the same five outer partitions. E02 AP higher in all five.\\
+Final holdout & One E02 fit on all development rows. Workflow and cutoffs frozen before scoring.\\
+\bottomrule
+\end{tabular}
+\par\vspace{.27cm}
+\contextline{E02: balanced class weights, square-root feature sampling, leaf size at least 2, random state 42, one worker.}
+\end{frame}
+
+\begin{frame}{The two frozen cutoffs on holdout}
+\begin{columns}[c,onlytextwidth]
+ \column{.51\textwidth}
+ \centering
+ \begin{tabular}{@{}lrrrr@{}}
+ \toprule Cutoff & TP & FP & TN & FN\\\midrule
+ \ConfusionRows
+ \bottomrule
+ \end{tabular}
+ \par\vspace{.3cm}
+ \raggedright
+ \contextline{Development cutoff \texttt{\DevCutoff}. Chosen by pooled E02 out-of-fold balanced accuracy. The higher cutoff wins exact ties.}
+ \column{.47\textwidth}
+ \chart{\linewidth}{4.6cm}{holdout_roc}
+\end{columns}
+\vspace{.37cm}
+\result{Balanced accuracy was 0.5000 at the default cutoff and 0.6727 at the development cutoff.}
+\end{frame}
+
+\begin{frame}{Sources and reproducibility}
+\begin{tabular}{@{}lp{8.6cm}@{}}
+\toprule Evidence & Source\\\midrule
+Data & McCann and Johnston, UCI SECOM (2008)\\
+Metrics & Saito and Rehmsmeier (2015), precision--recall on imbalanced data\\
+PCA & Skoltech Lecture 4-3 and Practical Session 05\\
+Method and results & SECOM report, Sections 2--9 and Supplements A--G\\
+Final evaluation & Frozen E02 manifest and aggregate holdout results\\
+\bottomrule
+\end{tabular}
+\par\vspace{.38cm}
+\result{Independent metric checks reproduced AP, ROC-AUC and inspection totals. All 64 project tests passed.}
+\end{frame}
+
+\end{document}
