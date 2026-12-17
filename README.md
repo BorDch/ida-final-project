@@ -7,7 +7,7 @@ We studied whether incomplete sensor readings can rank semiconductor units by fa
 ## Final report and defense
 
 - [Complete report with Supplements A–H (28 pages)](docs/report/final_statistical/SECOM_FINAL_COMPLETE.pdf) and [standalone article (10 pages)](docs/report/final_statistical/SECOM_FINAL_MAIN.pdf)
-- [Editable LaTeX and figures for Overleaf](docs/report/final_statistical/Team29_SECOM_Final_Statistical_Overleaf.zip) and [available defense slides (rehearsal edition)](docs/presentation/SECOM_DEFENSE.pdf)
+- [Editable LaTeX and figures for Overleaf](docs/report/final_statistical/Team29_SECOM_Final_Statistical_Overleaf.zip) and [December 14 defense slides (21 pages)](docs/presentation/Team29_SECOM_Defense_FINAL.pdf)
 - [Final artifact index](docs/FINAL_ARTIFACTS.md) and [reproducibility guide](docs/REPRODUCIBILITY.md)
 
 ## Dataset
@@ -40,7 +40,13 @@ python scripts/download_data.py
 python -m pytest -q
 ```
 
-The [reproducibility guide](docs/REPRODUCIBILITY.md) covers the archived verifiers, Supplement H calculations and figure regeneration, and both PDF builds. Exact independent recomputation of holdout AP and ROC-AUC requires the authors' saved score archive. The public aggregate check uses the frozen point estimates.
+Recompute the Supplement H statistics from the paired AP summaries and published holdout counts:
+
+```sh
+python docs/report/final_statistical/statistical_analysis/calculate.py
+```
+
+The [reproducibility guide](docs/REPRODUCIBILITY.md) covers the archived verifiers, regeneration of Figures S5–S6, and both PDF builds. Exact independent recomputation of holdout AP and ROC-AUC requires the authors' saved score archive. The public aggregate check uses the frozen point estimates.
 
 ## References
 

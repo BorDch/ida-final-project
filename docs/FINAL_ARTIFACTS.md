@@ -12,12 +12,11 @@ The final statistical edition is by Boris Cherkassov, Igor Meleshin and Vladimir
 
 The [earlier holdout edition](report/article_v2/) is preserved with the frozen evaluation delivery as a historical record.
 
-## Defense rehearsal
+## December 14 defense
 
-The deck is the rehearsal version. Slide styling and speaking assignments are open to author review.
+- [Final defense slides (21 pages)](presentation/Team29_SECOM_Defense_FINAL.pdf)
 
-- [Defense PDF](presentation/SECOM_DEFENSE.pdf), [editable Beamer source](presentation/secom_defense.tex), [vector figures](presentation/figures/), and [Overleaf bundle](presentation/SECOM_DEFENSE_OVERLEAF.zip)
-- [Speaker notes and Russian summary](presentation/speaker_notes.md), [Igor solo script](presentation/solo_igor.md), [Q&A](presentation/qa.md), [evidence map](presentation/evidence_map.md), and [Igor handoff](presentation/IGOR_HANDOFF.md)
+The supplied defense PDF is preserved as delivered. Slide citations refer to the report edition used to prepare the defense. The [rehearsal deck and its Beamer sources](presentation/) remain available as historical materials.
 
 ## Frozen evaluation
 
