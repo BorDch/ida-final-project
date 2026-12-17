@@ -40,8 +40,39 @@ The download puts the original UCI files under ignored `data/raw/` and checks th
 - The development matrix-export verification also needs Igor's original `incoming/igor/imputed.zip`. An authorized author can use the matrix-only mode in `scripts/run_igor_notebook_15.py`. The public-facing development audit above checks the saved score evidence without that archive. [Archived notebook and provenance](../evidence_16/)
 - Historical training entry points may expect run directories under ignored `results/experiments/`, optional packages or private inputs. The portable evidence and verification commands are the supported release pathway.
 
+## Reproduce the statistical assessment
+
+From the repository root, activate the Python environment above and run:
+
+```sh
+cd docs/report/final_statistical
+python statistical_analysis/calculate.py
+python statistical_analysis/plot.py
+```
+
+The scripts use the [25 paired fold AP summaries](report/final_statistical/statistical_analysis/paired_ap.csv) and the counts in the [frozen holdout aggregate](final_evaluation/holdout_aggregate.json). The pairs come from the [Batch 002 exploratory folds](../portable_evidence/results/experiments/batch_002/fold_results.csv), [fixed outer folds](../portable_evidence/results/experiments/deep_validation_001/outer_reference_folds.csv), and [stability folds for seeds 11, 23 and 37](../portable_evidence/results/experiments/deep_validation_001/stability_folds.csv). These commands use summaries only and require no UCI download or restricted files.
+
+The calculation prints the corrected paired AP intervals and exact random-review tails with Holm adjustment for Supplement H, Tables S29–S30. The three stability partitions give a mean AP difference of −0.0170 (approximate 95% CI [−0.0479, 0.0138]). At the 10% review budget, the upper-tail probability is 0.000386 and the Holm-adjusted value is 0.001158. The plot command overwrites `figures/stat_intervals.pdf` and `figures/stat_random_yield.pdf` (Figures S5–S6). Run it in a fresh extraction of the Overleaf bundle to keep the checkout clean.
+
+Release verification used Python 3.11.15, NumPy 2.4.6, SciPy 1.17.1 and Matplotlib 3.11.2. The approved vectors were made with Matplotlib 3.10.8. Regeneration with 3.11.2 reproduced the plotted results with small layout differences. The report builds used the approved vector files.
+
 ## Build the documents
 
-Extract the [report ZIP](report/article_v2/SECOM_HOLDOUT_OVERLEAF.zip) and run `latexmk -pdf main.tex main-paper.tex` with pdfLaTeX. Extract the [defense ZIP](presentation/SECOM_DEFENSE_OVERLEAF.zip) and run `latexmk -pdf secom_defense.tex`. Both were checked from clean ZIP extractions using the supplied vector figures.
+For Overleaf, upload the [approved ZIP](report/final_statistical/Team29_SECOM_Final_Statistical_Overleaf.zip), select XeLaTeX and choose `main.tex` (complete) or `main-only.tex` (article). Locally, start at the repository root with TeX Live, XeLaTeX, latexmk, BibTeX8 and TeX Gyre Termes:
 
-The development figure renderer, `docs/report/article_v2/render_figures.py`, reads archived evidence and original UCI files. The holdout figure renderer uses the already-saved private curve archive. The approved vector PDFs are sufficient to build the documents. [Canonical artifact index](FINAL_ARTIFACTS.md)
+```sh
+bundle="$PWD/docs/report/final_statistical/Team29_SECOM_Final_Statistical_Overleaf.zip"
+build=$(mktemp -d)
+unzip -q "$bundle" -d "$build"
+(
+    cd "$build"
+    latexmk -norc -xelatex -bibtex -e '$bibtex = "bibtex8 %O %B";' \
+        -interaction=nonstopmode -halt-on-error main.tex main-only.tex
+    pdfinfo main.pdf | grep '^Pages:'
+    pdfinfo main-only.pdf | grep '^Pages:'
+)
+```
+
+The clean extraction produces `main.pdf` (28 pages, including Supplements A–H) and `main-only.pdf` (10 pages, including references). The bundle contains all 14 vector figures. The document builds require only the bundled sources and the TeX installation. [Canonical artifact index](FINAL_ARTIFACTS.md)
+
+For the defense, extract the [defense ZIP](presentation/SECOM_DEFENSE_OVERLEAF.zip) and run `latexmk -pdf secom_defense.tex`. The [earlier holdout edition](report/article_v2/) has its own pdfLaTeX bundle and figure renderers. Its development renderer uses archived evidence and UCI files, and its holdout renderer uses the saved private curve archive.

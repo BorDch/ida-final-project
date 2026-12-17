@@ -1,0 +1,17 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage{secom}
+\begin{document}
+\input{paper}
+\begingroup
+\small
+\setlength{\bibsep}{4pt plus 1pt}
+\setlength{\parskip}{0pt}
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\endgroup
+\ifdefined\mainonly\else
+\clearpage
+\input{supplement}
+\fi
+\end{document}

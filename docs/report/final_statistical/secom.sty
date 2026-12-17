@@ -1,0 +1,57 @@
+\ProvidesPackage{secom}
+\usepackage{amsmath,amssymb}
+\usepackage{fontspec}
+\IfFontExistsTF{texgyretermes-regular.otf}{\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf,Ligatures=TeX]}{\setmainfont{TeXGyreTermesX-Regular.otf}[BoldFont=TeXGyreTermesX-Bold.otf,ItalicFont=TeXGyreTermesX-Italic.otf,BoldItalicFont=TeXGyreTermesX-BoldItalic.otf,Ligatures=TeX]}
+\usepackage{booktabs,fancyhdr,caption,geometry,graphicx,tabularx,xcolor,enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+\geometry{left=22mm,right=22mm,top=19mm,bottom=18mm,headheight=15pt,headsep=10pt,footskip=25pt}
+\definecolor{ink}{HTML}{000000}
+\definecolor{rulegray}{HTML}{000000}
+\hypersetup{colorlinks=true,allcolors=ink,pdftitle={Failure Ranking from Incomplete Semiconductor Sensor Data: A SECOM Study},pdfauthor={Boris Cherkassov, Igor Meleshin, Vladimir Grigoriants},bookmarksnumbered=true}
+\urlstyle{same}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi \nolinkurl{#1}}}
+\newcommand{\repo}{\url{https://github.com/BorDch/ida-final-project}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Intelligent Data Analysis --- Final Project}
+\fancyhead[R]{\small Team 29}
+\fancyfoot[L]{}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt plus 1pt}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom\emergencystretch=1.8em
+\renewcommand\section{\@startsection{section}{1}{0pt}{-10pt plus -1pt}{4pt}{\normalfont\fontsize{16}{18}\selectfont\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-7pt plus -1pt}{2pt}{\normalfont\fontsize{12.4}{14.5}\selectfont\bfseries\color{ink}}}
+\setcounter{secnumdepth}{1}
+\captionsetup{hypcap=false,labelfont={bf,color=ink},labelsep=period,font=small,justification=raggedright,singlelinecheck=false,skip=5pt}
+\newcommand{\plot}[2]{\plotsized{1}{#1}{#2}}
+\newcommand{\plotsized}[3]{\par\addvspace{5pt}\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=#1\linewidth]{figures/#2.pdf}\par
+\captionof{figure}{#3}\label{fig:#2}\end{minipage}\par\addvspace{5pt}}
+\newcommand{\tab}[4]{\par\addvspace{5pt}\noindent\begin{minipage}{\linewidth}\centering
+\captionof{table}{#2}\label{tab:#1}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}#3@{}}\toprule
+#4\\\midrule
+\@@input tables/#1.tex \bottomrule
+\end{tabular*}\end{minipage}\par\addvspace{5pt}}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\auc}{ROC-AUC}
+\newcommand{\ba}{balanced accuracy}
+\newcommand{\sd}{\mathrm{SD}}
+\newcommand{\ET}{ExtraTrees}
+\newcommand{\rf}{random forest}
+\newcommand{\hold}{\text{holdout}}
+\newcommand{\aps}{AP & AP SD & AUC & AUC SD}
+\newcommand{\folds}{Fold 1 & Fold 2 & Fold 3 & Fold 4 & Fold 5}
+\newcommand{\cf}{Flagged & TP & FP & TN & FN}
+\newcommand{\op}{Precision & Sensitivity & Specificity & F1 & BA & Accuracy}
+\newcommand{\para}[1]{\par\textbf{#1}\enspace}
+
+% The visible wording of both editions is identical. In the long edition
+% each letter in the article points to its supplementary section.
+\DeclareRobustCommand{\suppletter}[1]{\ifdefined\mainonly\textcolor{ink}{#1}\else\hyperlink{appendix.#1}{#1}\fi}
+
+\DeclareRobustCommand{\suppref}[2]{\ifdefined\mainonly #2\else\hyperref[#1]{#2}\fi}

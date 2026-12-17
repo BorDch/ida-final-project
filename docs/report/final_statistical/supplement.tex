@@ -1,0 +1,278 @@
+\appendix
+\setcounter{table}{0}
+\setcounter{figure}{0}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\theHtable}{supp.\arabic{table}}
+\renewcommand{\theHfigure}{supp.\arabic{figure}}
+\fancyhead[R]{\small Supplementary material}
+\section{Development data and sensor distributions}
+Development units had 4--152 gaps among passes (interquartile range 20--32) and 8--48 among failures (20--28). July has only 47 units; October has the largest observed number of missing readings per unit (152). August has the highest monthly missing fraction. The denominator is $590n_m$ for a month with $n_m$ units.
+
+\tab{months}{Development observations in 2008. The last two columns count missing sensors per unit.}{lrrrrrrr}{Month & Units & Failures & Fail \% & Missing cells & Missing \% & Median & Max}
+
+\plot{additional}{Observed readings for two sensors chosen after descriptive comparison (Supplement~\suppletter{C}). Each panel includes 1,166 passes and 83 failures. Logarithmic axes show the long right tails.}
+
+Median readings for passes and failures were 5.193 and 6.499 for sensor 477, 7.66 and 9.52 for sensor 205, and $-0.0102$ and $-0.0078$ for sensor 103 (Figure~\ref{fig:observations}). Class distributions overlap throughout.
+
+\plot{spectrum}{Median-filled development data. A shows normalized squared singular values of the standardized matrix. The dashed line marks an equal variance share. B gives the empirical cumulative fraction of 112,101 unordered sensor pairs by absolute Pearson correlation.}
+
+Of these pairs, 105,012 had $|r|<0.10$ and 659 exceeded 0.80. Numerical rank was 469. Training folds supplied their own spectra for every validation comparison.
+\clearpage
+\section{Missing-value treatment}
+\subsection*{Fitted transformations}
+\lead{Median and indicators.}We filled columns that were entirely missing in training with zero before removing constant columns. The indicator variant appended a flag only for a sensor with at least one training gap. This gave 1,044--1,096 columns before filtering. A new gap in a sensor complete in training received the median without a new flag.
+
+\lead{Scaled KNN.}For two rows with $a$ jointly observed coordinates $J$ among $p$ inputs, the squared distance on standardized readings $z$ is $(p/a)\sum_{j\in J}(z_{ij}-z_{\ell j})^2$. For each missing value, we use up to five equally weighted neighbors with an observed value for that sensor. Distance is undefined when no coordinates are shared. When all eligible distances are undefined, the imputer uses the training column mean \citep{sklearnknn}. The initial scaling uses observed training values.
+
+\lead{Donor-assisted sparse KNN.}On nonconstant training sensors, we screened pairs for absolute Spearman correlation at least 0.8 and at least 100 shared observations. To qualify as a donor, readings had to vary and agree exactly on every shared observation. Priority followed greater overlap, then lower sensor index. Only originally observed values could be copied. This excludes chains of imputed donors.
+
+We defined a sparse sensor as one missing more than half its training readings before donor copying. Each fold had 24 sparse sensors and 16 donor targets. We estimated medians and the parameters for scaled five-neighbor imputation on donor-completed training data. We used neighbor estimates in original units for remaining sparse gaps only, falling back to the median or zero for an empty column. Validation applied the training rules unchanged. This assumes that agreement extends beyond the observed overlap.
+
+\tab{imfold}{Matched development results. The upper block uses balanced logistic regression and the lower block uses 200-tree ExtraTrees (minimum leaf size two). AUC is the area under the ROC curve.}{llrrrrr}{Method & Metric & \folds}
+
+Indicators raised logistic AP in every fold, including fold 4, where logistic \auc{} was below 0.5. The donor method gave ExtraTrees its largest fold-5 AP (0.3009). AP weights the precision at each gain in recall, whereas \auc{} also rewards correctly ordered pairs farther down the ranking.
+\clearpage
+\subsection*{Paired changes and default decisions}
+\tab{imdelta}{AP minus the corresponding median baseline, using unrounded values. The first three rows refer to logistic regression and the last three to ExtraTrees.}{lrrrrr}{Replacement & \folds}
+\tab{imconf}{Counts summed across the five exploratory validation folds at a score cutoff of 0.5. Each row covers the same 83 failures and 1,170 passes.}{llrrrr}{Model & Method & TP & FP & TN & FN}
+Identical confusion counts can hide substantial ranking differences. With ExtraTrees all four treatments put every score below the cutoff, although mean AP ranged from 0.1978 to 0.2223.
+
+\subsection*{Changes in threshold-based decisions}
+Among the logistic decisions, adding flags produced two more true positives and eight more false positives in aggregate. Scaled KNN recovered one additional failure and flagged thirteen fewer passes than the median. These are differences between totals. They do not identify which individual units changed category.
+
+The logistic donor method yielded the same totals as median filling despite its lower AP. The counts alone do not describe the ranking. Thresholds were held constant throughout this comparison.
+
+\subsection*{Interpretation of imputation differences}
+Each comparison includes all preprocessing changes required by that method. For example, indicators expand the input and thus affect feature sampling by the forest. The donor method changes both the availability of exact copies and the treatment of residual gaps. The paired differences estimate the combined change in ranking. Isolating the effect of copying alone would require holding the subsequent fill fixed and varying donor use.
+
+\clearpage
+\subsection*{A separate test of sensor outages}
+Igor Meleshin also studied a balanced radial-basis SVM ($C=1$, $\gamma$ set to scale). AP here uses its decision margin. All arms copy exact donors first and fit on naturally incomplete training rows. The comparison changes the residual fill among median, scaled KNN and empirical hot-deck sampling. The last method independently draws an observed donor-completed training value per sensor. It can preserve a marginal distribution while breaking associations between sensors.
+
+\tab{outages}{Mean AP $\pm$ sample SD on the same development units, after hiding the indicated sensors in validation only. Sets 085, 109, 157 and 578 contain 4, 12, 4 and 4 sensors. The last row holds the other 566 columns at donor-first median filling in training and validation.}{lrrr}{Validation condition & Median & Scaled KNN & Hot-deck}
+
+Hot-deck AP was averaged over draw seeds 42--46 within each fold before summarizing folds. Hiding all 24 sensors removed 8,192 measured values. Exact partners recovered 2,660, including every newly hidden value in groups 085 and 578. No newly hidden value in groups 109 and 157 was recovered by copying. This explains the unchanged AP for the first pair of outages. Artificial masking tests recovery where measurements exist. The naturally missing values remain unknown.
+
+\subsection*{Naturally absent groups}
+\tab{subgroup}{Mean validation AP for overlapping subsets of units that already lack the indicated readings. Each subset contains both classes in five folds. The controlled comparison holds the other 566 inputs at donor-first median values. Counts are unique within a row.}{lrrrrr}{Missing group & Units & Failures & Median & Scaled KNN & Hot-deck}
+
+Among the 461 units already missing all sparse measurements, KNN reached mean AP 0.2338 with the other inputs fixed. In the imposed outage on all 1,253 units, hot-deck sampling instead had the largest mean AP (0.1712). These are different populations. Restricting attention to naturally affected units changes both class composition and the mix of remaining measurements.
+
+Sampling five times assesses sensitivity to hot-deck draws. These repeated draws and the overlapping subgroups do not provide additional independent failures. This margin-based comparison cannot be pooled with the probability-based SVM screen in Supplement~D.
+\clearpage
+\section{Principal components and sensor selection}
+\subsection*{Component counts}
+For each training matrix of $n$ units and $m$ active standardized sensors, let $s_i$ be its singular values in descending order. Sample covariance eigenvalues are $\lambda_i=s_i^2/(n-1)$. Using $n$ as divisor instead leaves every normalized variance share $r_i=s_i^2/\sum_{j=1}^m s_j^2$ unchanged. Include all $m$ terms, even numerical zeros. The retained dimension $d$ follows the course conventions \citep{lecture43,sessions}.
+\begin{align*}
+\text{Kaiser}\quad &d=\#\{i:r_i>1/m\},\\
+\text{Broken Stick}\quad &d=\min\{i:r_i<b_i\}-1,\quad b_i=\frac1m\sum_{j=i}^m\frac1j,\\
+\text{Eigenvalue condition 10}\quad &d=\#\{i:r_i\ge r_1/10\},\\
+\text{Course elbow}\quad &d=\min\{i:1\le i\le m-2,\ r_{i+2}-2r_{i+1}+r_i>0\},\\
+\text{Cumulative variance}\quad &d=\min\left\{k:\sum_{i=1}^k r_i>0.95\right\}.
+\end{align*}
+Broken Stick takes the initial prefix before the first shortfall. The elbow returns the one-based index of the first positive second difference. In either rule a missing crossing gives $m$. The condition rule uses eigenvalues, so the equivalent singular-value ratio is $\sqrt{10}$. The lecture includes equality and the practical uses a strict boundary. No retained count depended on this difference.
+
+\tab{pcfold}{Training dimensions and validation scores with the same L2 logistic model. The full input uses active standardized sensors directly. Fold 2 has six additional constant training columns.}{llrrrrr}{Representation & Quantity & \folds}
+For illustration, the full development matrix gave 113, 79, 54, 1 and 166 components respectively. These counts never determined a validation transformation. Comparing the sample covariance eigenvalues directly to one after population standardization would change the Kaiser count in fold 1. Comparing shares to $1/m$ avoids that divisor mismatch.
+\clearpage
+\subsection*{One-attribute rankings and midpoint decisions}
+Every training fold supplied a median for each eligible sensor. We skipped empty or constant sensors and tried all midpoints between successive distinct training readings. A rule flags $x>t$ or $x\le t$. Maximum training BA determined the direction and midpoint, with ties resolved by smaller midpoint and then the above-midpoint rule. We chose one sensor by training BA or, separately, by the largest training ANOVA $F$ statistic. Both chose sensor 103 with higher values indicating failure.
+
+\tab{single}{Validation of the training-selected sensor. AP and \auc{} use the continuous imputed reading, signed so that larger scores indicate failure. Sensitivity, specificity and BA apply the training cutoff in the second column.}{rrrrrrr}{Fold & Cutoff & AP & AUC & Sensitivity & Specificity & BA}
+
+A monotone logistic score can induce the same order as the reading and still put the boundary elsewhere. Mean BA was 0.6740 for the one-sensor logistic fit and 0.6595 for the midpoint. The latter's sensitivity ranged from 0.4118 to 0.7647 despite the small changes in its threshold.
+
+\plot{individual}{Each dot is one of 468 sensors eligible in every fold, with fold means for its signed reading (AP and \auc) and fitted midpoint (BA). Sensor 103 is marked separately. Comparing these dots after observing validation performance is descriptive. Only the training-selected rule above evaluates sensor choice.}
+
+\tab{features}{Stability of supervised inputs across exploratory training folds. Union counts sensors selected at least once. Intersection counts those retained in every fold. The last column counts appearances of sensor 103.}{lrrr}{Selection rule & Union & Intersection & Folds with 103}
+
+Only five of the 30 features selected by ANOVA were common to all folds. Sensor 103 appeared in all five ANOVA and correlation selections. Stable selection of one sensor thus coexisted with substantial variation in the rest of the input. Recurrent selection supplies no evidence that changing a sensor reading would change the outcome.
+\clearpage
+\section{Classifiers and hyperparameters}
+\subsection*{Comparisons on the exploratory partition}
+The five exploratory validation sets contain 251, 251, 251, 250 and 250 units. The first three have 17 failures each and the last two 16 each. Scores in this section always refer to these partitions. The class-prior and one-attribute logistic baselines appear in Table~\ref{tab:models}. Table~\ref{tab:simple} gives the 19 comparisons of regularization, classifier and input dimension. Tables~\ref{tab:tree}--\ref{tab:other} give 50 completed comparisons in a broader screen. These sets deliberately share controls.
+
+\tab{simple}{Exploratory comparisons using the standard median, variance and scaling steps. AP, ROC area (AUC) and default BA are fold means. SD is the sample SD of the preceding column. TP and FP count positive calls at 0.5, using native decisions for the full L2 reference at $C=1$. Each row has 83 failures and 1,170 passes.}{lrrrrrrr}{Model or input & \aps & BA & TP & FP}
+
+\subsection*{Regularization and scoring}
+All logistic models in Table~\ref{tab:simple} use balanced weights and at most 2,000 iterations. L2 uses L-BFGS and L1 uses the liblinear solver. Smaller $C$ gives stronger regularization. The last seven rows use L2 with $C=1$ after projection onto a fixed number of principal components or univariate ANOVA selection. Fixing the component count in advance differs from estimating it from the training eigenvalues.
+
+The linear support vector machines use balanced weights, up to 10,000 iterations and three-fold sigmoid calibration within training. The radial basis function (RBF) model uses balanced weights, $\gamma$ set to scale and probability estimation. The classifier screen uses probability scores, whereas the outage study uses raw SVM margins. Linear discriminant analysis (LDA) uses least squares with automatic shrinkage. Gaussian naive Bayes uses variance smoothing $10^{-9}$.
+
+\subsection*{Ranking and default classifications}
+Gaussian naive Bayes flagged 67 failures but also 993 passes. Its mean AP of 0.0627 was below the prior baseline. ExtraTrees produced zero default calls and achieved AP 0.2223. In this setting the number of failures flagged by default says little about the order in which the same model would present units to an inspector.
+\clearpage
+\subsection*{Forests and histogram gradient boosting}
+The short codes below connect hyperparameters to the paired and nested comparisons. For forests, $p$ denotes the number of active inputs in the training fold. The feature setting gives the subset considered at a split. Balanced weights assign class $c$ weight $n/(2n_c)$, where $n_c$ is its training count. All forests use Gini impurity, no depth limit and a single worker.
+
+\tab{tree}{Common preprocessing. E and O04 denote ExtraTrees, R denotes random forest. Leaf is the minimum number of samples per leaf. Weight indicates class balancing. BA is the mean for default predictions.}{lrrlcrrrrr}{Code & Trees & Leaf & Features & Weight & \aps & BA}
+
+Using all eligible features at each split lowered mean AP relative to square-root sampling for both 200-tree models with leaf minimum two. The difference was especially large for random forest (0.1559 versus 0.2101). The sampled settings do not form a full factorial design.
+
+\tab{boost}{Histogram gradient boosting. Iterations are upper limits. Rate is the learning rate, leaves the maximum per tree, and minimum the minimum samples per leaf. L2 is the regularization coefficient. Results give five-fold mean $\pm$ sample SD.}{lrrrrrcrr}{Code & Iterations & Rate & Leaves & Minimum & L2 & Weight & AP & AUC}
+
+The automatic early-stopping setting was retained. Doubling the iteration limit at learning rate 0.1 with 31 leaves increased mean AP by 0.0069. Reducing the learning rate at 100 iterations lowered mean AP to 0.1642. The largest histogram boosting mean (0.1940) remained below both leaf-two ExtraTrees references on this partition.
+\clearpage
+\subsection*{Supervised filters and incomplete inputs}
+\tab{other}{Additional exploratory results. GB denotes conventional gradient boosting, LR logistic regression, ET ExtraTrees, RF random forest and HGB histogram gradient boosting. TP and FP sum the default calls across validation folds. Compare native missing values only with their adjacent median controls.}{llrrrrrrr}{Code & Model and treatment & \aps & BA & TP & FP}
+
+\lead{Conventional boosting.}Both GB models use a learning rate of 0.1, depth two, leaf minimum one and no class weighting. The extra 100 stages reduced mean AP by 0.0189.
+
+\lead{Supervised filters.}The references are F12 (balanced L2 logistic regression, $C=1$) and E02. ANOVA orders each sensor by between-class relative to within-class variation. Mutual information (MI) uses continuous inputs, three neighbors and seed 42. The sparse selector ranks absolute coefficients above $10^{-12}$ from balanced L1 logistic regression with $C=0.1$, retaining at most 30. The correlation filter orders by absolute training label correlation, rejects nonfinite correlations and skips inputs with $|r|>0.95$ against an already kept input. Ties in the latter filter use original column order. Each filter in F01--F08 retained 30 features per fold.
+
+\lead{Native missing values.}N01--N06 use H01, R02 and E02 settings, respectively, in pairs on all 590 columns. Neither variance filtering nor scaling is applied. The change to native handling reduced mean AP for HGB and ET and slightly increased it for RF. Comparing N05 with E02 would also change preprocessing and therefore cannot isolate imputation.
+
+The comparison does not include oversampling, SMOTE, balanced random forest, EasyEnsemble, XGBoost, LightGBM or CatBoost.
+\clearpage
+\input{capacity}
+\section{Selection and sensitivity to development partitions}
+\subsection*{The restricted selector}
+The five candidates were F12 (full logistic regression), E02, E03 and E05 (ExtraTrees 200/2, 200/5 and 500/2) and R03 (random forest 500/2). For outer fold $t$, let $A_{tjm}$ denote AP for candidate $m$ on inner validation fold $j$. We chose the largest $\bar A_{tm}=\sum_{j=1}^3 A_{tjm}/3$. Ties within $10^{-12}$ use priority F12, E02, E03, R03, E05. Only the outer training units entered this choice.
+
+\tab{choices}{Inner mean AP by outer training set. The margin is the leading mean less the second-highest, computed before rounding. Each selected model is refitted on that entire outer training set.}{rrrrrrlr}{Outer & F12 & E02 & E03 & R03 & E05 & Choice & Margin}
+
+The bold entries in Table~\ref{tab:choices} show the selected model in each fold. The margin in outer training set 3 was only 0.0007. The selected 200-tree configuration was E03, which requires five observations per leaf. E02 requires two. Referring only to tree count would obscure the distinction.
+
+\tab{nested}{Outer validation for the selected workflow. AP and \auc{} use continuous scores. The threshold $t$ (rounded for display) maximized inner OOF balanced accuracy for that workflow. TP, FP and BA apply this cutoff to the excluded outer fold.}{rlrrrrrr}{Outer & Choice & AP & AUC & $t$ & TP & FP & BA}
+
+\tab{pool}{Five matched outer folds. The first five rows fit fixed workflows. The last uses the choice in Table~\ref{tab:choices}. The last two columns give metrics on all 1,253 pooled validation scores.}{lrrrrrr}{Workflow & Mean AP & SD & Mean AUC & SD & Pooled AP & Pooled AUC}
+
+\subsection*{Fold means and pooled scores}
+A mean fold AP first ranks validation units within each fitted model. Pooled AP compares every failure to scores from other fits as well. For example, a change in the location of one fold's scores can leave every within-fold ordering unchanged while moving that fold's units far up or down a pooled list. The nested scores also come from several model configurations.
+
+The highest selected-workflow AP and BA occurred in outer fold 5 (0.2458 and 0.7041). For the fixed 200/2 workflow, fold mean AP was 0.2228 and pooled AP was 0.1887. For the selector the corresponding values were 0.1926 and 0.1481. These differences are properties of aggregation. Neither is a direct estimate of a score calibration effect.
+\clearpage
+\subsection*{Paired comparisons on fixed folds}
+\tab{pairs}{Matched ExtraTrees results, both with minimum leaf size two. The AP difference is 200 trees minus 500 trees. Extra decimals distinguish the near tie in outer fold 3. Row numbers pair models within each partition only.}{lrrrrrr}{Partition & Fold & AP 200 & AP 500 & $\Delta$AP & AUC 200 & AUC 500}
+
+The bold AP values show the higher-scoring model in each pair. The largest exploratory difference favored 500 trees in fold 2. When the partition changed, the AP ordering reversed on average, although the 500-tree setting still had higher \auc{} on three of the five outer folds. The apparent agreement of the five AP differences therefore does not extend to every ranking criterion.
+
+\tab{stability}{Three further shuffled stratified five-fold partitions. Entries are AP, followed by the sample SD within each partition. The estimator settings and random states were fixed. Table~\ref{tab:repeat} reports the partition means.}{rlrrrrrr}{Seed & Model & \folds & SD}
+
+\subsection*{Variation across partitions}
+For seed 23, a difference of about 0.065 AP in fold 3 favored E05. That one difference exceeded the sum of E02's three advantages. For seed 37, E05 led throughout. The same units contribute to each of these comparisons, so the fifteen additional folds cannot be treated as fifteen independent replications.
+
+A change of split alters the failures seen during fitting as well as those used in evaluation. With only 16 or 17 validation failures, moving one of them from a low rank to the very top can change the contribution of that unit and the precision terms for many intervening failures. The results cannot separate this source of variation from changes to the fitted trees.
+
+\subsection*{Interpretation of the final choice}
+Selection among these candidates occurred after their model families had been explored on development data. The separate choice of E02 gave weight to the fixed outer comparison, despite the higher mean AP of E05 on four of five partitions. E02 outer scores therefore describe part of the evidence used for selection, not an independent test of the chosen model. The separate holdout supplies the only evaluation on units excluded from those comparisons.
+\clearpage
+\subsection*{Time-ordered development windows}
+We sorted by timestamp and row index, keeping time ties intact near the 60\%, 70\% and 80\% boundaries. Each fit used all earlier rows from 19 July onward (Table~\ref{tab:temporal}).
+
+\tab{windows}{Validation dates (month-day, time in 2008), failures in training, training and validation missing cell fractions, and validation \auc{} for the three fixed models.}{rllrrrrrr}{Window & Start & End & Train $F$ & Gaps train & Gaps val. & E02 & E05 & R03}
+\plot{chronology}{Development windows. Dashed segments show prevalence for AP and 0.5 for \auc. Offsets separate models scored on the same units. Leaf minimum is two throughout.}
+
+Both ExtraTrees settings fell below 0.5 \auc{} in window 2. There were only seven failures, and the three windows used different training histories.
+
+\subsection*{Calibration of the 500-tree model}
+A separate check used E05 alone. Within each outer training set, a sigmoid was fitted from three-fold cross-fitted scores with preprocessing inside the estimator. A single refit on the outer training rows supplied scores for validation. For outcome $y_i\in\{0,1\}$ and estimated probability $p_i$, the Brier score averages $(p_i-y_i)^2$ and log loss averages $-y_i\log p_i-(1-y_i)\log(1-p_i)$. Lower values are preferable.
+
+\tab{cal}{Outer validation of raw and sigmoid-transformed E05 scores. Each pair lists raw first. Means weight folds equally. Six decimals show the small difference between mean Brier scores.}{rrrrrrr}{Fold & Brier raw & Brier sigmoid & Log loss raw & Log loss sigmoid & AP raw & AP sigmoid}
+
+Mean AP was unchanged, while mean log loss fell from 0.229306 to 0.226192. Only 23 raw and 36 transformed scores reached 0.2, limiting evidence about high scores. The frozen 200-tree model used no calibrator.
+\clearpage
+\section{Decision policies and their denominators}
+\subsection*{Development results for the nested selector}
+Each outer validation unit received a score from the workflow chosen inside that fold. For each budget $q$ we formed a separate queue within each validation fold $t$, with $k_t=\lceil qn_t\rceil$. Exact ties were ordered by increasing original row index. We ranked units within each fold, not across folds.
+
+\tab{local}{Within-fold review counts for the restricted nested procedure. Each budget gives queue size $k$ and failures found $h$. The first three columns give fold, validation size and failures available.}{rrrrrrrrr}{Fold & $n$ & $F$ & $k_{5\%}$ & $h_{5\%}$ & $k_{10\%}$ & $h_{10\%}$ & $k_{20\%}$ & $h_{20\%}$}
+\tab{dbudget}{Development only. Counts sum over the five outer folds. Precision and recall average the five ratios $h_t/k_t$ and $h_t/F_t$ with equal weight.}{lrrrrrr}{Budget & Reviewed & Found & Passes & Missed & Mean precision & Mean recall}
+
+At 10\%, the five queues contain 128 units because each fold rounds up separately. At that capacity, the five queues found 4, 3, 4, 4 and 6 failures. Mean precision (0.1646) differs slightly from $21/128$. These 21 recovered failures come from the 83 development failures. The holdout contains 21 failures in total, of which eight were recovered by the corresponding policy.
+
+\subsection*{Cutoffs estimated inside the selector}
+Within each outer training set, the chosen workflow's inner OOF scores supplied candidate thresholds consisting of the distinct scores and 0.5. The largest threshold within $10^{-12}$ of maximum BA was carried into the outer fold (Table~\ref{tab:nested}). The same inner labels informed model and threshold choice.
+
+\tab{devcf}{Nested development classification. Counts pool the five disjoint sets of outer validation decisions. The second row uses a different transferred cutoff in each fold.}{lrrrrr}{Decision & \cf}
+\tab{devops}{Descriptive rates derived from the pooled development counts in Table~\ref{tab:devcf}. These rates weight individual observations within each denominator.}{lrrrrrr}{Decision & \op}
+
+The inner cutoff policy flagged about one third of development units. Recovering 51 failures required 372 false alarms. A fixed 10\% queue instead limits the total number of reviews, regardless of the score scale. Neither set of counts evaluates the final refitted model.
+\clearpage
+\subsection*{Holdout results for the frozen model}
+The default cutoff was 0.5. To define the alternative, we pooled the development predictions for fixed E02 on the outer partition. Among distinct scores and 0.5, we maximized
+\[
+  \mathrm{TP}(t)\cdot 1{,}170+\mathrm{TN}(t)\cdot 83 ,
+\]
+which equals BA multiplied by $2\cdot83\cdot1{,}170$. Choosing the highest threshold among exact ties gave $t=0.07747616882282328$. The maximum development BA was 0.6974; it is not a test-set estimate. The frozen model used the rule $s_i\ge t$ on the 314 reserved units.
+
+\tab{hops}{Holdout rates for the two fixed cutoffs. Accuracy is derived from Table~\ref{tab:hcf}. The 0.5 policy flagged no units.}{lrrrrrr}{Cutoff & \op}
+\tab{qops}{Descriptive operating characteristics derived from the holdout queues in Table~\ref{tab:holdout}. Here a positive call means inclusion in the queue. Outside the queue means unreviewed.}{lrrrrrr}{Policy & \op}
+
+\subsection*{Computing the descriptive rates}
+Let TP and FP denote flagged failures and flagged passes, respectively. FN and TN count the corresponding unflagged units. For the queue of size $k$, these four counts are $h_k$, $k-h_k$, $F-h_k$ and $n-F-k+h_k$, in that order. The positive class is always failure.
+\begin{align*}
+\mathrm{Precision}&=\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FP}},
+&\mathrm{Sensitivity}&=\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FN}},\\
+\mathrm{Specificity}&=\frac{\mathrm{TN}}{\mathrm{TN}+\mathrm{FP}},
+&\mathrm{Accuracy}&=\frac{\mathrm{TP}+\mathrm{TN}}{n},\\
+\mathrm{F1}&=\frac{2\mathrm{TP}}{2\mathrm{TP}+\mathrm{FP}+\mathrm{FN}},
+&\mathrm{BA}&=\frac{\mathrm{Sensitivity}+\mathrm{Specificity}}{2}.
+\end{align*}
+Sensitivity equals recall. When no units are flagged, precision is undefined and we report zero by convention. The count form gives F1 equal to zero here. Every reported validation population contains both classes. Specificity for a queue measures the share of passes spared review, with no assumption about the eventual outcome of an inspection.
+
+\subsection*{Two different reference ratios}
+The holdout ratio of AP to prevalence was $0.2360/(21/314)\approx3.53$. This summarizes the ranking across recall levels. The 10\% queue enrichment, $8/(32\cdot21/314)\approx3.74$, compares yield at one capacity with uniform review. Each unit has inclusion probability $k/n$ under uniform sampling, so summing over the $F$ failures gives expected yield $kF/n$. This expectation is neither a realized comparison sample nor a guarantee about future queues.
+\clearpage
+\section{Reproducibility}
+\subsection*{Data and split conventions}
+We used the two UCI SECOM files \citep{uci} in their original row order. The 590-column matrix was aligned with labels by row position. Missing entries were retained during splitting. We mapped $+1$ to failure and $-1$ to pass and parsed timestamps with day preceding month. Sensor numbers and original row indices start at zero. Fold numbers start at one.
+
+We used a scikit-learn stratified train/test split (test fraction 0.2, seed 42) and sorted indices within each set in ascending order. This gives 1,253 development units and 314 holdout units. The class totals are 83 and 21 failures. Preserving the order of the development rows is necessary to reconstruct the shuffled folds from a seed. Only the time-ordered analysis first sorts by timestamp. The bold seeds identify the reserved split and the alternative outer partition.
+
+\begin{minipage}{\linewidth}
+\captionof{table}{Random states and validation units. The same seed is used for stochastic estimators where applicable. Sampling for hot-deck imputation also depends on row and sensor.}\label{tab:seeds}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule Procedure & Random state & Scope\\\midrule
+\textbf{Stratified split} & \textbf{42} & 80\% development, 20\% holdout\\
+Exploratory CV & 42 & Five shuffled stratified folds\\
+\textbf{Restricted outer CV} & \textbf{20260401} & Five shuffled stratified folds\\
+Inner CV in outer fold $t$ & $20260401+t$ & Three shuffled stratified folds\\
+E05 calibration in fold $t$ & $20260500+t$ & Three training-only folds\\
+Stability comparisons & 11, 23, 37 & Five folds per state\\
+Estimators and MI & 42 & Training rows only\\
+Hot-deck draws & 42--46 & Five draws per fold and scenario\\
+\bottomrule
+\end{tabular*}
+\end{minipage}
+
+\subsection*{Frozen prediction function}
+The fixed E02 pipeline uses a per-column median imputer that retains training-empty columns and adds no indicators. It removes columns with zero training variance, then centers and scales with training means and population standard deviations. There is no additional feature selection, PCA or probability calibration.
+
+ExtraTrees averages the failure scores of 200 trees. Each uses balanced class weights, Gini impurity, square-root feature sampling, at least two samples per leaf and a minimum split size of two. There is no bootstrap sampling, depth cap, leaf-count cap or cost-complexity pruning. The model uses one worker and random state 42. It was fitted once on all development units. The score used for ranking was the output for class 1.
+
+\subsection*{Software and materials}
+The frozen evaluation used Python 3.11.15, NumPy 2.4.6, pandas 2.3.3, SciPy 1.17.1 and scikit-learn 1.9.1. Metrics and thresholds use full-precision scores; values are rounded only for presentation.
+
+Code and selected results: \repo. The report includes aggregate holdout results and PR and ROC curves; individual scores are not publicly distributed. Recomputing AP and ROC-AUC directly requires the original scores.
+
+\clearpage
+\section{Statistical assessment}
+\subsection*{Paired differences in ranking performance}
+We compare the two ExtraTrees configurations in Section~\ref{sec:modelchoice}, with 200 or 500 trees and a minimum leaf size of two, on the same validation units within each fold. The three additional partitions (seeds 11, 23 and 37) were specified before fitting. The test itself was chosen after model selection and holdout evaluation. We also report all five partitions as a sensitivity check, not an independent confirmation.
+
+Let $d_i=AP_{200,i}-AP_{500,i}$. A negative difference favors 500 trees. The two-sided hypotheses are $H_0:\mathbb{E}[d]=0$ (equal expected validation AP under the comparison protocol) and $H_1:\mathbb{E}[d]\ne0$. Ordinary paired tests assume independent differences. Because CV training sets overlap, that assumption can understate uncertainty. For $m$ paired folds, mean $\bar d$ and sample SD $s_d$, we use the corrected repeated-CV approximation \citep{nadeau2003,bouckaert2004}:
+\[
+ SE_c=s_d\sqrt{1/m+1/4},\quad t_c=\bar d/SE_c,\quad
+ \mathrm{CI}_{95\%}=\bar d\pm t_{m-1,0.975}SE_c.
+\]
+Here $1/4$ approximates the validation-to-training size ratio in five-fold CV. With $m-1$ degrees of freedom, the two-sided $p$-value is the probability under $H_0$ of a $t$ statistic at least as extreme in absolute value as the observed one. The correction is approximate and does not remove selection bias. The test was developed for paired performance estimates; applying it to AP here is exploratory.
+\tab{statcv}{Corrected paired comparison. SD describes the spread of differences; the approximate 95\% confidence interval (CI) describes uncertainty in their mean. Negative differences favor 500 trees.}{lrrrrl r}{Partitions & $m$ & Mean $\Delta$AP & SD & $t_c$ & 95\% CI & $p$}
+\plot{stat_intervals}{Approximate 95\% corrected confidence intervals for the mean paired AP difference. The markers give the means; the horizontal bars give the interval endpoints. The dashed line denotes no difference. The second analysis includes the first and is not independent.}
+
+Figure~\ref{fig:stat_intervals} makes the uncertainty visible. For the three stability partitions, the approximate interval is compatible with an AP advantage of 0.0479 for 500 trees or 0.0138 for 200. Both intervals include zero and both $p$-values exceed 0.05. Thus we do not reject equal expected AP. This is not evidence of equivalence and does not establish that the earlier choice of 200 trees was optimal.
+
+\clearpage
+\subsection*{Inspection yield relative to uniform random review}
+For a fixed holdout containing $N=314$ units and $F=21$ failures, uniform selection of $k$ distinct units without replacement gives $X\sim\mathrm{Hypergeom}(N,F,k)$. The null reference is uniform review; the alternative is an unusually high yield. For the observed yield $h$ in Section~\ref{sec:holdoutresults}, the one-sided upper-tail probability is
+\[
+ p_k=P(X\ge h)=\sum_{j=h}^{\min(k,F)}
+ \frac{\binom{F}{j}\binom{N-F}{k-j}}{\binom{N}{k}}.
+\]
+The capacities were fixed before holdout scoring, but the comparison was added retrospectively. The queues overlap. Holm's method \citep{holm1979} adjusts the three $p$-values to control the probability of any false rejection in this family, even with dependence. It does not correct for all analyses in the study.
+\tab{statqueue}{Exact comparison with uniform review on the fixed holdout (Table~\ref{tab:holdout}). The adjusted probabilities account for the three capacity comparisons.}{lrrrrr}{Capacity & $k$ & $h$ & $\mathbb{E}[X]$ & Upper tail & Holm $p$}
+\plot{stat_random_yield}{Uniform random selection of 32 of the 314 holdout units, of which 21 failed. A shows the probability mass for 0--11 failures (higher counts are outside the displayed range). B shows the exact upper-tail probability for each integer threshold from 5 to 12 on a logarithmic scale, including all outcomes at or above each threshold. The rust marker in B is the observed yield of eight.}
+
+Figure~\ref{fig:stat_random_yield} shows that eight is far above the most likely random yields. All three Holm-adjusted probabilities are below 0.05. At 10\%, random review would find at least eight failures only about 0.039\% of the time. This supports enrichment on these 314 units, not a model comparison or a guarantee for future lots. Intervals for holdout AP and ROC-AUC would require individual scores and assumptions about sampling and dependence.

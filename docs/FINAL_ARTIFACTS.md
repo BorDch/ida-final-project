@@ -1,14 +1,16 @@
 # Final SECOM artifacts
 
-Boris Cherkassov and Igor Meleshin · Skoltech MA060845 · Defense on December 14, 2026
+Team 29 · Skoltech MA060845 · December 2026
 
 ## Report
 
-- [Complete report, including Supplements A–G](report/article_v2/SECOM_HOLDOUT_COMPLETE.pdf)
-- [Main-only report](report/article_v2/SECOM_HOLDOUT_MAIN.pdf)
-- [LaTeX project](report/article_v2/), [bibliography](report/article_v2/references.bib), [Supplement G](report/article_v2/supplement_g.tex), and [Overleaf bundle](report/article_v2/SECOM_HOLDOUT_OVERLEAF.zip)
+The final manuscript is by Boris Cherkassov, Igor Meleshin and Vladimir Grigoriants.
 
-Earlier drafts and development-only materials are historical records.
+- [Complete report with Supplements A–H (28 pages)](report/final_statistical/SECOM_FINAL_COMPLETE.pdf)
+- [Standalone main article (10 pages)](report/final_statistical/SECOM_FINAL_MAIN.pdf)
+- [LaTeX project](report/final_statistical/), [approved Overleaf bundle](report/final_statistical/Team29_SECOM_Final_Statistical_Overleaf.zip), and [Supplement H calculations and figure sources](report/final_statistical/statistical_analysis/)
+
+The [earlier holdout edition](report/article_v2/) is part of the frozen evaluation delivery.
 
 ## Defense rehearsal
 
