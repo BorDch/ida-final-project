@@ -4,13 +4,13 @@ Team 29 · Skoltech MA060845 · December 2026
 
 ## Report
 
-The final manuscript is by Boris Cherkassov, Igor Meleshin and Vladimir Grigoriants.
+The final statistical edition is by Boris Cherkassov, Igor Meleshin and Vladimir Grigoriants. The complete report contains 14 figures and 38 tables.
 
 - [Complete report with Supplements A–H (28 pages)](report/final_statistical/SECOM_FINAL_COMPLETE.pdf)
 - [Standalone main article (10 pages)](report/final_statistical/SECOM_FINAL_MAIN.pdf)
-- [LaTeX project](report/final_statistical/), [approved Overleaf bundle](report/final_statistical/Team29_SECOM_Final_Statistical_Overleaf.zip), and [Supplement H calculations and figure sources](report/final_statistical/statistical_analysis/)
+- [LaTeX project](report/final_statistical/), [bibliography](report/final_statistical/references.bib), [approved Overleaf bundle](report/final_statistical/Team29_SECOM_Final_Statistical_Overleaf.zip), and [Supplement H data and scripts](report/final_statistical/statistical_analysis/)
 
-The [earlier holdout edition](report/article_v2/) is part of the frozen evaluation delivery.
+The [earlier holdout edition](report/article_v2/) is preserved with the frozen evaluation delivery as a historical record.
 
 ## Defense rehearsal
 

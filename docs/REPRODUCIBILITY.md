@@ -32,7 +32,9 @@ python scripts/verify_igor_notebook_15.py
 python scripts/verify_igor_svm.py
 ```
 
-The download puts the original UCI files under ignored `data/raw/` and checks their fingerprints. The verifiers reuse the saved split and development predictions. The PCA verifier also checks training-fold preprocessing and spectra. The test suite includes small estimator and preprocessing fixtures. These commands do not rerun experiment training or score holdout predictions. Run the historical verifiers with Python's assertion checks enabled.
+The download puts the original [CC BY 4.0 SECOM files](https://archive.ics.uci.edu/dataset/179/secom) under ignored `data/raw/` and checks their fingerprints. The verifiers reuse the saved split and development predictions. The PCA verifier checks training-fold preprocessing and spectra. Its educational test fixture records a derived spectrum from the [UCI Breast Cancer Wisconsin (Diagnostic) dataset](https://doi.org/10.24432/C5DW2B), also CC BY 4.0. The test suite includes small estimator and preprocessing fixtures. These commands do not rerun experiment training or score holdout predictions. Run the historical verifiers with Python's assertion checks enabled.
+
+Check the historical delivery hashes from the repository root with `sha256sum -c docs/final_evaluation/DELIVERY_SHA256.txt`. The iteration 07 verifier includes the iteration 06 checks. The separate `verify_deep_inner.py` script refits development models and is outside the saved-results verification workflow.
 
 ## Evidence that requires local archives
 
@@ -73,6 +75,6 @@ unzip -q "$bundle" -d "$build"
 )
 ```
 
-The clean extraction produces `main.pdf` (28 pages, including Supplements A–H) and `main-only.pdf` (10 pages, including references). The bundle contains all 14 vector figures. The document builds require only the bundled sources and the TeX installation. [Canonical artifact index](FINAL_ARTIFACTS.md)
+The clean extraction produces `main.pdf` (28 pages, including Supplements A–H) and `main-only.pdf` (10 pages, including references). The bundle contains all 14 vector figures. It includes regeneration scripts for the two Supplement H figures. The document builds require only the bundled sources and the TeX installation. [Canonical artifact index](FINAL_ARTIFACTS.md)
 
 For the defense, extract the [defense ZIP](presentation/SECOM_DEFENSE_OVERLEAF.zip) and run `latexmk -pdf secom_defense.tex`. The [earlier holdout edition](report/article_v2/) has its own pdfLaTeX bundle and figure renderers. Its development renderer uses archived evidence and UCI files, and its holdout renderer uses the saved private curve archive.

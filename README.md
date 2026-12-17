@@ -1,33 +1,49 @@
-# Failure ranking from incomplete semiconductor sensor data
+# Failure Ranking from Incomplete Semiconductor Sensor Data: A SECOM Study
 
-Boris Cherkassov and Igor Meleshin · Skoltech MA060845 Intelligent Data Analysis
+**Team 29** · Boris Cherkassov, Igor Meleshin and Vladimir Grigoriants · Skoltech MA060845 Intelligent Data Analysis · December 2026
 
-This study asks whether semiconductor sensor readings can rank units by failure risk when inspection capacity is limited. SECOM has rare failures, hundreds of anonymous sensor columns and missing readings in every development row. Ranking lets an inspector choose how many units to review and then work from the highest-scored units.
+We studied whether incomplete sensor readings can rank semiconductor units by failure risk when inspection capacity is limited. Failures are rare, and every development row has at least one missing reading.
+
+## Final report and defense
+
+- [Complete report with Supplements A–H (28 pages)](docs/report/final_statistical/SECOM_FINAL_COMPLETE.pdf) and [standalone article (10 pages)](docs/report/final_statistical/SECOM_FINAL_MAIN.pdf)
+- [Editable LaTeX and figures for Overleaf](docs/report/final_statistical/Team29_SECOM_Final_Statistical_Overleaf.zip) and [available defense slides (rehearsal edition)](docs/presentation/SECOM_DEFENSE.pdf)
+- [Final artifact index](docs/FINAL_ARTIFACTS.md) and [reproducibility guide](docs/REPRODUCIBILITY.md)
 
 ## Dataset
 
-McCann, M. and Johnston, A. (2008), **SECOM**, UCI Machine Learning Repository, DOI [10.24432/C54305](https://doi.org/10.24432/C54305), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [UCI catalog](https://archive.ics.uci.edu/dataset/179/secom) lists 591 features. The fingerprinted file used here has **590 numerical sensor columns**, with outcome and timestamp in a separate file. There are 1,567 units and 104 failures. Raw labels +1 and −1 are encoded as 1 (failure) and 0 (pass). The data license applies to the UCI dataset.
+[SECOM (McCann and Johnston, 2008)](https://doi.org/10.24432/C54305) contains **1,567 units and 104 failures**. The fingerprinted measurement file has **590 numeric sensor columns**, with outcomes and timestamps in a separate file. The UCI catalog lists 591 features. The dataset is available from UCI under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [UCI dataset record](https://archive.ics.uci.edu/dataset/179/secom)
 
 ## Methods and result
 
-We used a saved stratified split of 1,253 development and 314 holdout units. On development folds we compared four missing-value treatments, course-defined PCA rules, supervised feature selection and a one-sensor control. The classifier screen included logistic regression, random forest, histogram gradient boosting and ExtraTrees. Transformations were fitted on training rows within each split. The restricted nested search used a shortlist informed by earlier development analysis.
+We used a saved stratified split of **1,253 development units (83 failures)** and **314 holdout units (21 failures)**. On development folds we compared imputation, PCA, supervised sensor selection, a single-sensor control, and linear and nonlinear classifiers. Preprocessing was fitted on training rows within each split. The restricted nested comparison used a shortlist informed by earlier development analysis.
 
-We chose the archived **ExtraTrees E02** workflow before holdout scoring. Its 200-tree configuration was competitive in the exploratory screen and had higher AP than the 500-tree E05 in all five paired fixed outer folds. It uses training-fitted median imputation, constant-feature filtering and standardization.
+The frozen ExtraTrees model used 200 trees and a minimum leaf size of two. It achieved **average precision 0.2360** and **ROC-AUC 0.7372** on the one-time holdout. At a 10% review budget, it ranked **8 failures and 24 passes** among the first 32 units, leaving 13 failures outside the queue. Uniform random review would find 2.14 failures in expectation, with a probability of 0.000386 of finding at least eight (Holm-adjusted 0.001158 across three capacities). [Frozen aggregate results](docs/final_evaluation/holdout_aggregate.json)
 
-On the one-time holdout of 314 units with 21 failures, E02 achieved **AP 0.2360** and **ROC-AUC 0.7372**. At a 10% review budget, the ranking would have found **8 failures among 32 units reviewed**, including 24 passing units. Uniform random review would find 2.14 failures in expectation at that budget. This supports retrospective inspection prioritization on SECOM. A factory policy would require prospective validation, sensor availability at decision time, and cost and capacity estimates. [Results summary](docs/RESULTS_SUMMARY.md) · [Frozen workflow and results](docs/final_evaluation/)
+The preferred tree count changed across development partitions, and both corrected paired AP intervals include zero. The holdout is from the same dataset and has only 21 failures. Applying the ranking to production would require prospective validation, sensor availability at inspection time, and cost and capacity estimates.
 
 ## Verify the release
 
-Use Python 3.11. The following short check uses the standard library and needs neither UCI files nor private holdout scores.
+From the repository root, use Python 3.11 to check the frozen manifest and released aggregate:
 
 ```sh
 python3.11 scripts/verify_public_release.py
 ```
 
-For dependency installation, fingerprinted data download, tests and saved development metric checks, follow the [tested verification guide](docs/REPRODUCIBILITY.md). The [code release audit](docs/audit/FINAL_CODE_RELEASE_GATE.md) maps the pipeline, archived experiments and remaining limitations. The GitHub repository currently requires access.
+For the development checks and existing tests:
 
-## Report, slides and contributions
+```sh
+python3.11 -m venv .venv
+. .venv/bin/activate
+python -m pip install -e '.[test]'
+python scripts/download_data.py
+python -m pytest -q
+```
 
-Start with the [canonical artifact index](docs/FINAL_ARTIFACTS.md) for both report editions, the editable Beamer defense materials and Overleaf bundles. See [the rubric matrix](docs/final_evaluation/RUBRIC_COMPLIANCE.md) and [delivery verification](docs/final_evaluation/VERIFICATION.md) for the exact evidence references.
+The [reproducibility guide](docs/REPRODUCIBILITY.md) covers the archived verifiers, Supplement H calculations and figure regeneration, and both PDF builds. Exact independent recomputation of holdout AP and ROC-AUC requires the authors' saved score archive. The public aggregate check uses the frozen point estimates.
 
-Boris developed the baseline, experiment engine and validation protocols, and led the classifier comparisons, course PCA reconciliation, evidence audits and report production. Igor developed donor-assisted sparse KNN and supporting missingness analyses, supplied the verified fold matrices, and contributed the separate SVM and outage study. [Contribution record](docs/CONTRIBUTIONS.md)
+## References
+
+- ExtraTrees methodology. [Geurts, Ernst and Wehenkel (2006)](https://doi.org/10.1007/s10994-006-6226-1)
+- Corrected inference for repeated cross-validation. [Nadeau and Bengio (2003)](https://doi.org/10.1023/A:1024068626366)
+- Full bibliography and team contributions. [Final article](docs/report/final_statistical/SECOM_FINAL_MAIN.pdf)
