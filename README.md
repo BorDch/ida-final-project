@@ -30,13 +30,17 @@ From the repository root, use Python 3.11 to check the frozen manifest and relea
 python3.11 scripts/verify_public_release.py
 ```
 
-For the development checks and existing tests:
+For the development checks and existing tests, run these commands from the repository root after extracting the archive. The download script fetches the public UCI files and checks them against `data/manifest.json`.
 
 ```sh
 python3.11 -m venv .venv
 . .venv/bin/activate
 python -m pip install -e '.[test]'
+python -m pip check
 python scripts/download_data.py
+export PYTHONPATH=src:scripts:.
+export SECOM_PORTABLE_EVIDENCE=1
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 python -m pytest -q
 ```
 
