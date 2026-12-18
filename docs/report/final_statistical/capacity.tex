@@ -1,0 +1,18 @@
+\subsection*{Average precision and fixed-budget comparisons}
+AP uses the entire ranking. A review budget uses one prefix of that ranking. To see how this affects model comparisons, we examined the three review fractions for the exploratory controls, their unweighted counterparts, the shortlisted forests, the two conventional boosting models and the correlation-filtered forest. We applied each budget separately to each of the five exploratory folds. None of these queues includes a holdout unit.
+
+\tab{early}{Exploratory development queues. The first three numerical columns sum failures found in 65, 128 and 253 reviews respectively, from 83 failures in total. Precision and recall are five-fold means at 10\%, each followed by its sample SD. MCC uses default decisions, independently of queue membership.}{lrrrrrrrr}{Code & 5\% & 10\% & 20\% & Precision & SD & Recall & SD & MCC}
+
+\lead{Capacity changes the ordering.}E02 reached 18 failures at the smallest budget and E05 reached 17. At 10\% the order reversed, with 25 and 28 respectively. The larger ensemble also had higher mean AP in this partition. Thus the higher AP did not imply a higher yield at every budget.
+
+\lead{Weighting and workload.}Within 200-tree ExtraTrees, class balancing increased mean AP from 0.2063 (E08) to 0.2223 (E02). Yet at the 10\% budget E08 reached three more failures. In contrast, balanced and unweighted logistic regression both recovered 21 failures at 10\%. Matching counts at one budget does not imply identical rankings.
+
+\subsection*{Matthews correlation coefficient}
+For default predictions, let $a,b,c,d$ denote TP, FP, TN and FN. The reported Matthews correlation coefficient averages the five validation-fold values
+\[
+ \mathrm{MCC}=\frac{ac-bd}{\sqrt{(a+b)(a+d)(c+b)(c+d)}} .
+\]
+A zero denominator makes correlation undefined. We retain the implementation convention of recording zero in that case. A forest that calls every validation unit a pass therefore receives zero for this measure regardless of how well it ranks the units.
+
+These descriptive comparisons hold the validation partition fixed. The restricted nested evaluation in Supplement~\suppletter{E} uses another partition. Its budget totals in Supplement~\suppletter{F} refer to the selected workflow in each outer fold, which can vary across folds.
+\clearpage
