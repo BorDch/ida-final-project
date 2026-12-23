@@ -11,7 +11,11 @@ We studied whether incomplete sensor readings can rank semiconductor units by fa
 - [Overleaf source, figures and temporal replay script](Team29_SECOM_Submission_Overleaf.zip)
 - [December 14 defense slides](docs/presentation/Team29_SECOM_Defense_FINAL.pdf) and [historical artifact index](docs/FINAL_ARTIFACTS.md)
 
-The reproducibility baseline is [Canvas submission commit `6b441967b53b0cd181e5d7748a6805ff1b194046`](https://github.com/BorDch/ida-final-project/tree/6b441967b53b0cd181e5d7748a6805ff1b194046), which is also the target of [`v1.0.0`](https://github.com/BorDch/ida-final-project/tree/v1.0.0). The revised manuscript reuses the saved predictions and frozen holdout results from that baseline. See [CITATION.cff](CITATION.cff) for citation metadata. A manuscript and repository license decision is pending.
+The reproducibility baseline is [Canvas submission commit `6b441967b53b0cd181e5d7748a6805ff1b194046`](https://github.com/BorDch/ida-final-project/tree/6b441967b53b0cd181e5d7748a6805ff1b194046), which is also the target of [`v1.0.0`](https://github.com/BorDch/ida-final-project/tree/v1.0.0). The revised manuscript reuses the saved predictions and frozen holdout results from that baseline. See [CITATION.cff](CITATION.cff) for citation metadata.
+
+## Licensing
+
+The project-authored software is available under [MIT](LICENSE). The original report text and figures are available under CC BY 4.0. See [licensing and attribution](LICENSES.md) for scope and dataset credit.
 
 ## Dataset
 
