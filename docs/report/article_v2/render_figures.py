@@ -23,6 +23,16 @@ BLUE = "#215579"
 ORANGE = "#a24718"
 GRAY = "#3e4650"
 LIGHT = "#e3e8ed"
+MISSINGNESS_BINS = (
+    (0, "Complete"),
+    (.001, "(0, 0.1%]"),
+    (.005, "(0.1%, 0.5%]"),
+    (.01, "(0.5%, 1%]"),
+    (.05, "(1%, 5%]"),
+    (.20, "(5%, 20%]"),
+    (.50, "(20%, 50%]"),
+    (1, ">50%"),
+)
 F12 = "F12_logistic_l2_c1"
 E02 = "E02_extra_trees_200_leaf2"
 METHODS = {
@@ -205,7 +215,8 @@ def existing_figures(raw_dir: Path) -> None:
 
     namespace["load_verified_data"] = load_raw
     namespace["OUT"] = FIGURES
-    for name in ("eda", "evaluation_protocol", "spectrum", "chronological"):
+    previous["eda"](missingness_bins=MISSINGNESS_BINS)
+    for name in ("evaluation_protocol", "spectrum", "chronological"):
         previous[name]()
 
 

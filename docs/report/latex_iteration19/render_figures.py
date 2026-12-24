@@ -21,6 +21,14 @@ NAVY = "#245a81"
 ORANGE = "#a64b25"
 GREEN = "#4c8071"
 PALE = "#adc3d2"
+MISSINGNESS_BINS = (
+    (0, "Complete"),
+    (.05, ">0--5%"),
+    (.20, ">5--20%"),
+    (.50, ">20--50%"),
+    (.80, ">50--80%"),
+    (1, ">80%"),
+)
 
 sys.path.insert(0, str(ROOT / "src"))
 from secom_baselines.data import load_verified_data  # noqa: E402
@@ -33,7 +41,8 @@ def save(fig: plt.Figure, name: str) -> None:
     plt.close(fig)
 
 
-def eda() -> None:
+def eda(*, missingness_bins: tuple[tuple[float, str], ...] = MISSINGNESS_BINS) -> None:
+    """Render right-closed sensor bins and monthly missingness on development rows."""
 
     x, y, timestamps, manifest = load_verified_data(
         ROOT / "data/raw", ROOT / "data/manifest.json"
@@ -52,9 +61,9 @@ def eda() -> None:
         groups.setdefault(pattern, []).append(sensor)
     representatives = {members[0]: members for members in groups.values()}
     ordered = sorted(representatives, key=lambda sensor: (-fraction[sensor], sensor))
-    labels = ["Complete", ">0--5%", ">5--20%", ">20--50%", ">50--80%", ">80%"]
+    upper_bounds, labels = zip(*missingness_bins)
     counts = pd.cut(
-        fraction, [-0.01, 0, .05, .20, .50, .80, 1], labels=labels
+        fraction, [-0.01, *upper_bounds], labels=labels
     ).value_counts(sort=False)
     monthly = missing[ordered[:8]].groupby(months).mean().T
     month_counts = months.value_counts().sort_index()
