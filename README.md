@@ -1,17 +1,18 @@
-# Fixed-Budget Failure Ranking with Incomplete Sensor Data: A SECOM Case Study
+# Failure Ranking Under a Fixed Inspection Budget: A SECOM Case Study
 
-**Team 29** · Boris Cherkassov, Igor Meleshin and Vladimir Grigoriants · Skoltech MA060845 Intelligent Data Analysis · December 2026
+Boris Cherkassov, Igor Meleshin, and Vladimir Grigoriants
 
-We studied whether incomplete sensor readings can rank semiconductor units by failure risk when inspection capacity is limited. Failures are rare, and every development row has at least one missing reading.
+Skolkovo Institute of Science and Technology, December 2026
+
+This technical report evaluates failure ranking on SECOM under a fixed inspection budget. It pairs a stratified holdout with three time-ordered development windows and measures how many recorded failures enter each review queue.
 
 ## Manuscript and source
 
-- [Full report with Supplements A–H](Team29_SECOM_Submission_Full.pdf)
-- [Main article](Team29_SECOM_Submission_Main.pdf)
-- [Overleaf source, figures and temporal replay script](Team29_SECOM_Submission_Overleaf.zip)
-- [December 14 defense slides](docs/presentation/Team29_SECOM_Defense_FINAL.pdf) and [historical artifact index](docs/FINAL_ARTIFACTS.md)
+- [Technical report with supplements (30 pages)](SECOM_Technical_Report.pdf)
+- [Main article (10 pages)](SECOM_Main_Article.pdf)
+- [Overleaf source and analysis scripts](SECOM_Overleaf_Source.zip)
 
-The reproducibility baseline is [Canvas submission commit `6b441967b53b0cd181e5d7748a6805ff1b194046`](https://github.com/BorDch/ida-final-project/tree/6b441967b53b0cd181e5d7748a6805ff1b194046), which is also the target of [`v1.0.0`](https://github.com/BorDch/ida-final-project/tree/v1.0.0). The revised manuscript reuses the saved predictions and frozen holdout results from that baseline. See [CITATION.cff](CITATION.cff) for citation metadata.
+The reproducibility baseline is [commit `6b44196`](https://github.com/BorDch/ida-final-project/tree/6b441967b53b0cd181e5d7748a6805ff1b194046), tagged [`v1.0.0`](https://github.com/BorDch/ida-final-project/tree/v1.0.0). The revised manuscript reuses the saved predictions and frozen holdout results from that baseline. See [CITATION.cff](CITATION.cff) for citation metadata.
 
 ## Licensing
 
@@ -25,9 +26,9 @@ The project-authored software is available under [MIT](LICENSE). The original re
 
 We used a saved stratified split of **1,253 development units (83 failures)** and **314 holdout units (21 failures)**. On development folds we compared imputation, PCA, supervised sensor selection, a single-sensor control, and linear and nonlinear classifiers. Preprocessing was fitted on training rows within each split. The restricted nested comparison used a shortlist informed by earlier development analysis.
 
-The frozen ExtraTrees model used 200 trees and a minimum leaf size of two. It achieved **average precision 0.2360** and **ROC-AUC 0.7372** on the one-time holdout. At a 10% review budget, it ranked **8 failures and 24 passes** among the first 32 units, leaving 13 failures outside the queue. Uniform random review would find 2.14 failures in expectation, with a probability of 0.000386 of finding at least eight (Holm-adjusted 0.001158 across three capacities). [Frozen aggregate results](docs/final_evaluation/holdout_aggregate.json)
+The frozen ExtraTrees model used 200 trees and a minimum leaf size of two. It achieved **average precision (AP) of 0.2360** and **ROC-AUC of 0.7372** on the stratified holdout. At a nominal 10% review budget, the queue included **8 of 21 recorded failures** among 32 selected units. Uniform random review would find 2.14 failures in expectation, with a probability of 0.000386 of finding at least eight (Holm-adjusted 0.001158 across three capacities). [Frozen aggregate results](docs/final_evaluation/holdout_aggregate.json)
 
-In three time-ordered development windows, Random Forest had higher AP than ExtraTrees. At the same nominal 10% budget, it selected one additional recorded failure in two windows and tied in the third. The queues shared 3 of 13, 3 of 13, and 8 of 26 units. The AP ordering persisted when any one failed validation unit was omitted, but the one-failure yield advantage disappeared under one omission in each of the two windows where it occurred.
+In three time-ordered development windows, the random forest had higher AP than ExtraTrees. At the same nominal 10% budget, it selected one additional recorded failure in two windows and tied in the third. The queues shared 3 of 13, 3 of 13, and 8 of 26 units. The AP ordering persisted when any one failed validation unit was omitted, but the one-failure yield advantage disappeared under one omission in each of the two windows where it occurred.
 
 The preferred tree count changed across development partitions, and both corrected paired AP intervals include zero. The held-out units come from the same dataset and contain only 21 failures. The chronological replay is a retrospective development analysis, and the omission ranges describe sensitivity on the recorded windows. Applying the ranking to production would require prospective validation, sensor availability at inspection time, and cost and capacity estimates.
 
@@ -40,7 +41,7 @@ replay_dir=$(mktemp -d)
 baseline=6b441967b53b0cd181e5d7748a6805ff1b194046
 evidence=portable_evidence/results/experiments/deep_validation_001
 mkdir "$replay_dir/report" "$replay_dir/baseline"
-unzip -q Team29_SECOM_Submission_Overleaf.zip -d "$replay_dir/report"
+unzip -q SECOM_Overleaf_Source.zip -d "$replay_dir/report"
 git archive "$baseline" data/splits/indices.json \
     "$evidence/temporal_predictions.csv" "$evidence/temporal_windows.csv" \
     | tar -x -C "$replay_dir/baseline"
@@ -108,4 +109,8 @@ The [reproducibility guide](docs/REPRODUCIBILITY.md) covers the archived verifie
 
 - ExtraTrees methodology. [Geurts, Ernst and Wehenkel (2006)](https://doi.org/10.1007/s10994-006-6226-1)
 - Corrected inference for repeated cross-validation. [Nadeau and Bengio (2003)](https://doi.org/10.1023/A:1024068626366)
-- Full bibliography and team contributions. [Main article](Team29_SECOM_Submission_Main.pdf)
+- Full bibliography and team contributions. [Main article](SECOM_Main_Article.pdf)
+
+## Project history
+
+The [original project release](https://github.com/BorDch/ida-final-project/releases/tag/v1.0.0) includes the [defense slides](docs/presentation/Team29_SECOM_Defense_FINAL.pdf) and [artifact index](docs/FINAL_ARTIFACTS.md).
