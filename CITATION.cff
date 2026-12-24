@@ -1,21 +1,27 @@
 cff-version: 1.2.0
 message: "Please cite the technical report if you use this work."
-title: "Fixed-Budget Failure Ranking with Incomplete Sensor Data: A SECOM Case Study"
+title: "Failure Ranking Under a Fixed Inspection Budget: A SECOM Case Study"
+version: "1.1.0"
 authors:
   - given-names: Boris
     family-names: Cherkassov
   - given-names: Igor
     family-names: Meleshin
+    orcid: "https://orcid.org/0009-0009-1541-3418"
   - given-names: Vladimir
     family-names: Grigoriants
+    orcid: "https://orcid.org/0009-0003-4158-7311"
 repository-code: "https://github.com/BorDch/ida-final-project"
 preferred-citation:
   type: report
-  title: "Fixed-Budget Failure Ranking with Incomplete Sensor Data: A SECOM Case Study"
+  title: "Failure Ranking Under a Fixed Inspection Budget: A SECOM Case Study"
+  version: "1.1.0"
   authors:
     - given-names: Boris
       family-names: Cherkassov
     - given-names: Igor
       family-names: Meleshin
+      orcid: "https://orcid.org/0009-0009-1541-3418"
     - given-names: Vladimir
       family-names: Grigoriants
+      orcid: "https://orcid.org/0009-0003-4158-7311"

@@ -14,8 +14,8 @@ release PDFs and their editable sources are available under [Creative Commons
 Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
 Third-party material remains subject to its own terms and is outside this grant.
 
-Credit the report as *Fixed-Budget Failure Ranking with Incomplete Sensor Data:
-A SECOM Case Study* by Boris Cherkassov, Igor Meleshin and Vladimir Grigoriants.
+Credit the report as *Failure Ranking Under a Fixed Inspection Budget: A SECOM
+Case Study* by Boris Cherkassov, Igor Meleshin and Vladimir Grigoriants.
 Include a link to the source and the license, and indicate if you made changes.
 
 ## Dataset
