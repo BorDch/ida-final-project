@@ -11,7 +11,7 @@ This technical report evaluates failure ranking on SECOM under a fixed inspectio
 - [Technical report with supplements (30 pages)](SECOM_Technical_Report.pdf)
 - [Main article (10 pages)](SECOM_Main_Article.pdf)
 - [Overleaf source and analysis scripts](SECOM_Overleaf_Source.zip)
-- [Reproduce donor imputation and sensor outages (Supplement B)](docs/IMPUTATION.md)
+- [Supplement B guide (Tables S2–S6)](docs/IMPUTATION.md) covers donor imputation and simulated sensor outages.
 
 The reproducibility baseline is [commit `6b44196`](https://github.com/BorDch/ida-final-project/tree/6b441967b53b0cd181e5d7748a6805ff1b194046), tagged [`v1.0.0`](https://github.com/BorDch/ida-final-project/tree/v1.0.0). The revised manuscript reuses the saved predictions and frozen holdout results from that baseline. See [CITATION.cff](CITATION.cff) for citation metadata.
 
