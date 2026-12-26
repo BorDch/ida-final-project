@@ -1,6 +1,10 @@
 # Donor imputation and sensor outages
 
-Run from the repository root with Python 3.11. See [Technical report, Supplement B, pp. 12–14](../SECOM_Technical_Report.pdf#page=12).
+To verify Tables S2–S6 in the [technical report (Supplement B, pp. 12–14)](../SECOM_Technical_Report.pdf#page=12), complete the setup below and [check the saved scores](#check-saved-scores-without-refitting).
+
+## Setup
+
+Run these commands from the repository root with Python 3.11.
 
 ```sh
 python3.11 -m venv .venv
